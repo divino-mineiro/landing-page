@@ -34,7 +34,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <Logo light={onDark} />
-        <nav className="ml-8 hidden items-center gap-5 lg:flex" aria-label="Principal">
+        <nav className="ml-8 hidden items-center gap-5 xl:flex" aria-label="Principal">
           {nav.map((n) => (
             <a key={n.href} href={n.href} className={`whitespace-nowrap text-sm font-medium transition-colors ${onDark ? 'text-white/80 hover:text-white' : 'text-ink-700 hover:text-ink-950'}`}>
               {n.label}
@@ -49,7 +49,7 @@ export function Header() {
           <a href="#" className="hidden whitespace-nowrap text-sm text-ink-700 xl:inline">Já é cliente? <b className="text-gold-500">Entrar</b></a>
         </nav>
         <button
-          className={`grid size-10 place-items-center rounded-xl lg:hidden ${onDark ? 'text-white' : 'text-ink-900'}`}
+          className={`grid size-10 place-items-center rounded-xl xl:hidden ${onDark ? 'text-white' : 'text-ink-900'}`}
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
@@ -58,7 +58,7 @@ export function Header() {
         </button>
       </div>
       {open && (
-        <nav className="border-t border-ink-900/10 px-5 pb-5 lg:hidden" aria-label="Principal (celular)">
+        <nav className="border-t border-ink-900/10 px-5 pb-5 xl:hidden" aria-label="Principal (celular)">
           {nav.map((n) => (
             <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-ink-800">
               {n.label}

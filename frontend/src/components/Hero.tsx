@@ -5,7 +5,7 @@ import { Cta } from './Cta'
 export function Hero() {
   return (
     <>
-      <section id="topo" className="overflow-hidden bg-[linear-gradient(110deg,#da6116_0%,#e46c1a_58%,#ed801f_100%)] pt-16">
+      <section id="topo" className="overflow-hidden bg-[linear-gradient(110deg,#da6116_0%,#e46c1a_58%,#e5701d_100%)] pt-16">
         <div className="mx-auto grid max-w-7xl items-end gap-6 px-5 sm:px-8 lg:min-h-[560px] lg:grid-cols-[1fr_1.12fr] lg:gap-10">
           <div className="relative z-10 self-center pt-12 pb-4 sm:pt-16 lg:py-20">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-ink-950">
