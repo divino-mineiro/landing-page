@@ -30,7 +30,7 @@ jobs:
           done
           curl -fsS "$url/divino-assistente-azul.png" -o /tmp/bot.png
           cmp frontend/public/divino-assistente-azul.png /tmp/bot.png
-          for asset in equipe-divino.webp divino-erp-icon.png; do
+          for asset in equipe-divino.webp divino-erp-icon.png dispositivos-divino.webp; do
             curl -fsS "$url/$asset" -o "/tmp/$asset"
             cmp "frontend/public/$asset" "/tmp/$asset"
           done
