@@ -5,7 +5,7 @@ import { Cta } from './Cta'
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
-    <a href="#topo" className="flex items-center gap-2.5" aria-label={`${brand.name} — início`}>
+    <a href="/#topo" className="flex items-center gap-2.5" aria-label={`${brand.name} — início`}>
       <img src="/divino-erp-icon.png" alt="" width="40" height="40" className="size-10 shrink-0 object-contain" />
       <span className={`whitespace-nowrap text-lg font-bold tracking-tight ${light ? 'text-paper' : 'text-ink-900'}`}>
         {brand.name}

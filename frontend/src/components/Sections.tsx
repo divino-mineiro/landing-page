@@ -123,17 +123,17 @@ export function Plans() {
 
 export function Faq() {
   return (
-    <section id="duvidas" className="bg-white py-24">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 lg:grid-cols-[1fr_1.4fr]">
-        <SectionTitle kicker="Dúvidas" title="Perguntas frequentes" />
+    <section id="duvidas" className="bg-white py-10 sm:py-14">
+      <div className="mx-auto grid max-w-6xl gap-5 px-5 lg:grid-cols-[1fr_1.4fr] lg:gap-9">
+        <h2 className="text-2xl font-bold tracking-tight text-ink-950 sm:text-3xl">Perguntas frequentes</h2>
         <div className="divide-y divide-ink-900/10 border-y border-ink-900/10">
           {faq.map((f) => (
-            <details key={f.q} className="group py-5">
-              <summary className="flex cursor-pointer list-none items-center justify-between gap-4 text-lg font-medium text-ink-950 [&::-webkit-details-marker]:hidden">
+            <details key={f.q} className="group py-3">
+              <summary className="flex cursor-pointer list-none items-center justify-between gap-3 text-sm sm:text-base font-medium text-ink-950 [&::-webkit-details-marker]:hidden">
                 {f.q}
-                <Plus className="size-5 shrink-0 text-ink-500 transition-transform duration-200 group-open:rotate-45" />
+                <Plus className="size-4 shrink-0 text-ink-500 transition-transform duration-200 group-open:rotate-45" />
               </summary>
-              <p className="mt-3 max-w-prose leading-relaxed text-ink-700">{f.a}</p>
+              <p className="mt-2 max-w-prose text-sm leading-relaxed text-ink-700">{f.a}</p>
             </details>
           ))}
         </div>
