@@ -26,4 +26,8 @@ jobs:
           grep -F 'ERP Divino' /tmp/landing.html
           curl -fsS "$url/divino-assistente-azul.png" -o /tmp/bot.png
           cmp frontend/public/divino-assistente-azul.png /tmp/bot.png
+          for asset in equipe-divino.webp divino-erp-icon.png; do
+            curl -fsS "$url/$asset" -o "/tmp/$asset"
+            cmp "frontend/public/$asset" "/tmp/$asset"
+          done
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9090/api/leads)" = 404
