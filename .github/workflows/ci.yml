@@ -20,5 +20,10 @@ jobs:
       - run: |
           docker build -t landing .
           docker run -d --name test-landing -e PORT=9090 -p 127.0.0.1:9090:9090 landing
-          curl -fsS --retry 8 --retry-connrefused http://127.0.0.1:9090/ | grep -F 'ERP Divino'
+          trap 'docker logs test-landing' ERR
+          url=http://127.0.0.1:9090
+          curl -fsS --retry 15 --retry-all-errors --retry-delay 1 --max-time 3 "$url/" -o /tmp/landing.html
+          grep -F 'ERP Divino' /tmp/landing.html
+          curl -fsS "$url/divino-assistente-azul.png" -o /tmp/bot.png
+          cmp frontend/public/divino-assistente-azul.png /tmp/bot.png
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9090/api/leads)" = 404
