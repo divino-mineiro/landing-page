@@ -1,0 +1,19 @@
+import { brand, nav } from '../content'
+import { Logo } from './Header'
+
+export function Footer() {
+  return (
+    <footer className="bg-ink-950 border-t border-paper/10 py-10 text-ink-300">
+      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 md:flex-row md:items-center md:justify-between">
+        <Logo light />
+        <nav className="flex flex-wrap gap-x-6 gap-y-2 text-sm" aria-label="Rodapé">
+          {nav.map((n) => (
+            <a key={n.href} href={n.href} className="hover:text-paper">{n.label}</a>
+          ))}
+          <a href={`mailto:${brand.email}`} className="hover:text-paper">{brand.email}</a>
+        </nav>
+        <p className="text-sm">© {new Date().getFullYear()} {brand.name}</p>
+      </div>
+    </footer>
+  )
+}

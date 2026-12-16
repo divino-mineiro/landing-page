@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme {
+  /* Tokens copiados do front do sistema (divino-mineiro-erp: tailwind.config.ts + globals.css) */
+  --font-display: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink-950: #00182b;   /* themeColor do app */
+  --color-ink-900: #0e1f3a;   /* --foreground  216.8 61% 14% */
+  --color-ink-800: #1b3050;
+  --color-ink-700: #33496b;
+  --color-ink-500: #6b7686;   /* foreground a ~55% */
+  --color-ink-300: #aab4c3;
+  --color-paper: #faf7f4;     /* --background  32 38% 97% */
+  --color-paper-2: #efebe6;   /* --muted       30 24% 92% */
+  --color-gold-400: #f39416;  /* --gold        34 90% 52% */
+  --color-gold-500: #da6116;  /* --primary     23 82% 47% */
+  --color-gold-600: #b8500f;  /* primary escurecido p/ texto sobre fundo claro */
+  --color-leaf-500: #28895a;  /* --success    151 55% 35% */
+
+  --shadow-card: 0 10px 30px rgba(34, 52, 43, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  @apply bg-paper font-sans text-ink-900 antialiased;
+}
+
+::selection {
+  background: #ffd9bf;
+  color: var(--color-ink-950);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+.rise-2 { animation-delay: 0.08s; }
+.rise-3 { animation-delay: 0.16s; }
+.rise-4 { animation-delay: 0.24s; }
+
+/* Gradiente do login do sistema */
+.brand-gradient {
+  background:
+    radial-gradient(circle at 85% 15%, rgba(244, 130, 32, 0.45), transparent 35%),
+    linear-gradient(145deg, #1a100b 0%, #6e2b0c 55%, #d75d16 100%);
+}
+
+/* ---------- Movimento ---------- */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity .8s cubic-bezier(.22,1,.36,1), transform .8s cubic-bezier(.22,1,.36,1); }
+.reveal.is-in { opacity: 1; transform: none; }
+.reveal-delay-1 { transition-delay: .08s; }
+.reveal-delay-2 { transition-delay: .16s; }
+.reveal-delay-3 { transition-delay: .24s; }
+
+@keyframes float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+.float { animation: float 6s ease-in-out infinite; }
+.float-slow { animation: float 8s ease-in-out infinite; animation-delay: -2s; }
+
+@keyframes scan { 0% { top: 8%; } 50% { top: 86%; } 100% { top: 8%; } }
+.scan-line { animation: scan 2.8s ease-in-out infinite; }
+
+@keyframes pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(218,97,22,.5); } 100% { box-shadow: 0 0 0 18px rgba(218,97,22,0); } }
+.pulse-ring { animation: pulse-ring 1.8s ease-out infinite; }
+
+@keyframes grow-y { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+.is-in .grow-y { animation: grow-y 1s cubic-bezier(.22,1,.36,1) both; transform-origin: bottom; }
+@keyframes grow-x { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.is-in .grow-x { animation: grow-x 1s cubic-bezier(.22,1,.36,1) both; transform-origin: left; }
+
+@keyframes toast-in { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+.toast-in { animation: toast-in .5s cubic-bezier(.22,1,.36,1) both; }
+
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.marquee { animation: marquee 30s linear infinite; }
+.marquee:hover { animation-play-state: paused; }
+
+@keyframes blob { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(30px,-40px) scale(1.08); } 66% { transform: translate(-25px,20px) scale(.95); } }
+.blob { animation: blob 16s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; }
+}

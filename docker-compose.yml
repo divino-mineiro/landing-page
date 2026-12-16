@@ -1,0 +1,45 @@
+# Sobe Postgres + API + Cloudflare Tunnel.
+# Nenhuma porta fica aberta para a internet: o tráfego público entra só pelo túnel do Cloudflare.
+services:
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-erp_divino}
+      POSTGRES_USER: ${DB_USER:-erp_divino}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+
+  api:
+    build: ./backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-erp_divino}
+      DB_USER: ${DB_USER:-erp_divino}
+      DB_PASSWORD: ${DB_PASSWORD}
+      CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-https://seudominio.com.br}
+      TURNSTILE_SECRET: ${TURNSTILE_SECRET:-}
+      LEADS_PER_MINUTE: ${LEADS_PER_MINUTE:-5}
+    ports:
+      - "127.0.0.1:8080:8080" # só acesso local, para testes
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    restart: unless-stopped
+    command: tunnel --no-autoupdate run
+    environment:
+      TUNNEL_TOKEN: ${CLOUDFLARE_TUNNEL_TOKEN:?defina CLOUDFLARE_TUNNEL_TOKEN no .env}
+    depends_on:
+      - api
+
+volumes:
+  pgdata:

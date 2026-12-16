@@ -1,0 +1,11 @@
+# Alternativa ao modo "token": túnel gerenciado por arquivo.
+# Uso: cloudflared tunnel run --config infra/cloudflared/config.yml erp-divino
+tunnel: erp-divino
+credentials-file: /etc/cloudflared/erp-divino.json
+
+ingress:
+  - hostname: api.seudominio.com.br
+    service: http://api:8080
+    originRequest:
+      connectTimeout: 10s
+  - service: http_status:404
