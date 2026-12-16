@@ -6,11 +6,7 @@ import { Cta } from './Cta'
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="#topo" className="flex items-center gap-2.5" aria-label={`${brand.name} — início`}>
-      <svg viewBox="0 0 32 32" className="size-8" aria-hidden>
-        <rect width="32" height="32" rx="8" fill={light ? '#f7f4ee' : '#0f1b2d'} />
-        <path d="M9 22V10h7a6 6 0 0 1 0 12H9Z" fill="none" stroke="#f39416" strokeWidth="2.6" strokeLinejoin="round" />
-        <circle cx="23.5" cy="8.5" r="2.2" fill="#f39416" />
-      </svg>
+      <img src="/divino-erp-icon.png" alt="" width="40" height="40" className="size-10 shrink-0 object-contain" />
       <span className={`whitespace-nowrap text-lg font-bold tracking-tight ${light ? 'text-paper' : 'text-ink-900'}`}>
         {brand.name}
       </span>
@@ -38,7 +34,7 @@ export function Header() {
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
         <Logo light={onDark} />
-        <nav className="ml-8 hidden items-center gap-5 lg:flex" aria-label="Principal">
+        <nav className="ml-8 hidden items-center gap-5 xl:flex" aria-label="Principal">
           {nav.map((n) => (
             <a key={n.href} href={n.href} className={`whitespace-nowrap text-sm font-medium transition-colors ${onDark ? 'text-white/80 hover:text-white' : 'text-ink-700 hover:text-ink-950'}`}>
               {n.label}
@@ -53,7 +49,7 @@ export function Header() {
           <a href="#" className="hidden whitespace-nowrap text-sm text-ink-700 xl:inline">Já é cliente? <b className="text-gold-500">Entrar</b></a>
         </nav>
         <button
-          className={`grid size-10 place-items-center rounded-xl lg:hidden ${onDark ? 'text-white' : 'text-ink-900'}`}
+          className={`grid size-10 place-items-center rounded-xl xl:hidden ${onDark ? 'text-white' : 'text-ink-900'}`}
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
           aria-label={open ? 'Fechar menu' : 'Abrir menu'}
@@ -62,7 +58,7 @@ export function Header() {
         </button>
       </div>
       {open && (
-        <nav className="border-t border-ink-900/10 px-5 pb-5 lg:hidden" aria-label="Principal (celular)">
+        <nav className="border-t border-ink-900/10 px-5 pb-5 xl:hidden" aria-label="Principal (celular)">
           {nav.map((n) => (
             <a key={n.href} href={n.href} onClick={() => setOpen(false)} className="block py-3 text-base font-medium text-ink-800">
               {n.label}

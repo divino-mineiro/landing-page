@@ -145,7 +145,7 @@ export function Faq() {
 export function Segments() {
   const list = [...segments, ...segments]
   return (
-    <section aria-label="Segmentos atendidos" className="overflow-hidden border-b border-[#ded3c8] bg-paper-2/60 py-5">
+    <section aria-label="Segmentos atendidos" className="overflow-hidden border-b border-[#ded3c8] bg-white py-5">
       <div className="marquee flex w-max items-center gap-3">
         {list.map((s, i) => (
           <span key={i} className="flex items-center gap-3 text-lg font-semibold whitespace-nowrap text-ink-700">
