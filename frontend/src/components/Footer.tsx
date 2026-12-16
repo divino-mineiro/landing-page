@@ -10,7 +10,7 @@ export function Footer() {
           {nav.map((n) => (
             <a key={n.href} href={n.href} className="hover:text-paper">{n.label}</a>
           ))}
-          <a href={`mailto:${brand.email}`} className="hover:text-paper">{brand.email}</a>
+          {brand.email && <a href={`mailto:${brand.email}`} className="hover:text-paper">{brand.email}</a>}
         </nav>
         <p className="text-sm">© {new Date().getFullYear()} {brand.name}</p>
       </div>

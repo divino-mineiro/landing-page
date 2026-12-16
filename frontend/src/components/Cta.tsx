@@ -11,7 +11,7 @@ const styles: Record<Variant, string> = {
   outlineLight: 'border border-paper/25 text-paper hover:bg-paper/10',
 }
 
-/** Link que leva ao formulário já com a intenção marcada. */
+/** Link que leva ao contato já com a intenção marcada. */
 export function Cta({
   intent,
   variant = 'dark',

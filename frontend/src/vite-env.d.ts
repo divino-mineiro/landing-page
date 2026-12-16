@@ -1,6 +1,5 @@
 /// <reference types="vite/client" />
 interface ImportMetaEnv {
-  readonly VITE_API_URL?: string
-  readonly VITE_PREVIEW?: string
-  readonly VITE_TURNSTILE_SITE_KEY?: string
+  readonly VITE_WHATSAPP?: string
+  readonly VITE_CONTACT_EMAIL?: string
 }

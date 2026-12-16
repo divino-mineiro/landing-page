@@ -1,0 +1,9 @@
+**
+!Dockerfile
+!Caddyfile
+!frontend/
+!frontend/**
+frontend/node_modules
+frontend/dist
+frontend/.env*
+frontend/.wrangler
