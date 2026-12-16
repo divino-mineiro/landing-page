@@ -1,10 +1,14 @@
 // Todo o texto da landing fica aqui — edite sem mexer nos componentes.
 // Os recursos descritos foram levantados do código do sistema (divino-mineiro-erp, v2.1.19).
+const phone = (import.meta.env.VITE_WHATSAPP ?? '').replace(/[^0-9]/g, '')
+const email = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim()
+const validPhone = /^[1-9]\d{9,14}$/.test(phone) && phone !== '5500000000000'
+const validEmail = /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email) && !email.endsWith('@seudominio.com.br')
 
 export const brand = {
   name: 'ERP Divino',
-  whatsapp: '5500000000000', // só números, com DDI e DDD
-  email: 'contato@seudominio.com.br',
+  whatsapp: validPhone ? phone : '',
+  email: validEmail ? email : '',
 }
 
 export const nav = [
@@ -179,7 +183,7 @@ export const testimonials: { quote: string; name: string; role: string; city?: s
 export const clientLogos: { name: string; logo: string }[] = []
 
 export const steps = [
-  { title: 'Cadastre-se', text: 'Leva dois minutos e não pede cartão. Nossa equipe chama você no WhatsApp.' },
+  { title: 'Fale conosco', text: 'Solicite seu teste pelo canal de contato disponível.' },
   { title: 'Configuramos com você', text: 'Equipe, grupos de acesso, fornecedores e a rotina de tarefas do seu restaurante.' },
   { title: 'Use por 7 dias', text: 'Bata ponto, rode as tarefas e lance notas. Gostou? Escolha um plano. Não gostou? Não paga nada.' },
 ]
@@ -216,21 +220,10 @@ export const plans = [
 ]
 
 export const faq = [
-  { q: 'Como funciona o teste grátis?', a: 'Você preenche o formulário, nossa equipe libera o acesso e ajuda na configuração. São 7 dias com os recursos do plano Profissional, sem cartão de crédito. No fim, você escolhe se quer continuar.' },
+  { q: 'Como funciona o teste grátis?', a: 'Você solicita o teste e nossa equipe libera o acesso e ajuda na configuração. São 7 dias com os recursos do plano Profissional, sem cartão de crédito. No fim, você escolhe se quer continuar.' },
   { q: 'Preciso instalar alguma coisa?', a: 'Não. O sistema roda no navegador do celular, do tablet ou do computador. Para o ponto, basta um tablet ou celular com câmera na entrada.' },
   { q: 'O ponto substitui o relógio de ponto homologado?', a: 'O ERP Divino faz o controle de jornada interno: batidas, faltas, atrasos e saldo. Se a sua empresa precisa de ponto eletrônico nos termos da Portaria 671 do MTE, confirme com seu contador antes de trocar o equipamento.' },
   { q: 'O reconhecimento facial é seguro?', a: 'Ele pede o rosto de frente e depois virado, o que barra foto impressa ou na tela de outro celular. O rosto só é cadastrado com o consentimento do funcionário, conforme a LGPD.' },
   { q: 'O sistema emite nota fiscal?', a: 'Não. Ele lê as notas de compra (XML ou foto) para controlar preços e CMV. A emissão continua no sistema que você já usa.' },
   { q: 'Tem fidelidade?', a: 'Não. Você pode cancelar quando quiser e exportar seus dados.' },
 ]
-
-// Opções do formulário de qualificação
-export const companySizes = ['1 a 5 pessoas', '6 a 20 pessoas', '21 a 50 pessoas', 'Mais de 50 pessoas']
-export const currentSystems = ['Planilha / caderno', 'Sistema de PDV', 'Outro sistema de gestão', 'Nada ainda']
-export const revenueRanges = ['Até R$ 30 mil/mês', 'R$ 30 a 100 mil/mês', 'R$ 100 a 500 mil/mês', 'Acima de R$ 500 mil/mês', 'Prefiro não informar']
-
-// Mensagem que já vem escrita quando o lead abre o WhatsApp depois do formulário
-export function whatsappMessage(intent: 'trial' | 'demo', name: string, company: string) {
-  const what = intent === 'trial' ? 'liberar meu teste grátis' : 'agendar uma demonstração'
-  return `Olá! Sou ${name}, da ${company}. Acabei de preencher o formulário no site e quero ${what} do ERP Divino.`
-}

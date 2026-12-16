@@ -1,6 +1,0 @@
-// Deploy no Cloudflare Pages: npx wrangler pages deploy
-{
-  "name": "erp-divino",
-  "pages_build_output_dir": "./dist",
-  "compatibility_date": "2026-12-01"
-}
