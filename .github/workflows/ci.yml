@@ -24,6 +24,10 @@ jobs:
           url=http://127.0.0.1:9090
           curl -fsS --retry 15 --retry-all-errors --retry-delay 1 --max-time 3 "$url/" -o /tmp/landing.html
           grep -F 'ERP Divino' /tmp/landing.html
+          for page in sugestoes termos-de-uso privacidade; do
+            curl -fsS "$url/$page" -o "/tmp/$page.html"
+            cmp /tmp/landing.html "/tmp/$page.html"
+          done
           curl -fsS "$url/divino-assistente-azul.png" -o /tmp/bot.png
           cmp frontend/public/divino-assistente-azul.png /tmp/bot.png
           for asset in equipe-divino.webp divino-erp-icon.png; do
