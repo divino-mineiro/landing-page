@@ -12,7 +12,7 @@ export function DirectContact() {
   return (
     <section id="contato" className="brand-gradient px-5 py-24 text-paper">
       <div className="mx-auto max-w-3xl text-center">
-        <img src="/divino-assistente-azul.png" alt="Assistente Divino" width="88" height="88" loading="lazy" className="mx-auto mb-5 size-[88px] rounded-2xl bg-white p-1 object-contain" />
+        <img src="/divino-assistente-azul.png" alt="Assistente Divino" width="88" height="88" loading="lazy" className="mx-auto mb-5 size-[88px] object-contain" />
         <h2 className="font-display text-3xl font-semibold sm:text-5xl">Fale com a nossa equipe</h2>
         <div className="mx-auto my-6 flex max-w-md rounded-xl bg-white/10 p-1">
           {(['trial', 'demo'] as const).map(option => (
