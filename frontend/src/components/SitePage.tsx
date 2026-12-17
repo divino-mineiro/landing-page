@@ -18,7 +18,7 @@ const pages = {
     title: 'Termos de uso',
     intro: 'Informações sobre a utilização deste site.',
     sections: [
-      { title: 'Finalidade', text: 'Esta página apresenta o ERP Divino, seus recursos e os canais de contato para solicitar testes e demonstrações.' },
+      { title: 'Finalidade', text: 'Esta página apresenta o ERP Divino, seus recursos e o canal de contato com a nossa equipe.' },
       { title: 'Contratação', text: 'Os recursos contratados, valores e condições de serviço dependem das condições comerciais e dos termos disponibilizados pela equipe na contratação.' },
       { title: 'Uso dos canais de contato', text: 'Utilize os canais de atendimento para assuntos relacionados ao produto. Não envie credenciais ou informações de terceiros sem autorização.' },
       { title: 'Documento oficial', text: 'Solicite à equipe os termos aplicáveis à sua contratação antes de aderir ao serviço.' },

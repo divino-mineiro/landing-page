@@ -83,7 +83,7 @@ export function Plans() {
   return (
     <section id="planos" className="py-24">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionTitle kicker="Planos" title="Um plano para cada fase da empresa." text={`Todos começam com ${trial.days} dias grátis, sem cartão. Sem fidelidade, com implantação e treinamento inclusos.`} />
+        <SectionTitle kicker="Planos" title="Um plano para cada fase da empresa." text="Valores em definição. Fale com a nossa equipe."  />
         <div className="mt-14 grid gap-6 lg:grid-cols-3">
           {plans.map((p) => (
             <article
@@ -96,12 +96,12 @@ export function Plans() {
                 <h3 className="text-lg font-semibold">{p.name}</h3>
                 {p.featured && <span className="rounded-full bg-gold-500 px-2.5 py-1 text-xs font-semibold text-white">Mais escolhido</span>}
               </div>
-              <p className={`mt-2 text-sm ${p.featured ? 'text-ink-300' : 'text-ink-500'}`}>{p.description}</p>
+              {p.description && <p className={`mt-2 text-sm ${p.featured ? 'text-ink-300' : 'text-ink-500'}`}>{p.description}</p>}
               <p className="mt-6 flex items-baseline gap-1">
                 <span className={`font-bold tabular-nums ${p.price.startsWith('R$') ? 'text-4xl' : 'text-3xl'}`}>{p.price}</span>
                 <span className={p.featured ? 'text-ink-300' : 'text-ink-500'}>{p.period}</span>
               </p>
-              <ul className="mt-6 flex-1 space-y-3">
+              <ul className={`flex-1 space-y-3 ${p.items.length ? 'mt-6' : ''}`}>
                 {p.items.map((it) => (
                   <li key={it} className="flex items-start gap-2.5">
                     <Check className={`mt-0.5 size-4 shrink-0 ${p.featured ? 'text-gold-400' : 'text-gold-600'}`} strokeWidth={2.5} />
@@ -109,8 +109,8 @@ export function Plans() {
                   </li>
                 ))}
               </ul>
-              <Cta intent={p.cta === 'demo' ? 'demo' : 'trial'} variant={p.featured ? 'gold' : 'dark'} className="mt-8 px-5 py-3">
-                {p.cta === 'demo' ? 'Falar com especialista' : trial.cta}
+              <Cta intent="trial" variant={p.featured ? 'gold' : 'dark'} className="mt-8 px-5 py-3">
+                {trial.cta}
               </Cta>
             </article>
           ))}
@@ -190,13 +190,12 @@ export function CtaBand() {
       <div className="mx-auto flex max-w-6xl flex-col items-start justify-between gap-6 px-5 py-12 md:flex-row md:items-center">
         <div>
           <h2 className="text-2xl font-bold tracking-tight text-white sm:text-4xl">
-            Teste com a sua equipe, não com uma apresentação.
+            Quer ver o ERP Divino na sua empresa?
           </h2>
-          <p className="mt-2 text-white/85">{trial.days} dias com tudo liberado · {trial.note.toLowerCase()}</p>
+          <p className="mt-2 text-white/85">Escreva para contato@divinoerp.com.br</p>
         </div>
         <div className="flex flex-wrap gap-3">
           <Cta intent="trial" variant="outline" arrow className="px-6 py-3.5">{trial.cta}</Cta>
-          <Cta intent="demo" variant="outlineLight" className="px-6 py-3.5">Prefiro uma demonstração</Cta>
         </div>
       </div>
     </section>
