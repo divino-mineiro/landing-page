@@ -202,11 +202,109 @@ export const steps = [
   { title: 'Comece a usar', text: 'Bata ponto, rode as tarefas e lance notas com a sua equipe.' },
 ]
 
-// Nomes, valores e descrições dos planos ainda em definição.
-export const plans = [
-  { name: 'Básico', price: 'R$', period: '', description: '', items: [] as string[], featured: false },
-  { name: 'Profissional', price: 'R$', period: '', description: '', items: [] as string[], featured: true },
-  { name: 'Max', price: 'R$', period: '', description: '', items: [] as string[], featured: false },
+// PLANOS (definidos em 17/12/2026). Para mudar preço ou o que cada plano tem, edite só aqui.
+// `inclui`: o que aparece no card com ✓. `compara`: a tabela "Compare os planos" (true = tem, false = não tem, texto = detalhe).
+export type Plano = {
+  id: 'basico' | 'profissional' | 'max' | 'customer'
+  nome: string
+  descricao: string
+  preco: string | null // null = sob consulta
+  promo?: string
+  usuarios: string
+  extra: string | null
+  inclui: string[]
+  base?: string // "Tudo do Básico, mais:"
+  destaque?: boolean
+  cta: string
+}
+
+export const planos: Plano[] = [
+  {
+    id: 'basico', nome: 'Básico', preco: '97', usuarios: 'Até 5 usuários', extra: 'Usuário extra: R$ 30/mês',
+    descricao: 'Para organizar compras, contas e o ponto da equipe.',
+    inclui: [
+      'Visão geral com gráficos',
+      'Fornecedores, prestadores e categorias',
+      'Solicitações e compras',
+      'Boletos e PIX com aviso de vencimento em 24 h',
+      'Boleto por foto e por PDF (preenche sozinho)',
+      'Contas fixas e mural',
+      'Ponto pelo celular + apuração (até 15 funcionários)',
+      'CMV: consulta dos preços',
+      'Relatórios básicos',
+      'Suporte por e-mail',
+    ],
+    cta: 'Contratar o Básico',
+  },
+  {
+    id: 'profissional', nome: 'Profissional', preco: '197', promo: '1º mês por R$ 47', usuarios: 'Até 15 usuários', extra: 'Usuário extra: R$ 25/mês',
+    descricao: 'O gerente digital completo para o dia a dia da empresa.', destaque: true, base: 'Tudo do Básico, mais:',
+    inclui: [
+      'CMV completo + lançar nota (XML, foto e PDF)',
+      'Estoque, inventário e ficha técnica',
+      'Tarefas, Zona de tarefas e Ranking',
+      'Agenda e Calendário de escala',
+      'Freelancers, diaristas e motoboys',
+      'Financeiro com DRE e extratos',
+      'Relatórios completos em Excel e PDF',
+      'Assistente virtual',
+      'Ponto facial em 1 tablet (até 50 funcionários)',
+      'Suporte por e-mail e WhatsApp',
+    ],
+    cta: 'Contratar o Profissional',
+  },
+  {
+    id: 'max', nome: 'Max', preco: '297', usuarios: 'Até 40 usuários', extra: 'Usuário extra: R$ 20/mês',
+    descricao: 'Para equipes grandes que querem tudo e controle total.', base: 'Tudo do Profissional, mais:',
+    inclui: [
+      'Ponto facial em até 5 tablets',
+      'Funcionários no ponto ilimitados',
+      'Auditoria: quem fez o quê e quando',
+      'DDA: boletos automáticos pelo CNPJ (quando contratado)',
+      'Suporte prioritário',
+      'Implantação acompanhada',
+    ],
+    cta: 'Contratar o Max',
+  },
+  {
+    id: 'customer', nome: 'Customer', preco: null, usuarios: 'Usuários sob medida', extra: null,
+    descricao: 'Para redes, várias unidades ou quem precisa de algo do seu jeito.', base: 'Tudo do Max, mais:',
+    inclui: [
+      'Várias unidades e filiais',
+      'Tablets de ponto sem limite',
+      'Integrações com outros sistemas',
+      'Funções feitas sob medida',
+      'Suporte dedicado',
+      'Implantação na sua empresa',
+    ],
+    cta: 'Falar com a equipe',
+  },
+]
+
+export const comparaPlanos: { item: string; v: [boolean | string, boolean | string, boolean | string, boolean | string] }[] = [
+  { item: 'Visão geral com gráficos', v: [true, true, true, true] },
+  { item: 'Fornecedores, prestadores e categorias', v: [true, true, true, true] },
+  { item: 'Solicitações e compras', v: [true, true, true, true] },
+  { item: 'Boletos e PIX (aviso de 24 h)', v: [true, true, true, true] },
+  { item: 'Boleto por foto e por PDF', v: [true, true, true, true] },
+  { item: 'Contas fixas e mural', v: [true, true, true, true] },
+  { item: 'Ponto pelo celular + apuração', v: [true, true, true, true] },
+  { item: 'CMV + lançar nota (XML, foto e PDF)', v: ['Só consulta', true, true, true] },
+  { item: 'Estoque, inventário e ficha técnica', v: [false, true, true, true] },
+  { item: 'Tarefas, Zona de tarefas e Ranking', v: [false, true, true, true] },
+  { item: 'Agenda e Calendário de escala', v: [false, true, true, true] },
+  { item: 'Freelancers, diaristas e motoboys', v: [false, true, true, true] },
+  { item: 'Financeiro com DRE e extratos', v: [false, true, true, true] },
+  { item: 'Relatórios em Excel e PDF', v: ['Básicos', true, true, true] },
+  { item: 'Assistente virtual', v: [false, true, true, true] },
+  { item: 'Ponto facial (tablet)', v: [false, '1 tablet', 'Até 5', 'Sem limite'] },
+  { item: 'Auditoria', v: [false, false, true, true] },
+  { item: 'DDA: boletos pelo CNPJ', v: [false, false, true, true] },
+  { item: 'Várias unidades e integrações', v: [false, false, false, true] },
+  { item: 'Usuários inclusos', v: ['5', '15', '40', 'Sob medida'] },
+  { item: 'Usuário extra', v: ['R$ 30', 'R$ 25', 'R$ 20', 'Negociado'] },
+  { item: 'Funcionários no ponto', v: ['Até 15', 'Até 50', 'Ilimitado', 'Ilimitado'] },
+  { item: 'Suporte', v: ['E-mail', 'E-mail + WhatsApp', 'Prioritário', 'Dedicado'] },
 ]
 
 export const faq = [
