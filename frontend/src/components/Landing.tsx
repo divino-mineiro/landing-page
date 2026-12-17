@@ -1,12 +1,12 @@
 // Landing 2.2 — estilo da referência "Forcha": gradiente forte, ondas, formas redondas
 // e a dupla Divino Mineiro ERP como personagens. Telas do sistema em miniatura nos cards.
 import {
-  Bell, Camera, Check, ClipboardCheck, Mail, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
+  Bell, Check, ClipboardCheck, Mail, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { brand, faq } from '../content'
-import { DashboardScreen, screens } from './screens'
-import { AssistentePainel, BoletoModal, CmvMobile, DespesasFixas, FornecedorProdutos, MensagemMobile, PixModal, SolicitacaoMobile, SolicitacoesMobile } from './screens2'
+import { screens } from './screens'
+import { AssistentePainel } from './screens2'
 
 const mail = (subject = 'Quero conhecer o ERP Divino') =>
   `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Olá! Gostaria de conhecer o ${brand.name}.`)}`
@@ -66,18 +66,6 @@ function Blob({ className = '', d = 0 }: { className?: string; d?: 0 | 1 }) {
 }
 
 /* ---------------- 1. Abertura ---------------- */
-function Bubble({ icon: Icon, t, d, className }: { icon: LucideIcon; t: string; d: string; className: string }) {
-  return (
-    <div className={`bob absolute flex items-center gap-2.5 rounded-2xl bg-white py-2.5 pr-4 pl-2.5 text-left shadow-[0_18px_40px_-15px_rgba(0,0,0,.45)] ${className}`}>
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-orange-100 text-gold-500"><Icon className="size-4.5" /></span>
-      <span className="leading-tight">
-        <span className="block text-[13px] font-bold text-ink-900">{t}</span>
-        <span className="block text-xs text-ink-500">{d}</span>
-      </span>
-    </div>
-  )
-}
-
 function Hero() {
   return (
     <section id="topo" className={`relative overflow-hidden ${GRAD} pt-24 text-white`}>
@@ -102,8 +90,6 @@ function Hero() {
         <div className="relative mx-auto w-full max-w-[600px]">
           <div aria-hidden className="absolute inset-x-[6%] bottom-0 top-[12%] rounded-t-full bg-white/15 [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" />
           <img src="/dupla-divino.webp" alt="A dupla do Divino Mineiro ERP, de braços cruzados, com a camisa da marca" width="1200" height="800" className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" fetchPriority="high" />
-          <Bubble icon={ScanFace} t="Equipe completa" d="12 de 12 bateram o ponto" className="bottom-[22%] left-0 sm:-left-6" />
-          <Bubble icon={Camera} t="Tarefa aprovada" d="Fechar caixa · 2 fotos" className="bottom-[40%] -right-2 hidden sm:flex lg:-right-10 [animation-delay:-2.5s]" />
         </div>
       </div>
       <Wave className="-mt-px" />
@@ -117,8 +103,8 @@ function FacaMais() {
     <section className="overflow-hidden bg-white py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
         <div className="relative mx-auto grid aspect-square w-full max-w-[480px] place-items-center">
-          <Blob className="absolute inset-[6%] size-[88%]" />
-          <img src="/dispositivos-divino.webp" alt="ERP Divino no tablet, no notebook e no celular" width="1671" height="941" className="relative block h-auto w-[112%] max-w-none drop-shadow-[0_30px_40px_rgba(14,31,58,.35)]" loading="lazy" />
+          
+          <img src="/mockup-notebook-celular.webp" alt="ERP Divino no notebook e no celular" width="1448" height="1086" className="relative block h-auto w-[118%] max-w-none" loading="lazy" />
         </div>
         <div>
           <Heading center={false} title="Faça mais com a sua equipe, com menos correria" text={`O ${brand.name} nasceu dentro de um restaurante em operação. Ele assume a parte repetitiva da gerência para você cuidar do que importa: o cliente, o produto e o crescimento.`} />
@@ -183,18 +169,18 @@ function OQueFaz() {
 /* ---------------- 4b. Do pedido ao pagamento ---------------- */
 function Compras() {
   const passos = [
-    { t: 'A equipe pede', d: 'Escolhe o fornecedor, marca os produtos e a quantidade.', el: <SolicitacaoMobile /> },
-    { t: 'A mensagem sai pronta', d: 'O pedido vai para o WhatsApp do fornecedor, já escrito.', el: <MensagemMobile /> },
-    { t: 'Você aprova e acompanha', d: 'Cada solicitação com status, data e boletos ligados.', el: <SolicitacoesMobile /> },
+    { t: 'A equipe pede', d: 'Escolhe o fornecedor, marca os produtos e a quantidade.' },
+    { t: 'A mensagem sai pronta', d: 'O pedido vai para o WhatsApp do fornecedor, já escrito.' },
+    { t: 'Você aprova e acompanha', d: 'Cada solicitação com status, data e boletos ligados.' },
   ]
   return (
     <section id="compras" className="overflow-hidden bg-[#fff8f2] py-20 sm:py-24">
       <Heading over="Compras" title="Do pedido ao fornecedor em três toques" text="A equipe pede pelo celular, o pedido sai pronto no WhatsApp e você acompanha tudo numa lista." />
-      <ol className="mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-8 overflow-x-auto px-5 pb-6 lg:justify-center">
+      <div className="mx-auto mt-10 max-w-5xl px-5"><img src="/mockup-compras.webp" alt="Solicitações e compras, nova solicitação e pedido enviado pelo WhatsApp" width="1448" height="1086" loading="lazy" className="mx-auto block h-auto w-full " /></div>
+      <ol className="mx-auto mt-6 grid max-w-5xl gap-8 px-5 md:grid-cols-3">
         {passos.map((p, i) => (
-          <li key={p.t} className="flex w-[270px] shrink-0 snap-center flex-col items-center text-center">
-            {p.el}
-            <span className="mt-6 grid size-9 place-items-center rounded-full bg-gold-500 font-bold text-white">{i + 1}</span>
+          <li key={p.t} className="text-center">
+            <span className="mx-auto grid size-9 place-items-center rounded-full bg-gold-500 font-bold text-white">{i + 1}</span>
             <p className="lp-h mt-3 text-lg text-ink-900">{p.t}</p>
             <p className="mt-1 text-ink-700">{p.d}</p>
           </li>
@@ -208,16 +194,8 @@ function Compras() {
 function Pagamentos() {
   return (
     <section id="pagamentos" className="overflow-hidden bg-white py-20 sm:py-24">
-      <Heading over="Fornecedores e pagamentos" title="Fornecedores, PIX e boletos sem perder nada" text="Produtos e preços de cada fornecedor, PIX com QR Code pronto para pagar, boletos com código de barras e as despesas fixas do mês." />
-      <div className="mx-auto mt-12 grid max-w-6xl gap-6 px-5 lg:grid-cols-2">
-        <div className="space-y-6"><FornecedorProdutos /><DespesasFixas /></div>
-        <div className="relative space-y-6 lg:pt-10">
-          <div aria-hidden className="absolute -top-6 -right-10 size-72 rounded-full bg-orange-100" />
-          <div className="relative flex justify-center"><PixModal /></div>
-          <div className="relative flex justify-center"><BoletoModal /></div>
-        </div>
-      </div>
-      <p className="mt-6 text-center text-xs text-ink-500">Telas do sistema com dados fictícios</p>
+      <Heading over="Fornecedores e pagamentos" title="Fornecedores, PIX e boletos sem perder nada" text="Boletos com código de barras, PIX com QR Code pronto para pagar e as despesas fixas do mês, tudo no mesmo lugar." />
+      <div className="mx-auto mt-10 max-w-5xl px-5"><img src="/mockup-pagamentos.webp" alt="Telas de boletos, despesas fixas e PIX do ERP Divino" width="1448" height="1086" loading="lazy" className="mx-auto block h-auto w-full " /></div>
     </section>
   )
 }
@@ -232,12 +210,7 @@ function VisaoGeral() {
           <Heading center={false} light over="Visão geral" title="Você acompanha tudo de onde estiver" text="Pagamentos, boletos, PIX, tarefas e agendas numa tela só, no celular ou no computador. Cada pessoa vê só o que pode ver." />
           <Pill href={mail()} variant="white" className="mt-8">Agendar demonstração</Pill>
         </div>
-        <div className="relative pb-0 lg:pb-10">
-          <div className="relative h-[300px] overflow-hidden rounded-3xl bg-white/10 p-4 ring-1 ring-white/20 sm:h-[380px]">
-            <div className="pointer-events-none w-[200%] origin-top-left scale-50 select-none sm:w-[160%] sm:scale-[0.62]" aria-hidden><DashboardScreen /></div>
-          </div>
-          <div className="absolute -bottom-6 -left-10 hidden origin-bottom-left scale-[0.72] lg:block"><CmvMobile /></div>
-        </div>
+        <div><img src="/mockup-visao-geral.webp" alt="Início do ERP Divino com boletos, variação de preços (CMV) e usuários online" width="1448" height="1086" loading="lazy" className="mx-auto block h-auto w-full drop-shadow-[0_30px_40px_rgba(0,0,0,.3)]" /></div>
       </div>
       <Wave fill="#fff" />
     </section>
