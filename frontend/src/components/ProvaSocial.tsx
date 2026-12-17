@@ -35,11 +35,11 @@ function FaixaLogos() {
         {[0, 1].map((metade) => (
           <ul key={metade} className="flex shrink-0 gap-6 sm:gap-10" aria-hidden={metade === 1 || undefined}>
             {repetidas.map((c, i) => (
-              <li key={`${metade}-${i}`} className="flex w-36 shrink-0 flex-col items-center gap-3 sm:w-44">
-                <span className="grid size-24 place-items-center overflow-hidden rounded-full bg-white shadow-[0_14px_30px_-16px_rgba(14,31,58,.45)] ring-1 ring-[#f1e6db] sm:size-28">
+              <li key={`${metade}-${i}`} className="flex w-28 shrink-0 flex-col items-center gap-2 sm:w-44 sm:gap-3">
+                <span className="grid size-20 place-items-center overflow-hidden rounded-full bg-white shadow-[0_14px_30px_-16px_rgba(14,31,58,.45)] ring-1 ring-[#f1e6db] sm:size-28">
                   <img src={c.logo} alt={metade === 0 && i < clientLogos.length ? c.name : ''} loading="lazy" className="size-full object-cover" />
                 </span>
-                <span className="text-sm font-bold text-ink-800">{c.name}</span>
+                <span className="text-xs font-bold text-ink-800 sm:text-sm">{c.name}</span>
               </li>
             ))}
           </ul>
@@ -64,6 +64,8 @@ function Carrossel({ itens }: { itens: Depoimento[] }) {
   const trilho = useRef<HTMLDivElement>(null)
   const [atual, setAtual] = useState(0)
   const [pausado, setPausado] = useState(false)
+  // Toque/arrasto no celular: pausa só por 8 s e volta a rodar sozinho.
+  const ultimoToque = useRef(0)
   const ir = useCallback((i: number) => {
     const el = trilho.current
     if (!el) return
@@ -72,10 +74,10 @@ function Carrossel({ itens }: { itens: Depoimento[] }) {
     if (card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: 'smooth' })
     setAtual(alvo)
   }, [itens.length])
-  // Avança sozinho a cada 6 s; para com o mouse em cima, com o foco dentro ou se a pessoa prefere menos movimento.
+  // Avança sozinho a cada 6 s (também no celular); para com o mouse em cima ou com o foco dentro.
   useEffect(() => {
-    if (pausado || itens.length < 2 || window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return
-    const t = window.setInterval(() => ir(atual + 1), 6000)
+    if (pausado || itens.length < 2) return
+    const t = window.setInterval(() => { if (Date.now() - ultimoToque.current > 8000) ir(atual + 1) }, 6000)
     return () => window.clearInterval(t)
   }, [atual, pausado, ir, itens.length])
   // Arrastar com o dedo: atualiza o ponto ativo pelo card mais próximo.
@@ -89,8 +91,9 @@ function Carrossel({ itens }: { itens: Depoimento[] }) {
     if (melhor !== atual) setAtual(melhor)
   }
   return (
-    <div className="mx-auto mt-14 max-w-6xl px-5" onMouseEnter={() => setPausado(true)} onMouseLeave={() => setPausado(false)}
-      onFocusCapture={() => setPausado(true)} onBlurCapture={() => setPausado(false)}
+    <div className="mx-auto mt-14 max-w-6xl px-5"
+      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setPausado(true) }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setPausado(false) }}
+      onTouchStart={() => { ultimoToque.current = Date.now() }}
       role="region" aria-roledescription="carrossel" aria-label="Comentários e avaliações de clientes">
       <div ref={trilho} onScroll={aoRolar} className="lp-carrossel -mx-5 -my-8 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto scroll-smooth px-5 py-8">
         {itens.map((d, i) => (
