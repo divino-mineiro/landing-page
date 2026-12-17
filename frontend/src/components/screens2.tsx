@@ -211,7 +211,7 @@ export function AssistentePainel() {
     <div className="relative w-full max-w-[360px] pb-16">
       <div className="overflow-hidden rounded-3xl border border-orange-200 bg-white shadow-[0_35px_60px_-25px_rgba(14,31,58,.55)]">
         <div className="flex items-center gap-3 bg-[linear-gradient(90deg,#e8701c,#f08a2a)] px-4 py-3 text-white">
-          <span className="grid size-10 place-items-center rounded-xl border-2 border-white/80 bg-white/10"><img src="/divino-assistente-laranja.png" alt="" width="30" height="30" className="size-7 rounded-md bg-white object-contain" /></span>
+          <img src="/divino-assistente-laranja.png" alt="" width="40" height="40" className="size-10 rounded-xl bg-white object-contain p-0.5" />
           <div className="flex-1"><p className="text-[14px] font-bold">Assistente Divino</p><p className="text-[10px] text-white/85">Ajuda do sistema</p></div>
           <span className="grid size-8 place-items-center rounded-lg bg-white/20"><X className="size-4" /></span>
         </div>
@@ -235,9 +235,7 @@ export function AssistentePainel() {
           </div>
         </div>
       </div>
-      <span className="absolute right-0 bottom-0 grid size-14 place-items-center rounded-2xl bg-[#e8701c] shadow-[0_12px_24px_-8px_rgba(232,112,28,.8)]">
-        <img src="/divino-assistente-laranja.png" alt="" width="40" height="40" className="size-10 rounded-lg bg-white object-contain p-0.5" />
-      </span>
+      <img src="/divino-assistente-laranja.png" alt="" width="56" height="56" className="absolute right-0 bottom-0 size-14 rounded-2xl bg-white object-contain p-1 shadow-[0_12px_24px_-8px_rgba(232,112,28,.8)]" />
     </div>
   )
 }
