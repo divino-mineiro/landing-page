@@ -6,6 +6,7 @@ import {
 import type { ReactNode } from 'react'
 import { brand, faq } from '../content'
 import { DashboardScreen, screens } from './screens'
+import { AssistentePainel, BoletoModal, CmvMobile, DespesasFixas, FornecedorProdutos, MensagemMobile, PixModal, SolicitacaoMobile, SolicitacoesMobile } from './screens2'
 
 const mail = (subject = 'Quero conhecer o ERP Divino') =>
   `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Olá! Gostaria de conhecer o ${brand.name}.`)}`
@@ -204,6 +205,48 @@ function OQueFaz() {
   )
 }
 
+/* ---------------- 4b. Do pedido ao pagamento ---------------- */
+function Compras() {
+  const passos = [
+    { t: 'A equipe pede', d: 'Escolhe o fornecedor, marca os produtos e a quantidade.', el: <SolicitacaoMobile /> },
+    { t: 'A mensagem sai pronta', d: 'O pedido vai para o WhatsApp do fornecedor, já escrito.', el: <MensagemMobile /> },
+    { t: 'Você aprova e acompanha', d: 'Cada solicitação com status, data e boletos ligados.', el: <SolicitacoesMobile /> },
+  ]
+  return (
+    <section id="compras" className="overflow-hidden bg-[#fff8f2] py-20 sm:py-24">
+      <Heading over="Compras" title="Do pedido ao fornecedor em três toques" text="A equipe pede pelo celular, o pedido sai pronto no WhatsApp e você acompanha tudo numa lista." />
+      <ol className="mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-8 overflow-x-auto px-5 pb-6 lg:justify-center">
+        {passos.map((p, i) => (
+          <li key={p.t} className="flex w-[270px] shrink-0 snap-center flex-col items-center text-center">
+            {p.el}
+            <span className="mt-6 grid size-9 place-items-center rounded-full bg-gold-500 font-bold text-white">{i + 1}</span>
+            <p className="lp-h mt-3 text-lg text-ink-900">{p.t}</p>
+            <p className="mt-1 text-ink-700">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+/* ---------------- 4c. Fornecedores e pagamentos ---------------- */
+function Pagamentos() {
+  return (
+    <section id="pagamentos" className="overflow-hidden bg-white py-20 sm:py-24">
+      <Heading over="Fornecedores e pagamentos" title="Fornecedores, PIX e boletos sem perder nada" text="Produtos e preços de cada fornecedor, PIX com QR Code pronto para pagar, boletos com código de barras e as despesas fixas do mês." />
+      <div className="mx-auto mt-12 grid max-w-6xl gap-6 px-5 lg:grid-cols-2">
+        <div className="space-y-6"><FornecedorProdutos /><DespesasFixas /></div>
+        <div className="relative space-y-6 lg:pt-10">
+          <div aria-hidden className="absolute -top-6 -right-10 size-72 rounded-full bg-orange-100" />
+          <div className="relative flex justify-center"><PixModal /></div>
+          <div className="relative flex justify-center"><BoletoModal /></div>
+        </div>
+      </div>
+      <p className="mt-6 text-center text-xs text-ink-500">Telas do sistema com dados fictícios</p>
+    </section>
+  )
+}
+
 /* ---------------- 5. Visão geral ---------------- */
 function VisaoGeral() {
   return (
@@ -214,8 +257,11 @@ function VisaoGeral() {
           <Heading center={false} light over="Visão geral" title="Você acompanha tudo de onde estiver" text="Pagamentos, boletos, PIX, tarefas e agendas numa tela só, no celular ou no computador. Cada pessoa vê só o que pode ver." />
           <Pill href={mail()} variant="white" className="mt-8">Agendar demonstração</Pill>
         </div>
-        <div className="relative h-[300px] overflow-hidden rounded-3xl bg-white/10 p-4 ring-1 ring-white/20 sm:h-[380px]">
-          <div className="pointer-events-none w-[200%] origin-top-left scale-50 select-none sm:w-[160%] sm:scale-[0.62]" aria-hidden><DashboardScreen /></div>
+        <div className="relative pb-0 lg:pb-10">
+          <div className="relative h-[300px] overflow-hidden rounded-3xl bg-white/10 p-4 ring-1 ring-white/20 sm:h-[380px]">
+            <div className="pointer-events-none w-[200%] origin-top-left scale-50 select-none sm:w-[160%] sm:scale-[0.62]" aria-hidden><DashboardScreen /></div>
+          </div>
+          <div className="absolute -bottom-6 -left-10 hidden origin-bottom-left scale-[0.72] lg:block"><CmvMobile /></div>
         </div>
       </div>
       <Wave fill="#fff" />
@@ -225,32 +271,13 @@ function VisaoGeral() {
 
 /* ---------------- 6. Assistente ---------------- */
 function Assistente() {
-  const chat = [
-    { me: true, t: 'Ranking' },
-    { me: false, t: 'Neste mês, a Juliana lidera com 2.215 pontos.' },
-    { me: true, t: 'Boletos' },
-    { me: false, t: 'Há 3 boletos a vencer nesta semana, somando R$ 4.380,00.' },
-  ]
   return (
     <section id="assistente" className="overflow-hidden bg-white py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
-        <Heading center={false} over="Assistente" title="Ele também tira as dúvidas da equipe" text="Toque no chef no canto da tela, escolha o assunto e ele explica, mostra os números do momento e leva para a página certa. Não é inteligência artificial: funciona por assuntos prontos." />
-        <div className="relative mx-auto w-full max-w-[420px]">
+        <Heading center={false} over="Assistente" title="Ele também tira as dúvidas da equipe" text="Toque no chef no canto da tela e escolha o assunto. Ele resume os números do momento, atualiza os dados e te leva direto para a página certa. Não é inteligência artificial: funciona por assuntos prontos." />
+        <div className="relative mx-auto flex w-full max-w-[420px] justify-center">
           <Blob d={1} className="absolute -inset-8 size-[calc(100%+4rem)] opacity-90" />
-          <div className="relative rounded-[2rem] bg-white p-5 shadow-[0_30px_60px_-25px_rgba(14,31,58,.55)]">
-            <div className="flex items-center gap-3">
-              <img src="/divino-assistente-azul.png" alt="" width="40" height="40" className="size-10 object-contain" />
-              <p className="lp-h text-sm text-ink-900">Assistente Divino</p>
-            </div>
-            <div className="mt-4 space-y-2.5">
-              {chat.map((m, i) => (
-                <div key={i} className={m.me ? 'flex justify-end' : 'flex'}>
-                  <p className={`max-w-[82%] rounded-2xl px-4 py-2.5 text-sm ${m.me ? 'rounded-br-md bg-gold-500 font-bold text-white' : 'rounded-bl-md bg-[#fff3e8] text-ink-900'}`}>{m.t}</p>
-                </div>
-              ))}
-            </div>
-            <p className="mt-3 text-right text-[10px] text-ink-300">exemplo</p>
-          </div>
+          <div className="relative py-6"><AssistentePainel /></div>
         </div>
       </div>
     </section>
@@ -373,6 +400,8 @@ export function Landing() {
       <FacaMais />
       <ComoFunciona />
       <OQueFaz />
+      <Compras />
+      <Pagamentos />
       <VisaoGeral />
       <Assistente />
       <ParaQuem />
