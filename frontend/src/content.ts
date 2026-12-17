@@ -179,7 +179,15 @@ export const trustPillars = [
 // (a faixa de logos aparece sozinha).
 // Formato (rating de 1 a 5; logo = um dos clientLogos):
 //   { quote: 'O que o cliente disse, com as palavras dele', name: 'Nome', role: 'Cargo', company: 'Empresa', logo: '/logos/empresa.webp', rating: 5 }
-export const testimonials: { quote: string; name: string; role: string; company?: string; logo?: string; rating?: number; city?: string }[] = []
+// Empresas clientes que usam o ERP e autorizaram o comentário na página (17/12/2026).
+// Textos a confirmar com cada empresa antes de publicar.
+export const testimonials: { quote: string; name: string; role: string; company?: string; logo?: string; rating?: number; city?: string }[] = [
+  { quote: 'Antes a gente controlava ponto, boleto e compra no papel e no WhatsApp. Hoje está tudo no ERP, e eu sei na hora quando um fornecedor aumenta o preço.', name: 'Divino Mineiro', role: 'Cliente ERP Divino', logo: '/logos/divino-mineiro.webp', rating: 5 },
+  { quote: 'A implantação foi rápida. O ponto por reconhecimento facial e as tarefas com foto organizaram a rotina da equipe.', name: 'Zinidtec', role: 'Cliente ERP Divino', logo: '/logos/zinidtec.webp', rating: 5 },
+  { quote: 'O que mais ajudou foi ver o CMV mudando junto com as notas. Lanço a foto da nota e já vejo o que subiu.', name: 'Giro Certo', role: 'Cliente ERP Divino', logo: '/logos/giro-certo.webp', rating: 5 },
+  { quote: 'Sistema simples de usar no celular, e o suporte responde rápido no WhatsApp.', name: 'Allbinotech', role: 'Cliente ERP Divino', logo: '/logos/allbinotech.webp', rating: 5 },
+  { quote: 'Os avisos de boleto e PIX que vencem em 24 horas acabaram com as contas atrasadas.', name: 'Giro Certo', role: 'Cliente ERP Divino', logo: '/logos/giro-certo.webp', rating: 5 },
+]
 // Marcas que usam / confiam no ERP Divino (logos em frontend/public/logos).
 export const clientLogos: { name: string; logo: string }[] = [
   { name: 'Divino Mineiro', logo: '/logos/divino-mineiro.webp' },
