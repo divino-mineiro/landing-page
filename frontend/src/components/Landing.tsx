@@ -1,7 +1,7 @@
 // Landing 2.2 — estilo da referência "Forcha": gradiente forte, ondas, formas redondas
 // e a dupla Divino Mineiro ERP como personagens. Telas do sistema em miniatura nos cards.
 import {
-  Bell, Camera, Check, ClipboardCheck, Mail, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
+  Bell, Check, ClipboardCheck, Mail, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { brand, faq } from '../content'
@@ -66,18 +66,6 @@ function Blob({ className = '', d = 0 }: { className?: string; d?: 0 | 1 }) {
 }
 
 /* ---------------- 1. Abertura ---------------- */
-function Bubble({ icon: Icon, t, d, className }: { icon: LucideIcon; t: string; d: string; className: string }) {
-  return (
-    <div className={`bob absolute flex items-center gap-2.5 rounded-2xl bg-white py-2.5 pr-4 pl-2.5 text-left shadow-[0_18px_40px_-15px_rgba(0,0,0,.45)] ${className}`}>
-      <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-orange-100 text-gold-500"><Icon className="size-4.5" /></span>
-      <span className="leading-tight">
-        <span className="block text-[13px] font-bold text-ink-900">{t}</span>
-        <span className="block text-xs text-ink-500">{d}</span>
-      </span>
-    </div>
-  )
-}
-
 function Hero() {
   return (
     <section id="topo" className={`relative overflow-hidden ${GRAD} pt-24 text-white`}>
@@ -102,8 +90,8 @@ function Hero() {
         <div className="relative mx-auto w-full max-w-[600px]">
           <div aria-hidden className="absolute inset-x-[6%] bottom-0 top-[12%] rounded-t-full bg-white/15 [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" />
           <img src="/dupla-divino.webp" alt="A dupla do Divino Mineiro ERP, de braços cruzados, com a camisa da marca" width="1200" height="800" className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" fetchPriority="high" />
-          <Bubble icon={ScanFace} t="Equipe completa" d="12 de 12 bateram o ponto" className="bottom-[22%] left-0 sm:-left-6" />
-          <Bubble icon={Camera} t="Tarefa aprovada" d="Fechar caixa · 2 fotos" className="bottom-[40%] -right-2 hidden sm:flex lg:-right-10 [animation-delay:-2.5s]" />
+          <img src="/mockup-visao-geral.webp" alt="Início do sistema com boletos, variação de preços e usuários online" width="1448" height="1086" className="bob absolute bottom-[2%] -left-[4%] w-[44%] drop-shadow-[0_18px_30px_rgba(0,0,0,.35)] sm:-left-[8%] lg:-left-[2%] xl:-left-[8%]" />
+          <img src="/mockup-compras.webp" alt="Solicitações de compra e pedido enviado pelo WhatsApp" width="1448" height="1086" className="bob absolute -right-[1%] -bottom-[3%] w-[36%] drop-shadow-[0_18px_30px_rgba(0,0,0,.35)] [animation-delay:-2.5s] sm:-right-[12%] lg:-right-[4%] xl:-right-[13%]" />
         </div>
       </div>
       <Wave className="-mt-px" />
