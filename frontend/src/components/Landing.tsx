@@ -8,6 +8,7 @@ import {
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { brand, faq } from '../content'
+import { DashboardScreen, screens } from './screens'
 
 const mail = (subject = 'Quero conhecer o ERP Divino') =>
   `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Olá! Gostaria de conhecer o ${brand.name}.`)}`
@@ -161,34 +162,34 @@ function ComoFunciona() {
 }
 
 /* ---------- 3. O que ele faz (linhas alternadas) ---------- */
-type Job = { icon: LucideIcon; kicker: string; t: string; d: string; bullets: string[]; card: { icon: LucideIcon; t: string; v: string; tone: string }[] }
+type Job = { screen?: keyof typeof screens; icon: LucideIcon; kicker: string; t: string; d: string; bullets: string[]; card: { icon: LucideIcon; t: string; v: string; tone: string }[] }
 const jobs: Job[] = [
   {
-    icon: ScanFace, kicker: 'Ele controla o ponto', t: 'Sabe quem chegou, quem atrasou e quem faltou.',
+    screen: 'ponto', icon: ScanFace, kicker: 'Ele controla o ponto', t: 'Sabe quem chegou, quem atrasou e quem faltou.',
     d: 'O tablet da entrada vira terminal de ponto. A pessoa olha para a câmera, vira o rosto e a batida fica registrada.',
     bullets: ['Prova de vida: foto impressa ou na tela não passa', 'Faltas, atrasos e saldo calculados, com feriados e folgas', 'Cada funcionário vê a própria apuração'],
     card: [{ icon: ScanFace, t: 'Maria · Entrada', v: '07:58', tone: 'text-emerald-600' }, { icon: AlarmClock, t: 'Atrasos no mês', v: '1', tone: 'text-red-600' }, { icon: CalendarCheck2, t: 'Saldo de horas', v: '+02:15', tone: 'text-emerald-600' }],
   },
   {
-    icon: ClipboardCheck, kicker: 'Ele cobra a rotina', t: 'Distribui as tarefas e só aceita o que foi provado.',
+    screen: 'tarefas', icon: ClipboardCheck, kicker: 'Ele cobra a rotina', t: 'Distribui as tarefas e só aceita o que foi provado.',
     d: 'As tarefas recorrentes aparecem sozinhas. Para concluir, a pessoa manda de 1 a 3 fotos, e você aprova ou devolve.',
     bullets: ['Quadro de tarefas por pessoa e por setor', 'Foto obrigatória para concluir', 'Ranking de pontos e Zona de tarefas para motivar a equipe'],
     card: [{ icon: Camera, t: 'Fechar caixa', v: '2/2 fotos', tone: 'text-gold-600' }, { icon: Check, t: 'Aprovadas hoje', v: '18', tone: 'text-emerald-600' }, { icon: Trophy, t: '1º no ranking', v: '2.215 pts', tone: 'text-amber-600' }],
   },
   {
-    icon: TrendingUp, kicker: 'Ele vigia os preços', t: 'Confere cada nota e avisa quando o fornecedor aumentou.',
+    screen: 'cmv', icon: TrendingUp, kicker: 'Ele vigia os preços', t: 'Confere cada nota e avisa quando o fornecedor aumentou.',
     d: 'Mande o XML ou tire foto da nota. Cada item é comparado com a última compra, e o gráfico mostra quem subiu em 1, 7 ou 30 dias.',
     bullets: ['Preço antes e agora, item por item', 'Ficha técnica e CMV, com exportação em Excel e PDF', 'Pedido ao fornecedor com a mensagem pronta para o WhatsApp'],
     card: [{ icon: TrendingUp, t: 'Queijo muçarela', v: '+10,6%', tone: 'text-red-600' }, { icon: TrendingUp, t: 'Filé mignon', v: '+7,7%', tone: 'text-red-600' }, { icon: TrendingUp, t: 'Tomate', v: '−13,2%', tone: 'text-emerald-600' }],
   },
   {
-    icon: Wallet, kicker: 'Ele cuida das contas', t: 'Não deixa boleto vencer escondido e fecha a DRE do mês.',
+    screen: 'financeiro', icon: Wallet, kicker: 'Ele cuida das contas', t: 'Não deixa boleto vencer escondido e fecha a DRE do mês.',
     d: 'Aponte a câmera para o código de barras e o boleto entra com valor e vencimento. Importe o extrato e concilie sem digitar.',
     bullets: ['Leitura de boleto pela câmera e QR Code de PIX', 'Extrato em OFX ou CSV, conciliação e DRE gerencial', 'Despesas fixas e uso pessoal separados do caixa'],
     card: [{ icon: Receipt, t: 'Boletos a vencer', v: '3', tone: 'text-amber-600' }, { icon: Wallet, t: 'Pagos no mês', v: 'R$ 18.420', tone: 'text-emerald-600' }, { icon: ChartNoAxesCombined, t: 'Resultado (DRE)', v: 'R$ 37.300', tone: 'text-ink-900' }],
   },
   {
-    icon: Bike, kicker: 'Ele fecha a semana', t: 'Sabe quem trabalhou e quanto cada um tem a receber.',
+    screen: 'motoboys', icon: Bike, kicker: 'Ele fecha a semana', t: 'Sabe quem trabalhou e quanto cada um tem a receber.',
     d: 'Motoboys e diaristas numa grade semanal: trabalhou, folga ou pendente, com frete e diária. No fim de semana, ele avisa quem falta pagar.',
     bullets: ['Grade da semana por pessoa e por dia', 'Pagar o dia com um toque', 'Escala de diaristas por data'],
     card: [{ icon: Bike, t: 'Rafael · semana', v: 'R$ 506', tone: 'text-ink-900' }, { icon: Bell, t: 'Pagamentos pendentes', v: '2', tone: 'text-red-600' }, { icon: CalendarCheck2, t: 'Diaristas hoje', v: '1', tone: 'text-ink-900' }],
@@ -224,6 +225,30 @@ function JobVisual({ job, i }: { job: Job; i: number }) {
   )
 }
 
+function ScreenVisual({ job, i }: { job: Job; i: number }) {
+  const Screen = screens[job.screen!]
+  return (
+    <div className="relative">
+      <Blob variant={(i % 3) as 0 | 1 | 2} className="pointer-events-none absolute -top-10 -left-10 size-56 opacity-80 sm:size-72" />
+      <Blob variant={((i + 1) % 3) as 0 | 1 | 2} className="pointer-events-none absolute -right-8 -bottom-10 size-40 opacity-60 sm:size-56" />
+      <div className="relative"><Screen /></div>
+    </div>
+  )
+}
+
+function Telas() {
+  return (
+    <section id="telas" className="relative overflow-hidden bg-white pb-24">
+      <Title kicker="Veja por dentro" title="Tudo o que acontece na empresa, numa tela só" text="Esta é a Visão geral do sistema: pagamentos, boletos, PIX, tarefas e agendas, atualizados o tempo todo." />
+      <div className="relative mx-auto mt-14 max-w-5xl px-5">
+        <Blob variant={1} className="pointer-events-none absolute -top-16 -left-16 size-72 opacity-70" />
+        <Blob variant={2} className="pointer-events-none absolute -right-12 -bottom-16 size-80 opacity-60" />
+        <div className="relative"><DashboardScreen /></div>
+      </div>
+    </section>
+  )
+}
+
 function Recursos() {
   return (
     <section id="recursos" className="relative overflow-hidden bg-[#fbf6f1] py-24">
@@ -231,9 +256,11 @@ function Recursos() {
       <Title kicker="O que ele faz" title="A empresa funciona mesmo quando você não está lá" text="Cada tarefa de um bom gerente, feita todos os dias, sem esquecer nada." />
       <div className="relative mx-auto mt-16 max-w-6xl space-y-24 px-5">
         {jobs.map((j, i) => (
-          <div key={j.kicker} className="grid items-center gap-10 md:grid-cols-2 md:gap-14">
-            <div className={i % 2 ? 'md:order-2' : ''}><JobVisual job={j} i={i} /></div>
-            <div>
+          <div key={j.kicker} className={`grid gap-10 lg:gap-14 ${j.screen ? 'items-start' : 'items-center'} ${j.screen ? (i % 2 ? 'lg:grid-cols-[1fr_1.45fr]' : 'lg:grid-cols-[1.45fr_1fr]') : 'md:grid-cols-2'}`}>
+            <div className={`relative min-w-0 ${i % 2 ? (j.screen ? 'lg:order-2' : 'md:order-2') : ''}`}>
+              {j.screen ? <ScreenVisual job={j} i={i} /> : <JobVisual job={j} i={i} />}
+            </div>
+            <div className={j.screen ? 'lg:sticky lg:top-28' : ''}>
               <Kicker>{String(i + 1).padStart(2, '0')} · {j.kicker}</Kicker>
               <h3 className="mt-3 text-2xl font-bold tracking-tight text-balance text-ink-950 sm:text-3xl">{j.t}</h3>
               <p className="mt-4 text-lg leading-relaxed text-ink-700">{j.d}</p>
@@ -466,6 +493,7 @@ export function Landing() {
     <>
       <Hero />
       <ComoFunciona />
+      <Telas />
       <Recursos />
       <ParaQuem />
       <Assistente />
