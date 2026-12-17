@@ -115,11 +115,9 @@ function FacaMais() {
   return (
     <section className="overflow-hidden bg-white py-16 sm:py-24">
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
-        <div className="relative mx-auto aspect-square w-full max-w-[440px]">
-          <Blob className="absolute inset-0 size-full" />
-          <div className="absolute inset-[9%] overflow-hidden rounded-full bg-[#fff3e8]">
-            <img src="/dupla-divino.webp" alt="" width="1200" height="800" className="absolute bottom-0 left-1/2 h-[92%] w-auto max-w-none -translate-x-1/2" loading="lazy" />
-          </div>
+        <div className="relative mx-auto grid aspect-square w-full max-w-[480px] place-items-center">
+          <Blob className="absolute inset-[6%] size-[88%]" />
+          <img src="/dispositivos-divino.webp" alt="ERP Divino no tablet, no notebook e no celular" width="1671" height="941" className="relative block h-auto w-[112%] max-w-none drop-shadow-[0_30px_40px_rgba(14,31,58,.35)]" loading="lazy" />
         </div>
         <div>
           <Heading center={false} title="Faça mais com a sua equipe, com menos correria" text={`O ${brand.name} nasceu dentro de um restaurante em operação. Ele assume a parte repetitiva da gerência para você cuidar do que importa: o cliente, o produto e o crescimento.`} />
