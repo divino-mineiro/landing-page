@@ -47,9 +47,9 @@ export function Hero() {
               className="block h-auto w-full object-contain object-bottom"
             />
             {/* Cards de vidro flutuando em volta da foto (dados de exemplo) */}
-            <FloatCard className="top-[1%] left-0 sm:top-[10%] sm:-left-2 md:max-lg:hidden lg:-left-8" icon={<ScanFace className="size-5 text-leaf-500" />} tom="bg-emerald-100" titulo="Ponto registrado" linha="Maria · 08:02" selo="Facial" />
-            <FloatCard className="top-[13%] right-0 float-slow sm:top-[24%] sm:-right-2 md:max-lg:hidden lg:-right-6" icon={<Receipt className="size-5 text-gold-500" />} tom="bg-orange-100" titulo="Boleto vence hoje" linha="R$ 2.140,90" selo="Pendente" />
-            <FloatCard className="bottom-[14%] left-0 hidden sm:-left-4 sm:flex lg:-left-12" icon={<ClipboardCheck className="size-5 text-leaf-500" />} tom="bg-emerald-100" titulo="Tarefa concluída" linha="Câmara fria · com foto" selo="Aprovada" atraso />
+            <FloatCard className="top-[10%] max-lg:hidden lg:-left-8" icon={<ScanFace className="size-5 text-leaf-500" />} tom="bg-emerald-100" titulo="Ponto registrado" linha="Maria · 08:02" selo="Facial" />
+            <FloatCard className="top-[36%] float-slow max-lg:hidden lg:-right-6" icon={<Receipt className="size-5 text-gold-500" />} tom="bg-orange-100" titulo="Boleto vence hoje" linha="R$ 2.140,90" selo="Pendente" />
+            <FloatCard className="bottom-[10%] left-0 lg:-left-12 sm:-left-2" icon={<ClipboardCheck className="size-5 text-leaf-500" />} tom="bg-emerald-100" titulo="Tarefa concluída" linha="Câmara fria · com foto" selo="Aprovada" atraso />
           </div>
         </div>
       </section>
