@@ -1,6 +1,6 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { brand, nav, trial } from '../content'
+import { brand, nav } from '../content'
 import { Cta } from './Cta'
 
 export function Logo({ light = false }: { light?: boolean }) {
@@ -41,11 +41,8 @@ export function Header() {
               {n.label}
             </a>
           ))}
-          <Cta intent="demo" variant="outline" className="!border-2 !border-gold-500 whitespace-nowrap px-4 py-2 text-sm !text-gold-500">
+          <Cta intent="demo" className="whitespace-nowrap px-4 py-2 text-sm">
             Contratar agora
-          </Cta>
-          <Cta intent="trial" className="whitespace-nowrap px-4 py-2 text-sm">
-            {trial.cta}
           </Cta>
           <a href="#" className="hidden whitespace-nowrap text-sm text-ink-700 xl:inline">Já é cliente? <b className="text-gold-500">Entrar</b></a>
         </nav>
@@ -65,8 +62,8 @@ export function Header() {
               {n.label}
             </a>
           ))}
-          <Cta intent="trial" onClick={() => setOpen(false)} className="mt-2 flex w-full px-4 py-3">
-            {trial.cta}
+          <Cta intent="demo" onClick={() => setOpen(false)} className="mt-2 flex w-full px-4 py-3">
+            Contratar agora
           </Cta>
         </nav>
       )}
