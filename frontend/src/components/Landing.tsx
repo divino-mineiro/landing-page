@@ -100,10 +100,10 @@ function Hero() {
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-[600px]">
-          <div aria-hidden className="absolute inset-x-[6%] bottom-0 top-[12%] rounded-t-full bg-white/15" />
-          <img src="/dupla-divino.webp" alt="A dupla do Divino Mineiro ERP, de braços cruzados, com a camisa da marca" width="1200" height="800" className="relative block h-auto w-full" fetchPriority="high" />
-          <Bubble icon={ScanFace} t="Equipe completa" d="12 de 12 bateram o ponto" className="top-[18%] -left-2 sm:left-0" />
-          <Bubble icon={Camera} t="Tarefa aprovada" d="Fechar caixa · 2 fotos" className="top-[44%] -right-2 hidden sm:flex [animation-delay:-2.5s]" />
+          <div aria-hidden className="absolute inset-x-[6%] bottom-0 top-[12%] rounded-t-full bg-white/15 [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" />
+          <img src="/dupla-divino.webp" alt="A dupla do Divino Mineiro ERP, de braços cruzados, com a camisa da marca" width="1200" height="800" className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" fetchPriority="high" />
+          <Bubble icon={ScanFace} t="Equipe completa" d="12 de 12 bateram o ponto" className="bottom-[22%] left-0 sm:-left-6" />
+          <Bubble icon={Camera} t="Tarefa aprovada" d="Fechar caixa · 2 fotos" className="bottom-[40%] -right-2 hidden sm:flex lg:-right-10 [animation-delay:-2.5s]" />
         </div>
       </div>
       <Wave className="-mt-px" />
@@ -362,7 +362,7 @@ function Contato() {
             {brand.whatsapp && <Pill href={`https://wa.me/${brand.whatsapp}?text=${msg}`} variant="outlineLight"><MessageCircle className="size-4" /> WhatsApp</Pill>}
           </div>
         </div>
-        <img src="/dupla-divino.webp" alt="" width="1200" height="800" className="mx-auto block h-auto w-full max-w-[460px]" loading="lazy" />
+        <img src="/dupla-divino.webp" alt="" width="1200" height="800" className="mx-auto block h-auto w-full max-w-[460px] [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" loading="lazy" />
       </div>
     </section>
   )
