@@ -11,13 +11,16 @@ export function Hero() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-ink-950">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/90 py-1 pr-3 pl-1 text-xs font-semibold shadow-sm backdrop-blur">
                 <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2 py-0.5 text-gold-600"><Sparkles className="size-3" /> Novo</span>
-                <ClipboardCheck className="size-3.5 text-gold-600" /> Feito na operação, não no escritório
+                <ClipboardCheck className="size-3.5 text-gold-600" /> Seu gerente digital
               </span>
               <span className="text-sm"><b>30+ telas</b> numa conta só</span>
             </div>
             <h1 className="mt-4 max-w-xl text-[clamp(1.75rem,3.4vw,2.625rem)] text-balance leading-[1.08] font-bold tracking-tight text-white">
-              Sua <span className="text-ink-950">equipe na rotina</span> e sua empresa na palma da mão
+              O <span className="text-ink-950">gerente</span> que sua empresa precisava. E que <span className="text-ink-950">nunca tira folga</span>.
             </h1>
+            <p className="mt-3 max-w-xl text-base leading-relaxed text-white/90 sm:text-lg">
+              Distribui as tarefas, confere com foto, controla o ponto, vigia os gastos e te avisa quando algo sai do trilho.
+            </p>
             <div className="mt-5 flex flex-wrap gap-x-3 gap-y-3">
               <div>
                 <Cta intent="trial" variant="dark" className="!bg-ink-950 min-h-14 whitespace-nowrap px-5 py-3.5 text-[15px] sm:px-6 sm:text-base !text-white hover:!bg-ink-800">{trial.cta}</Cta>

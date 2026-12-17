@@ -1,5 +1,5 @@
 import { Check, X } from 'lucide-react'
-import { beforeAfter, comparison, impact, segments, showcases, trial } from '../content'
+import { assistant, beforeAfter, comparison, impact, segments, showcases, trial } from '../content'
 import { CountUp, Reveal } from '../lib/motion'
 import { Cta } from './Cta'
 import { DashboardScreen, screens } from './screens'
@@ -63,9 +63,9 @@ export function Overview() {
     <section id="recursos" className="bg-white pt-20 pb-8 lg:pt-24">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-600">Recursos</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-ink-950 sm:text-5xl">Feito para a correria de quem tem equipe.</h2>
-          <p className="mt-4 text-lg text-ink-700">Estas são as telas do sistema. Cada uma resolve um problema que todo dono de negócio conhece.</p>
+          <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-600">O que ele faz</p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-ink-950 sm:text-5xl">A empresa funciona mesmo quando você não está lá.</h2>
+          <p className="mt-4 text-lg text-ink-700">O ERP Divino faz o trabalho de um gerente: passa o serviço, cobra, confere e te avisa. Você acompanha tudo por esta tela.</p>
           <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Para quem é">
             {segments.map((s) => (
               <li key={s} className="rounded-full border border-[#ded3c8] bg-paper px-3 py-1 text-sm font-medium text-ink-700">{s}</li>
@@ -126,7 +126,7 @@ export function Comparison() {
       <div className="mx-auto max-w-4xl px-5">
         <Reveal className="text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-600">Comparativo</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-ink-950 sm:text-5xl">Uma tela no lugar de cinco gambiarras.</h2>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-ink-950 sm:text-5xl">O que muda quando a empresa tem um gerente de olho.</h2>
         </Reveal>
         <Reveal delay={1} className="mt-12 overflow-hidden rounded-2xl border border-[#ded3c8] bg-white shadow-card">
           <div className="grid grid-cols-[1.6fr_1fr_1fr] items-end border-b border-[#ded3c8] bg-paper-2/60 text-xs font-bold uppercase tracking-wide sm:text-sm">
@@ -152,6 +152,50 @@ export function Comparison() {
           <Cta intent="trial" arrow className="px-7 py-4 text-base">
             {trial.cta}
           </Cta>
+        </Reveal>
+      </div>
+    </section>
+  )
+}
+
+export function Assistant() {
+  return (
+    <section id="assistente" className="bg-ink-950 py-24 text-paper">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 lg:grid-cols-[1fr_1fr]">
+        <Reveal>
+          <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-sm font-semibold text-gold-400">{assistant.kicker}</span>
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-balance sm:text-4xl">{assistant.title}</h2>
+          <p className="mt-4 text-lg leading-relaxed text-paper/75">{assistant.text}</p>
+          <ul className="mt-6 flex flex-wrap gap-2">
+            {assistant.topics.map((t) => (
+              <li key={t} className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-sm text-paper/85">{t}</li>
+            ))}
+          </ul>
+        </Reveal>
+        <Reveal delay={1} className="min-w-0">
+          <div className="mx-auto max-w-md overflow-hidden rounded-3xl border border-white/10 bg-paper text-ink-900 shadow-[0_30px_60px_-20px_rgba(0,0,0,.6)]">
+            <div className="flex items-center gap-3 border-b border-[#ded3c8] bg-white px-4 py-3">
+              <img src="/divino-assistente-azul.png" alt="" className="size-10 rounded-xl" />
+              <div>
+                <p className="text-sm font-bold">Assistente Divino</p>
+                <p className="text-xs text-ink-500">Escolha um assunto</p>
+              </div>
+              <span className="ml-auto rounded-md bg-paper-2 px-1.5 py-0.5 text-[10px] font-medium text-ink-500">exemplo</span>
+            </div>
+            <div className="space-y-3 p-4">
+              {assistant.chat.map((m, i) => (
+                <div key={i} className={m.from === 'user' ? 'flex justify-end' : 'flex items-end gap-2'}>
+                  {m.from === 'bot' && <img src="/divino-assistente-azul.png" alt="" className="size-7 shrink-0 rounded-lg" />}
+                  <p className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-sm leading-snug ${m.from === 'user' ? 'rounded-br-md bg-gold-500 font-semibold text-white' : 'rounded-bl-md border border-[#ded3c8] bg-white'}`}>{m.text}</p>
+                </div>
+              ))}
+              <div className="flex flex-wrap gap-1.5 pt-1">
+                {['Ponto', 'Tarefas', 'DRE e extratos', 'Motoboys'].map((t) => (
+                  <span key={t} className="rounded-full border border-gold-500/40 bg-orange-50 px-2.5 py-1 text-xs font-semibold text-gold-600">{t}</span>
+                ))}
+              </div>
+            </div>
+          </div>
         </Reveal>
       </div>
     </section>

@@ -23,8 +23,8 @@ export const trial = {
 }
 
 export const hero = {
-  eyebrow: 'Gestão para empresas com equipe',
-  title: 'A empresa inteira rodando na mesma tela.',
+  eyebrow: 'Seu gerente digital',
+  title: 'O gerente que sua empresa precisava. E que nunca tira folga.',
   subtitle:
     'Ponto com reconhecimento facial, tarefas com foto, motoboys, fornecedores, CMV e financeiro. Nasceu dentro de uma operação de verdade, não numa planilha de escritório.',
   secondaryCta: 'Agendar demonstração',
@@ -62,8 +62,8 @@ export type Showcase = {
 export const showcases: Showcase[] = [
   {
     id: 'ponto',
-    kicker: 'Ponto',
-    title: 'O ponto batido pelo rosto, no tablet da entrada.',
+    kicker: 'Ele controla o ponto',
+    title: 'Sabe quem chegou, quem atrasou e quem faltou. Sem você perguntar.',
     text: 'O tablet abre direto no terminal, em tela cheia, sem menu e sem acesso a mais nada. A pessoa olha de frente, vira o rosto e pronto: o sistema reconhece quem é e registra a batida.',
     bullets: [
       'Prova de vida em dois passos: foto impressa ou na tela não passa',
@@ -75,8 +75,8 @@ export const showcases: Showcase[] = [
   },
   {
     id: 'tarefas',
-    kicker: 'Rotina da equipe',
-    title: 'Tarefa só termina com foto. E vale ponto no ranking.',
+    kicker: 'Ele cobra a rotina',
+    title: 'Distribui as tarefas, cobra a foto e só dá como feito o que foi provado.',
     text: 'As tarefas recorrentes aparecem no horário certo, cada pessoa tem o próprio quadro e o checklist vai sendo marcado durante a execução.',
     bullets: [
       'De 1 a 3 fotos obrigatórias para concluir, sem exceção',
@@ -88,8 +88,8 @@ export const showcases: Showcase[] = [
   },
   {
     id: 'cmv',
-    kicker: 'Compras e CMV',
-    title: 'Tire foto da nota. Veja na hora quanto o fornecedor aumentou.',
+    kicker: 'Ele vigia os preços',
+    title: 'Confere cada nota e avisa quando o fornecedor aumentou.',
     text: 'Mande o XML ou fotografe a nota fiscal. O sistema compara cada item com a última compra e aprende qual produto é qual para as próximas notas.',
     bullets: [
       'Preço antes → agora, item por item, em vermelho e verde',
@@ -101,8 +101,8 @@ export const showcases: Showcase[] = [
   },
   {
     id: 'financeiro',
-    kicker: 'Financeiro',
-    title: 'Boleto por foto, PIX com QR Code e DRE do mês.',
+    kicker: 'Ele cuida das contas',
+    title: 'Não deixa boleto vencer escondido e fecha a DRE do mês.',
     text: 'Aponte a câmera para o código de barras e o boleto entra com valor e vencimento. Importe o extrato do banco e concilie sem digitar.',
     bullets: [
       'Leitura do código de barras do boleto pela câmera',
@@ -114,8 +114,8 @@ export const showcases: Showcase[] = [
   },
   {
     id: 'motoboys',
-    kicker: 'Motoboys e diaristas',
-    title: 'Motoboys e diaristas sem papelzinho.',
+    kicker: 'Ele fecha a semana',
+    title: 'Sabe quem trabalhou, quanto cada um tem a receber e quem ainda não foi pago.',
     text: 'Marque quem trabalhou ou folgou em cada dia, lance o frete e pague o dia com um toque. Diaristas são escalados por data e pagos na mesma tela.',
     bullets: [
       'Grade da semana: trabalhou, folga ou pendente por dia',
@@ -145,15 +145,30 @@ export const modules: Module[] = [
 ]
 
 export const comparison = {
-  columns: ['Caderno + planilha + WhatsApp', 'ERP Divino'],
+  columns: ['Gestão no improviso', 'Com o gerente digital'],
   rows: [
-    'Ponto com reconhecimento facial',
-    'Prova em foto de cada tarefa',
-    'Variação de preço do fornecedor',
-    'Fechamento de motoboys e diaristas',
-    'Boleto por foto e PIX com QR Code',
-    'Permissões e registro de quem fez o quê',
-    'Tudo no celular da equipe',
+    'Está de olho todos os dias, inclusive fim de semana e feriado',
+    'Confere cada tarefa com foto antes de dar como feita',
+    'Sabe na hora quem faltou ou atrasou',
+    'Percebe quando o fornecedor aumenta o preço',
+    'Lembra do boleto e do pagamento de motoboys e diaristas',
+    'Registra quem fez o quê, e quando',
+    'Responde a equipe e mostra o caminho de cada tela',
+  ],
+}
+
+// Assistente guiado do sistema (o "chef" no canto da tela). Não é IA generativa:
+// funciona por tópicos e consulta os dados atuais da tela escolhida.
+export const assistant = {
+  kicker: 'Ele conversa com a equipe',
+  title: 'Um assistente dentro do sistema, para o dono e para cada funcionário.',
+  text: 'Toque no chef no canto da tela, escolha o assunto e ele explica, mostra os números do momento e leva direto para a página certa. Cada pessoa só vê o que tem permissão para ver.',
+  topics: ['Ponto e apuração', 'Tarefas e Zona de tarefas', 'Ranking', 'Boletos e PIX', 'DRE e extratos', 'Motoboys e diaristas', 'Fornecedores e CMV', 'Estoque e inventário'],
+  chat: [
+    { from: 'user', text: 'Ranking' },
+    { from: 'bot', text: 'O ranking conta só tarefas aprovadas. Neste mês, a Juliana lidera com 2.215 pontos.' },
+    { from: 'user', text: 'Boletos' },
+    { from: 'bot', text: 'Há 3 boletos a vencer nesta semana, somando R$ 4.380,00. Quer abrir a página de Boletos?' },
   ],
 }
 
@@ -194,6 +209,8 @@ export const plans = [
 ]
 
 export const faq = [
+  { q: 'O ERP Divino substitui um gerente?', a: 'Ele assume a parte repetitiva da gerência: distribuir tarefas, cobrar e conferir com foto, controlar o ponto, lembrar de pagamentos e avisar quando algo sai do trilho. As decisões continuam com você e com quem você escolher.' },
+  { q: 'O assistente é inteligência artificial?', a: 'Não. É um assistente guiado: você escolhe o assunto e ele explica a tela, mostra os números atuais que você tem permissão para ver e leva até a página certa.' },
   { q: 'Preciso instalar alguma coisa?', a: 'Não. O sistema roda no navegador do celular, do tablet ou do computador. Para o ponto, basta um tablet ou celular com câmera na entrada.' },
   { q: 'O ponto substitui o relógio de ponto homologado?', a: 'O ERP Divino faz o controle de jornada interno: batidas, faltas, atrasos e saldo. Se a sua empresa precisa de ponto eletrônico nos termos da Portaria 671 do MTE, confirme com seu contador antes de trocar o equipamento.' },
   { q: 'O reconhecimento facial é seguro?', a: 'Ele pede o rosto de frente e depois virado, o que barra foto impressa ou na tela de outro celular. O rosto só é cadastrado com o consentimento do funcionário, conforme a LGPD.' },
