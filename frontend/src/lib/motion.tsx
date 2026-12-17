@@ -3,7 +3,8 @@ import { useEffect, useRef, useState, type ElementType, type ReactNode } from 'r
 /** Liga a classe .is-in quando o elemento entra na tela (uma vez só). */
 export function useInView<T extends Element>(threshold = 0.2) {
   const ref = useRef<T>(null)
-  const [inView, setInView] = useState(false)
+  // Sem animações: tudo já começa "na tela", no estado final.
+  const [inView, setInView] = useState(true)
   useEffect(() => {
     const el = ref.current
     if (!el) return
@@ -45,7 +46,8 @@ export function Reveal({
   )
 }
 
-const reduced = () => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+/** Animações desligadas na página toda (a pedido): números, telas e textos aparecem prontos. */
+const reduced = () => true
 
 /** Número que conta de 0 até o valor quando aparece na tela. */
 export function CountUp({ value, duration = 1400, format = (n: number) => String(n) }: { value: number; duration?: number; format?: (n: number) => string }) {
