@@ -1,10 +1,7 @@
 import { SitePage, isSitePage } from './components/SitePage'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
-import { Hero } from './components/Hero'
-import { DirectContact } from './components/DirectContact'
-import { CtaBand, Faq, Plans } from './components/Sections'
-import { BeforeAfter, Overview, Showcases } from './components/Showcase'
+import { Landing } from './components/Landing'
 
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, '')
@@ -16,15 +13,7 @@ export default function App() {
       </a>
       <Header />
       <main>
-        <Hero />
-        <Overview />
-        {/* Faixa de segmentos e números (Segments, Impact) ficam fora por enquanto. */}
-        <BeforeAfter />
-        <Showcases />
-        <CtaBand />
-        <Plans />
-        <Faq />
-        <DirectContact />
+        <Landing />
       </main>
       <Footer />
     </>
