@@ -74,8 +74,8 @@ export function Showcases() {
             const Screen = screens[s.screen]
             const flip = i % 2 === 1
             return (
-              <div key={s.id} id={`recurso-${s.id}`} className={`grid items-center gap-10 lg:gap-12 ${flip ? 'lg:grid-cols-[1.5fr_1fr]' : 'lg:grid-cols-[1fr_1.5fr]'}`}>
-                <Reveal className={flip ? 'lg:order-2' : ''}>
+              <div key={s.id} id={`recurso-${s.id}`} className={`grid items-start gap-10 lg:gap-12 ${flip ? 'lg:grid-cols-[1.5fr_1fr]' : 'lg:grid-cols-[1fr_1.5fr]'}`}>
+                <Reveal className={`lg:sticky lg:top-28 ${flip ? 'lg:order-2' : ''}`}>
                   <span className="inline-flex items-center gap-2 rounded-full bg-orange-100 px-3 py-1 text-sm font-semibold text-gold-600">
                     <span className="tabular-nums">{String(i + 1).padStart(2, '0')}</span>
                     {s.kicker}
