@@ -12,7 +12,7 @@ export const brand = {
 }
 
 export const nav = [
-  { label: 'Como funciona', href: '#como-funciona' },
+  { label: 'Compras', href: '#compras' },
   { label: 'O que ele faz', href: '#recursos' },
   { label: 'Para quem', href: '#para-quem' },
   { label: 'Planos', href: '#planos' },
