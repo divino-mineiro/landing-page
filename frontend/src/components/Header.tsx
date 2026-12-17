@@ -1,12 +1,13 @@
 import { Menu, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
-import { brand, nav, trial } from '../content'
+import { brand, nav } from '../content'
 import { Cta } from './Cta'
 
 export function Logo({ light = false }: { light?: boolean }) {
   return (
     <a href="/#topo" className="flex items-center gap-2.5" aria-label={`${brand.name} — início`}>
-      <img src="/divino-erp-icon.png" alt="" width="40" height="40" className="size-10 shrink-0 object-contain" />
+      {/* Panela laranja no cabeçalho; branca no rodapé escuro. Sem fundo. */}
+      <img src={light ? '/divino-panela-branca.png' : '/divino-panela-laranja.png'} alt="" width="40" height="40" className="size-10 shrink-0 object-contain" />
       <span className={`whitespace-nowrap text-lg font-bold tracking-tight ${light ? 'text-paper' : 'text-ink-900'}`}>
         {brand.name}
       </span>
@@ -40,11 +41,8 @@ export function Header() {
               {n.label}
             </a>
           ))}
-          <Cta intent="demo" variant="outline" className="!border-2 !border-gold-500 whitespace-nowrap px-4 py-2 text-sm !text-gold-500">
+          <Cta intent="demo" className="whitespace-nowrap px-4 py-2 text-sm">
             Contratar agora
-          </Cta>
-          <Cta intent="trial" className="whitespace-nowrap px-4 py-2 text-sm">
-            {trial.cta}
           </Cta>
           <a href="#" className="hidden whitespace-nowrap text-sm text-ink-700 xl:inline">Já é cliente? <b className="text-gold-500">Entrar</b></a>
         </nav>
@@ -64,8 +62,8 @@ export function Header() {
               {n.label}
             </a>
           ))}
-          <Cta intent="trial" onClick={() => setOpen(false)} className="mt-2 flex w-full px-4 py-3">
-            {trial.cta}
+          <Cta intent="demo" onClick={() => setOpen(false)} className="mt-2 flex w-full px-4 py-3">
+            Contratar agora
           </Cta>
         </nav>
       )}

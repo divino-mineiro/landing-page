@@ -1,7 +1,7 @@
 // Todo o texto da landing fica aqui — edite sem mexer nos componentes.
 // Os recursos descritos foram levantados do código do sistema (divino-mineiro-erp, v2.1.19).
 const phone = (import.meta.env.VITE_WHATSAPP ?? '').replace(/[^0-9]/g, '')
-const email = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim()
+const email = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim() || 'contato@divinoerp.com.br'
 const validPhone = /^[1-9]\d{9,14}$/.test(phone) && phone !== '5500000000000'
 const validEmail = /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email) && !email.endsWith('@seudominio.com.br')
 
@@ -17,11 +17,9 @@ export const nav = [
   { label: 'Perguntas frequentes', href: '#duvidas' },
 ]
 
+// Ainda não há teste grátis: os botões levam ao contato.
 export const trial = {
-  days: 7,
-  cta: 'Testar grátis por 7 dias',
-  short: 'Testar grátis',
-  note: 'Sem cartão de crédito · Cancele quando quiser',
+  cta: 'Fale com a nossa equipe',
 }
 
 export const hero = {
@@ -183,44 +181,19 @@ export const testimonials: { quote: string; name: string; role: string; city?: s
 export const clientLogos: { name: string; logo: string }[] = []
 
 export const steps = [
-  { title: 'Fale conosco', text: 'Solicite seu teste pelo canal de contato disponível.' },
+  { title: 'Fale conosco', text: 'Mande um e-mail para contato@divinoerp.com.br.' },
   { title: 'Configuramos com você', text: 'Equipe, grupos de acesso, fornecedores e a rotina de tarefas da sua empresa.' },
-  { title: 'Use por 7 dias', text: 'Bata ponto, rode as tarefas e lance notas. Gostou? Escolha um plano. Não gostou? Não paga nada.' },
+  { title: 'Comece a usar', text: 'Bata ponto, rode as tarefas e lance notas com a sua equipe.' },
 ]
 
-// ATENÇÃO: valores de exemplo — ajuste antes de publicar.
+// Nomes, valores e descrições dos planos ainda em definição.
 export const plans = [
-  {
-    name: 'Essencial',
-    price: 'R$ 149',
-    period: '/mês',
-    description: 'Para organizar a rotina da equipe.',
-    items: ['Até 10 colaboradores', 'Tarefas com foto e ranking', 'Ponto e apuração', 'Agenda, mural e escala'],
-    featured: false,
-    cta: 'trial',
-  },
-  {
-    name: 'Profissional',
-    price: 'R$ 299',
-    period: '/mês',
-    description: 'Operação completa da empresa.',
-    items: ['Até 30 colaboradores', 'Tudo do Essencial', 'Terminal facial no tablet', 'Fornecedores, CMV e ficha técnica', 'Motoboys, diaristas e financeiro'],
-    featured: true,
-    cta: 'trial',
-  },
-  {
-    name: 'Rede',
-    price: 'Sob consulta',
-    period: '',
-    description: 'Para quem tem mais de uma unidade.',
-    items: ['Colaboradores ilimitados', 'Tudo do Profissional', 'Implantação acompanhada', 'Treinamento da equipe', 'Gerente de conta'],
-    featured: false,
-    cta: 'demo',
-  },
+  { name: 'Básico', price: 'R$', period: '', description: '', items: [] as string[], featured: false },
+  { name: 'Profissional', price: 'R$', period: '', description: '', items: [] as string[], featured: true },
+  { name: 'Max', price: 'R$', period: '', description: '', items: [] as string[], featured: false },
 ]
 
 export const faq = [
-  { q: 'Como funciona o teste grátis?', a: 'Você solicita o teste e nossa equipe libera o acesso e ajuda na configuração. São 7 dias com os recursos do plano Profissional, sem cartão de crédito. No fim, você escolhe se quer continuar.' },
   { q: 'Preciso instalar alguma coisa?', a: 'Não. O sistema roda no navegador do celular, do tablet ou do computador. Para o ponto, basta um tablet ou celular com câmera na entrada.' },
   { q: 'O ponto substitui o relógio de ponto homologado?', a: 'O ERP Divino faz o controle de jornada interno: batidas, faltas, atrasos e saldo. Se a sua empresa precisa de ponto eletrônico nos termos da Portaria 671 do MTE, confirme com seu contador antes de trocar o equipamento.' },
   { q: 'O reconhecimento facial é seguro?', a: 'Ele pede o rosto de frente e depois virado, o que barra foto impressa ou na tela de outro celular. O rosto só é cadastrado com o consentimento do funcionário, conforme a LGPD.' },

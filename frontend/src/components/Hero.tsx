@@ -21,7 +21,6 @@ export function Hero() {
             <div className="mt-5 flex flex-wrap gap-x-3 gap-y-3">
               <div>
                 <Cta intent="trial" variant="dark" className="!bg-ink-950 min-h-14 whitespace-nowrap px-5 py-3.5 text-[15px] sm:px-6 sm:text-base !text-white hover:!bg-ink-800">{trial.cta}</Cta>
-                <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-ink-950"><CheckCircle2 className="size-4" /> Sem cartão de crédito</p>
               </div>
               <div>
                 <Cta intent="demo" variant="outline" className="!border-2 !border-white min-h-14 whitespace-nowrap px-5 py-3.5 text-[15px] sm:px-6 sm:text-base !text-ink-950">Agendar demonstração</Cta>
