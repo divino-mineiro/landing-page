@@ -109,9 +109,14 @@ body {
 @media (prefers-reduced-motion: reduce) { .feed-in { animation: none; } }
 
 /* Prova social: faixa de logos contínua e carrossel sem barra de rolagem */
-.lp-marquee-trilho { animation: lp-marquee 40s linear infinite; }
-.lp-marquee:hover .lp-marquee-trilho { animation-play-state: paused; }
+/* A faixa roda sempre (pedido do cliente), inclusive no celular com "reduzir animações" ligado:
+   nesse caso só fica mais lenta. Para com o dedo/mouse em cima. */
+/* Exceção à regra "sem animações" lá de cima: a faixa de logos foi pedida rodando (17/12).
+   O !important com classe vence o "* { animation: none !important }". */
+.lp-marquee-trilho { animation: lp-marquee 28s linear infinite !important; will-change: transform; }
+.lp-marquee:hover .lp-marquee-trilho, .lp-marquee:active .lp-marquee-trilho { animation-play-state: paused !important; }
 @keyframes lp-marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .lp-marquee-trilho { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .lp-marquee-trilho > ul[aria-hidden] { display: none; } }
+@media (max-width: 640px) { .lp-marquee-trilho { animation-duration: 20s !important; } }
+@media (prefers-reduced-motion: reduce) { .lp-marquee-trilho { animation-duration: 45s !important; } }
 .lp-carrossel { scrollbar-width: none; }
 .lp-carrossel::-webkit-scrollbar { display: none; }
