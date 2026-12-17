@@ -108,7 +108,7 @@ export function DeviceShowcase() {
 
   return (
     <section aria-label="O sistema no celular e no computador" className="bg-white py-10 sm:py-14 lg:py-16">
-      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto max-w-6xl px-5">
         <div
           className="grid overflow-hidden rounded-3xl border border-[#ded3c8] bg-paper shadow-[0_30px_60px_-30px_rgba(60,25,5,0.25)] lg:grid-cols-[0.85fr_1.4fr]"
           onMouseEnter={() => setPausado(true)}
