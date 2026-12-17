@@ -25,16 +25,16 @@ export const trial = {
 }
 
 export const hero = {
-  eyebrow: 'Gestão para restaurantes',
-  title: 'O restaurante inteiro rodando na mesma tela.',
+  eyebrow: 'Gestão para empresas com equipe',
+  title: 'A empresa inteira rodando na mesma tela.',
   subtitle:
-    'Ponto com reconhecimento facial, tarefas com foto, motoboys, fornecedores, CMV e financeiro. Feito dentro de um restaurante em operação, não numa planilha de escritório.',
+    'Ponto com reconhecimento facial, tarefas com foto, motoboys, fornecedores, CMV e financeiro. Nasceu dentro de uma operação de verdade, não numa planilha de escritório.',
   secondaryCta: 'Agendar demonstração',
 }
 
 export const highlights = ['Celular, tablet e computador', 'Tema claro e escuro', 'Cada pessoa vê só o que pode', 'Suporte em português']
 
-export const segments = ['Restaurantes', 'Bares', 'Lanchonetes', 'Pizzarias', 'Padarias', 'Cozinhas industriais', 'Delivery']
+export const segments = ['Restaurantes e bares', 'Lanchonetes e padarias', 'Delivery', 'Comércio e varejo', 'Mercados e atacados', 'Clínicas e salões', 'Oficinas', 'Academias', 'Serviços e escritórios']
 
 // Números em destaque — fatos do próprio sistema, não promessas de resultado
 export const impact = [
@@ -96,7 +96,7 @@ export const showcases: Showcase[] = [
     bullets: [
       'Preço antes → agora, item por item, em vermelho e verde',
       'Gráfico de variação por fornecedor em 1, 7 ou 30 dias',
-      'Ficha técnica dos pratos e CMV exportado em Excel e PDF',
+      'Ficha técnica dos produtos e CMV exportado em Excel e PDF',
       'Pedido ao fornecedor com a mensagem pronta para o WhatsApp',
     ],
     screen: 'cmv',
@@ -135,7 +135,7 @@ export const modules: Module[] = [
   { icon: 'calendar', title: 'Calendário de escala', text: 'Folga, falta, extra e banco de horas por cor. Feriados nacionais automáticos e os da sua cidade.' },
   { icon: 'agenda', title: 'Agenda', text: 'Compromissos da equipe e do gestor no mesmo lugar.' },
   { icon: 'megaphone', title: 'Mural', text: 'Avisos para a equipe, sem depender do grupo do WhatsApp.' },
-  { icon: 'chef', title: 'Ficha técnica', text: 'Ingredientes e custo de cada prato, ligados ao CMV.' },
+  { icon: 'chef', title: 'Ficha técnica', text: 'Insumos e custo de cada produto, ligados ao CMV.' },
   { icon: 'package', title: 'Estoque e inventário', text: 'Contagem, entradas e saídas dos insumos.' },
   { icon: 'truck', title: 'Fornecedores', text: 'Cadastro, categorias, marcas e histórico de preço por produto.' },
   { icon: 'cart', title: 'Solicitações de compra', text: 'A equipe pede, o gestor aprova e o pedido sai pronto.' },
@@ -184,7 +184,7 @@ export const clientLogos: { name: string; logo: string }[] = []
 
 export const steps = [
   { title: 'Fale conosco', text: 'Solicite seu teste pelo canal de contato disponível.' },
-  { title: 'Configuramos com você', text: 'Equipe, grupos de acesso, fornecedores e a rotina de tarefas do seu restaurante.' },
+  { title: 'Configuramos com você', text: 'Equipe, grupos de acesso, fornecedores e a rotina de tarefas da sua empresa.' },
   { title: 'Use por 7 dias', text: 'Bata ponto, rode as tarefas e lance notas. Gostou? Escolha um plano. Não gostou? Não paga nada.' },
 ]
 
@@ -203,7 +203,7 @@ export const plans = [
     name: 'Profissional',
     price: 'R$ 299',
     period: '/mês',
-    description: 'Operação completa do restaurante.',
+    description: 'Operação completa da empresa.',
     items: ['Até 30 colaboradores', 'Tudo do Essencial', 'Terminal facial no tablet', 'Fornecedores, CMV e ficha técnica', 'Motoboys, diaristas e financeiro'],
     featured: true,
     cta: 'trial',
@@ -212,7 +212,7 @@ export const plans = [
     name: 'Rede',
     price: 'Sob consulta',
     period: '',
-    description: 'Para quem tem mais de uma casa.',
+    description: 'Para quem tem mais de uma unidade.',
     items: ['Colaboradores ilimitados', 'Tudo do Profissional', 'Implantação acompanhada', 'Treinamento da equipe', 'Gerente de conta'],
     featured: false,
     cta: 'demo',

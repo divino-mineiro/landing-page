@@ -230,7 +230,7 @@ export function SocialProof() {
   return (
     <section id="clientes" className="bg-white py-24">
       <div className="mx-auto max-w-6xl px-5">
-        <SectionTitle kicker="Clientes" title="Quem já organizou a casa." />
+        <SectionTitle kicker="Clientes" title="Quem já organizou a operação." />
         {clientLogos.length > 0 && (
           <ul className="mt-12 flex flex-wrap items-center gap-x-12 gap-y-6">
             {clientLogos.map((l) => (

@@ -11,12 +11,12 @@ export function Hero() {
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-ink-950">
               <span className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/90 py-1 pr-3 pl-1 text-xs font-semibold shadow-sm backdrop-blur">
                 <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2 py-0.5 text-gold-600"><Sparkles className="size-3" /> Novo</span>
-                <ClipboardCheck className="size-3.5 text-gold-600" /> Feito dentro de um restaurante
+                <ClipboardCheck className="size-3.5 text-gold-600" /> Feito na operação, não no escritório
               </span>
               <span className="text-sm"><b>30+ telas</b> numa conta só</span>
             </div>
             <h1 className="mt-4 max-w-xl text-[clamp(1.75rem,3.4vw,2.625rem)] text-balance leading-[1.08] font-bold tracking-tight text-white">
-              Sua <span className="text-ink-950">equipe na rotina</span> e seu restaurante na palma da mão
+              Sua <span className="text-ink-950">equipe na rotina</span> e sua empresa na palma da mão
             </h1>
             <div className="mt-5 flex flex-wrap gap-x-3 gap-y-3">
               <div>

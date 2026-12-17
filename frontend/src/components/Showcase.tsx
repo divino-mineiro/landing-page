@@ -1,5 +1,5 @@
 import { Check, X } from 'lucide-react'
-import { beforeAfter, comparison, impact, showcases, trial } from '../content'
+import { beforeAfter, comparison, impact, segments, showcases, trial } from '../content'
 import { CountUp, Reveal } from '../lib/motion'
 import { Cta } from './Cta'
 import { DashboardScreen, screens } from './screens'
@@ -28,7 +28,7 @@ export function BeforeAfter() {
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="max-w-2xl">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-600">Antes e depois</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-ink-950 sm:text-5xl">O que muda no dia a dia da casa.</h2>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-ink-950 sm:text-5xl">O que muda no dia a dia da empresa.</h2>
         </Reveal>
         <div className="mt-12 grid gap-3">
           <div className="hidden grid-cols-2 gap-3 px-6 text-xs font-bold uppercase tracking-[0.14em] md:grid">
@@ -64,8 +64,13 @@ export function Overview() {
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-600">Recursos</p>
-          <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-ink-950 sm:text-5xl">Feito para a correria de um restaurante de verdade.</h2>
-          <p className="mt-4 text-lg text-ink-700">Estas são as telas do sistema. Cada uma resolve um problema que todo dono de restaurante conhece.</p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight text-balance text-ink-950 sm:text-5xl">Feito para a correria de quem tem equipe.</h2>
+          <p className="mt-4 text-lg text-ink-700">Estas são as telas do sistema. Cada uma resolve um problema que todo dono de negócio conhece.</p>
+          <ul className="mt-6 flex flex-wrap justify-center gap-2" aria-label="Para quem é">
+            {segments.map((s) => (
+              <li key={s} className="rounded-full border border-[#ded3c8] bg-paper px-3 py-1 text-sm font-medium text-ink-700">{s}</li>
+            ))}
+          </ul>
         </Reveal>
         <Reveal delay={1} className="mx-auto mt-14 max-w-5xl">
           <DashboardScreen />
