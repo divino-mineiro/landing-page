@@ -12,8 +12,8 @@ export const brand = {
 }
 
 export const nav = [
-  { label: 'Como funciona', href: '#como-funciona' },
-  { label: 'O que ele faz', href: '#recursos' },
+  { label: 'Um dia com ele', href: '#dia' },
+  { label: 'Visão geral', href: '#visao-geral' },
   { label: 'Para quem', href: '#para-quem' },
   { label: 'Planos', href: '#planos' },
   { label: 'Dúvidas', href: '#duvidas' },
