@@ -1,15 +1,17 @@
-import { CheckCircle2, ClipboardCheck } from 'lucide-react'
+import { CheckCircle2, ClipboardCheck, Sparkles } from 'lucide-react'
 import { trial } from '../content'
 import { Cta } from './Cta'
+import { DeviceShowcase } from './DeviceShowcase'
 
 export function Hero() {
   return (
     <>
       <section id="topo" className="overflow-hidden bg-[linear-gradient(110deg,#da6116_0%,#e46c1a_58%,#e5701d_100%)] pt-16">
-        <div className="mx-auto grid max-w-7xl items-end gap-4 px-5 sm:px-8 md:grid-cols-[1.15fr_1fr] md:gap-6 lg:min-h-[560px] lg:grid-cols-[1.05fr_1fr] lg:gap-10">
+        <div className="mx-auto grid max-w-6xl items-end gap-4 px-5 md:grid-cols-[1.15fr_1fr] md:gap-6 lg:min-h-[560px] lg:grid-cols-[1.05fr_1fr] lg:gap-10">
           <div className="relative z-10 min-w-0 self-start pt-8 pb-1 sm:pt-10 md:pb-8 lg:pt-8 lg:pb-4">
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-ink-950">
-              <span className="inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1 text-xs font-semibold">
+              <span className="inline-flex items-center gap-2 rounded-full border border-white/70 bg-white/90 py-1 pr-3 pl-1 text-xs font-semibold shadow-sm backdrop-blur">
+                <span className="inline-flex items-center gap-1 rounded-full bg-orange-100 px-2 py-0.5 text-gold-600"><Sparkles className="size-3" /> Novo</span>
                 <ClipboardCheck className="size-3.5 text-gold-600" /> Feito dentro de um restaurante
               </span>
               <span className="text-sm"><b>30+ telas</b> numa conta só</span>
@@ -19,11 +21,11 @@ export function Hero() {
             </h1>
             <div className="mt-5 flex flex-wrap gap-x-3 gap-y-3">
               <div>
-                <Cta intent="trial" variant="dark" className="!bg-ink-950 whitespace-nowrap px-5 py-3.5 text-[15px] sm:px-6 sm:text-base !text-white hover:!bg-ink-800">{trial.cta}</Cta>
+                <Cta intent="trial" variant="dark" className="!bg-ink-950 min-h-14 whitespace-nowrap px-5 py-3.5 text-[15px] sm:px-6 sm:text-base !text-white hover:!bg-ink-800">{trial.cta}</Cta>
                 <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-ink-950"><CheckCircle2 className="size-4" /> Sem cartão de crédito</p>
               </div>
               <div>
-                <Cta intent="demo" variant="outline" className="!border-2 !border-white whitespace-nowrap px-5 py-3.5 text-[15px] sm:px-6 sm:text-base !text-ink-950">Agendar demonstração</Cta>
+                <Cta intent="demo" variant="outline" className="!border-2 !border-white min-h-14 whitespace-nowrap px-5 py-3.5 text-[15px] sm:px-6 sm:text-base !text-ink-950">Agendar demonstração</Cta>
                 <p className="mt-2 flex items-center gap-1.5 text-sm font-medium text-ink-950"><CheckCircle2 className="size-4" /> Sem fidelidade</p>
               </div>
             </div>
@@ -47,8 +49,8 @@ export function Hero() {
           </div>
         </div>
       </section>
-      {/* Espaço reservado para os novos recursos visuais. */}
-      <div aria-hidden="true" className="h-20 bg-white lg:h-28" />
+      <DeviceShowcase />
     </>
   )
 }
+

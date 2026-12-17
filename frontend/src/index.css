@@ -91,3 +91,13 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- Card de dispositivos (celular vertical / tela horizontal) ---------- */
+@keyframes device-in { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes device-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(-14px) scale(.97); } }
+.device-in { animation: device-in .65s cubic-bezier(.22,1,.36,1) both; }
+.device-out { animation: device-out .65s cubic-bezier(.22,1,.36,1) both; pointer-events: none; }
+@keyframes device-text { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.device-text { animation: device-text .5s ease both; }
+@keyframes device-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.device-progress { animation-name: device-progress; animation-timing-function: linear; animation-fill-mode: both; }
