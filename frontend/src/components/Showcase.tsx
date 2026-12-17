@@ -57,9 +57,10 @@ export function BeforeAfter() {
   )
 }
 
-export function Showcases() {
+/** Cabeçalho "Recursos" e o painel Visão geral, logo depois do topo. */
+export function Overview() {
   return (
-    <section id="recursos" className="bg-white py-24">
+    <section id="recursos" className="bg-white pt-20 pb-8 lg:pt-24">
       <div className="mx-auto max-w-6xl px-5">
         <Reveal className="mx-auto max-w-2xl text-center">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-gold-600">Recursos</p>
@@ -69,7 +70,16 @@ export function Showcases() {
         <Reveal delay={1} className="mx-auto mt-14 max-w-5xl">
           <DashboardScreen />
         </Reveal>
-        <div className="mt-28 space-y-28">
+      </div>
+    </section>
+  )
+}
+
+export function Showcases() {
+  return (
+    <section id="recursos-telas" className="bg-white py-24">
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="space-y-28">
           {showcases.map((s, i) => {
             const Screen = screens[s.screen]
             const flip = i % 2 === 1

@@ -4,7 +4,7 @@ import { Header } from './components/Header'
 import { Hero } from './components/Hero'
 import { DirectContact } from './components/DirectContact'
 import { CtaBand, Faq, Plans } from './components/Sections'
-import { BeforeAfter, Showcases } from './components/Showcase'
+import { BeforeAfter, Overview, Showcases } from './components/Showcase'
 
 export default function App() {
   const path = window.location.pathname.replace(/\/$/, '')
@@ -17,6 +17,7 @@ export default function App() {
       <Header />
       <main>
         <Hero />
+        <Overview />
         {/* Faixa de segmentos e números (Segments, Impact) ficam fora por enquanto. */}
         <BeforeAfter />
         <Showcases />

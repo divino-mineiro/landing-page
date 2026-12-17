@@ -1,7 +1,6 @@
 import { CheckCircle2, ClipboardCheck, Sparkles } from 'lucide-react'
 import { trial } from '../content'
 import { Cta } from './Cta'
-import { DeviceShowcase } from './DeviceShowcase'
 
 export function Hero() {
   return (
@@ -49,7 +48,6 @@ export function Hero() {
           </div>
         </div>
       </section>
-      <DeviceShowcase />
     </>
   )
 }
