@@ -91,7 +91,7 @@ function Hero() {
           <div aria-hidden className="absolute inset-x-[6%] bottom-0 top-[12%] rounded-t-full bg-white/15 [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" />
           <img src="/dupla-divino.webp" alt="A dupla do Divino Mineiro ERP, de braços cruzados, com a camisa da marca" width="1200" height="800" className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" fetchPriority="high" />
           <img src="/mockup-visao-geral.webp" alt="Início do sistema com boletos, variação de preços e usuários online" width="1448" height="1086" className="bob absolute bottom-[2%] -left-[4%] w-[44%] drop-shadow-[0_18px_30px_rgba(0,0,0,.35)] sm:-left-[8%] lg:-left-[2%] xl:-left-[8%]" />
-          <img src="/mockup-compras.webp" alt="Solicitações de compra e pedido enviado pelo WhatsApp" width="1448" height="1086" className="bob absolute -right-[4%] bottom-[8%] w-[40%] drop-shadow-[0_18px_30px_rgba(0,0,0,.35)] [animation-delay:-2.5s] sm:-right-[8%] lg:right-0 xl:-right-[8%]" />
+          <img src="/mockup-compras.webp" alt="Solicitações de compra e pedido enviado pelo WhatsApp" width="1448" height="1086" className="bob absolute -right-[1%] -bottom-[3%] w-[36%] drop-shadow-[0_18px_30px_rgba(0,0,0,.35)] [animation-delay:-2.5s] sm:-right-[12%] lg:-right-[4%] xl:-right-[13%]" />
         </div>
       </div>
       <Wave className="-mt-px" />
