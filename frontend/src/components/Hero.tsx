@@ -1,6 +1,7 @@
 import { CheckCircle2, ClipboardCheck } from 'lucide-react'
 import { trial } from '../content'
 import { Cta } from './Cta'
+import { DeviceShowcase } from './DeviceShowcase'
 
 export function Hero() {
   return (
@@ -47,8 +48,7 @@ export function Hero() {
           </div>
         </div>
       </section>
-      {/* Espaço reservado para os novos recursos visuais. */}
-      <div aria-hidden="true" className="h-20 bg-white lg:h-28" />
+      <DeviceShowcase />
     </>
   )
 }
