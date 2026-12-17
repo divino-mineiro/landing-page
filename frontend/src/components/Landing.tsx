@@ -6,6 +6,7 @@ import {
 import type { ReactNode } from 'react'
 import { brand, faq } from '../content'
 import { DashboardScreen, screens } from './screens'
+import { ProvaSocial } from './ProvaSocial'
 import { AssistentePainel, BoletoModal, CmvMobile, DespesasFixas, FornecedorProdutos, MensagemMobile, PixModal, SolicitacaoMobile, SolicitacoesMobile } from './screens2'
 
 const mail = (subject = 'Quero conhecer o ERP Divino') =>
@@ -367,6 +368,7 @@ export function Landing() {
       <VisaoGeral />
       <Assistente />
       <ParaQuem />
+      <ProvaSocial />
       <Planos />
       <Duvidas />
       <Contato />
