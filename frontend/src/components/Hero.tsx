@@ -1,4 +1,4 @@
-import { CheckCircle2, ClipboardCheck, Receipt, ScanFace, Sparkles } from 'lucide-react'
+import { CheckCircle2, ClipboardCheck, Sparkles } from 'lucide-react'
 import { trial } from '../content'
 import { Cta } from './Cta'
 import { DeviceShowcase } from './DeviceShowcase'
@@ -46,10 +46,6 @@ export function Hero() {
               fetchPriority="high"
               className="block h-auto w-full object-contain object-bottom"
             />
-            {/* Cards de vidro flutuando em volta da foto (dados de exemplo) */}
-            <FloatCard className="top-[10%] max-lg:hidden lg:-left-8" icon={<ScanFace className="size-5 text-leaf-500" />} tom="bg-emerald-100" titulo="Ponto registrado" linha="Maria · 08:02" selo="Facial" />
-            <FloatCard className="top-[36%] float-slow max-lg:hidden lg:-right-6" icon={<Receipt className="size-5 text-gold-500" />} tom="bg-orange-100" titulo="Boleto vence hoje" linha="R$ 2.140,90" selo="Pendente" />
-            <FloatCard className="bottom-[10%] left-0 lg:-left-12 sm:-left-2" icon={<ClipboardCheck className="size-5 text-leaf-500" />} tom="bg-emerald-100" titulo="Tarefa concluída" linha="Câmara fria · com foto" selo="Aprovada" atraso />
           </div>
         </div>
       </section>
@@ -58,18 +54,3 @@ export function Hero() {
   )
 }
 
-function FloatCard({ icon, tom, titulo, linha, selo, className = '', atraso = false }: { icon: React.ReactNode; tom: string; titulo: string; linha: string; selo: string; className?: string; atraso?: boolean }) {
-  return (
-    <div
-      className={`float absolute z-10 flex items-center gap-2.5 rounded-2xl border border-white/70 bg-white/85 py-2 pr-3 pl-2 shadow-[0_18px_40px_-18px_rgba(60,25,5,0.55)] backdrop-blur-md ${className}`}
-      style={atraso ? { animationDelay: '-3s' } : undefined}
-    >
-      <span className={`grid size-9 shrink-0 place-items-center rounded-xl ${tom}`}>{icon}</span>
-      <span className="min-w-0 leading-tight">
-        <span className="block text-[13px] font-bold text-ink-950">{titulo}</span>
-        <span className="block text-xs text-ink-500">{linha}</span>
-      </span>
-      <span className="ml-1 hidden rounded-full bg-paper-2 px-2 py-0.5 text-[10px] font-semibold text-ink-700 sm:inline">{selo}</span>
-    </div>
-  )
-}

@@ -238,16 +238,16 @@ function RankingScreen({ inView }: { inView: boolean }) {
         </div>
       </div>
       <div className="mt-3 overflow-hidden rounded-2xl border border-[#ded3c8] bg-white text-[11px]">
-        <div className="grid grid-cols-[2rem_1fr_3.5rem_4rem_5rem] gap-2 bg-paper-2/70 px-3 py-2 font-semibold uppercase text-ink-500">
-          <span>Pos.</span><span>Colaborador</span><span>Tarefas</span><span>Pontos</span><span>Desemp.</span>
+        <div className="grid grid-cols-[1.5rem_1fr_3rem_4rem] @md:grid-cols-[2rem_1fr_3.5rem_4rem_5rem] gap-2 bg-paper-2/70 px-3 py-2 font-semibold uppercase text-ink-500">
+          <span>Pos.</span><span>Colaborador</span><span>Tarefas</span><span>Pontos</span><span className="hidden @md:block">Desemp.</span>
         </div>
         {rows.map(([n, t, p, w], i) => (
-          <div key={n} className="grid grid-cols-[2rem_1fr_3.5rem_4rem_5rem] items-center gap-2 border-t border-[#ded3c8] px-3 py-2">
+          <div key={n} className="grid grid-cols-[1.5rem_1fr_3rem_4rem] @md:grid-cols-[2rem_1fr_3.5rem_4rem_5rem] items-center gap-2 border-t border-[#ded3c8] px-3 py-2">
             <span>{i + 4}</span>
             <span className="flex min-w-0 items-center gap-1.5 font-semibold text-ink-900"><Avatar size="size-6" /><span className="truncate">{n}</span></span>
             <span className="tabular-nums">{t}</span>
             <span className="tabular-nums">{p} pts</span>
-            <span className="h-2 bg-slate-400"><span className="block h-full bg-green-700 transition-[width] duration-1000" style={{ width: inView ? `${w}%` : 0 }} /></span>
+            <span className="hidden h-2 bg-slate-400 @md:block"><span className="block h-full bg-green-700 transition-[width] duration-1000" style={{ width: inView ? `${w}%` : 0 }} /></span>
           </div>
         ))}
       </div>
