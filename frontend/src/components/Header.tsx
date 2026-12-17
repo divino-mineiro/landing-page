@@ -30,7 +30,7 @@ export function Header() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-200 ${
-        scrolled || open ? 'bg-paper/90 shadow-[0_1px_0_rgba(15,27,45,0.08)] backdrop-blur-md' : 'bg-white border-b border-[#ded3c8]'
+        scrolled || open ? 'bg-white/95 shadow-[0_1px_0_rgba(15,27,45,0.08)] backdrop-blur-md' : 'bg-white/95 backdrop-blur-md'
       }`}
     >
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5">
@@ -41,10 +41,9 @@ export function Header() {
               {n.label}
             </a>
           ))}
-          <Cta intent="demo" className="whitespace-nowrap px-4 py-2 text-sm">
+          <Cta intent="demo" className="!rounded-full whitespace-nowrap px-5 py-2 text-sm">
             Contratar agora
           </Cta>
-          <a href="#" className="hidden whitespace-nowrap text-sm text-ink-700 xl:inline">Já é cliente? <b className="text-gold-500">Entrar</b></a>
         </nav>
         <button
           className={`grid size-10 place-items-center rounded-xl xl:hidden ${onDark ? 'text-white' : 'text-ink-900'}`}
@@ -62,7 +61,7 @@ export function Header() {
               {n.label}
             </a>
           ))}
-          <Cta intent="demo" onClick={() => setOpen(false)} className="mt-2 flex w-full px-4 py-3">
+          <Cta intent="demo" onClick={() => setOpen(false)} className="!rounded-full mt-2 flex w-full px-4 py-3">
             Contratar agora
           </Cta>
         </nav>

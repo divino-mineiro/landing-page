@@ -12,9 +12,11 @@ export const brand = {
 }
 
 export const nav = [
-  { label: 'O que o ERP Divino faz', href: '#recursos' },
-  { label: 'Planos e preços', href: '#planos' },
-  { label: 'Perguntas frequentes', href: '#duvidas' },
+  { label: 'Um dia com ele', href: '#dia' },
+  { label: 'Visão geral', href: '#visao-geral' },
+  { label: 'Para quem', href: '#para-quem' },
+  { label: 'Planos', href: '#planos' },
+  { label: 'Dúvidas', href: '#duvidas' },
 ]
 
 // Ainda não há teste grátis: os botões levam ao contato.
