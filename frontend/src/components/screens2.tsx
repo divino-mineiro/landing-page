@@ -205,22 +205,39 @@ export function DespesasFixas() {
 
 /* ---------- Painel do assistente ---------- */
 export function AssistentePainel() {
-  const linhas = ['6 PIX pendentes, somando R$ 9.430,00.', '2 PIX vencidos, somando R$ 3.120,15.', 'PIX em aberto de despesas fixas: R$ 11.205,40.', 'Energia elétrica: R$ 2.318,40 (pendente).', 'DAS · Simples Nacional: R$ 1.980,00 (pendente).', 'FGTS: R$ 1.744,90 (pendente).']
+  const areas = ['Visão geral', 'Equipe e planejamento', 'Atividades e pontuação', 'Tickets', 'Colaboradores', 'Freelancers', 'P2P', 'Controle de Estoque', 'Sistema']
+  const linhas = ['6 PIX pendentes, somando R$ 9.430,00.', '2 PIX vencidos, somando R$ 3.120,15.', 'Energia elétrica: R$ 2.318,40 (pendente).']
   return (
-    <div className="w-full max-w-[340px] overflow-hidden rounded-3xl border border-[#ead9c9] bg-white shadow-[0_35px_60px_-25px_rgba(14,31,58,.55)]">
-      <div className="flex items-center gap-3 bg-[linear-gradient(90deg,#da6116,#f08a2a)] px-4 py-3 text-white">
-        <img src="/divino-assistente-azul.png" alt="" width="34" height="34" className="size-9 rounded-xl bg-white object-contain p-0.5" />
-        <div className="flex-1"><p className="text-[13px] font-bold">Assistente Divino</p><p className="text-[10px] text-white/80">Ajuda do sistema</p></div>
-        <span className="grid size-7 place-items-center rounded-lg bg-white/20"><X className="size-4" /></span>
-      </div>
-      <div className="space-y-2 bg-[#fffaf5] p-3">
-        <p className="rounded-xl bg-white p-2.5 text-[11.5px] text-ink-900 shadow-sm">Aqui está o resumo mais recente desta seção:</p>
-        {linhas.map((l) => <p key={l} className="rounded-lg border-l-[3px] border-gold-500 bg-white px-2.5 py-1.5 text-[11px] text-ink-800 shadow-sm">{l}</p>)}
-        <div className="grid grid-cols-2 gap-2 pt-1 text-[10.5px] font-bold">
-          <span className="flex items-center justify-center gap-1 rounded-xl bg-orange-100 py-2 text-gold-600"><RefreshCw className="size-3" />Atualizar dados</span>
-          <span className="flex items-center justify-center gap-1 rounded-xl bg-[#0f3d2e] py-2 text-white"><ExternalLink className="size-3" />Me leve até lá</span>
+    <div className="relative w-full max-w-[360px] pb-16">
+      <div className="overflow-hidden rounded-3xl border border-orange-200 bg-white shadow-[0_35px_60px_-25px_rgba(14,31,58,.55)]">
+        <div className="flex items-center gap-3 bg-[linear-gradient(90deg,#e8701c,#f08a2a)] px-4 py-3 text-white">
+          <span className="grid size-10 place-items-center rounded-xl border-2 border-white/80 bg-white/10"><img src="/divino-assistente-laranja.png" alt="" width="30" height="30" className="size-7 rounded-md bg-white object-contain" /></span>
+          <div className="flex-1"><p className="text-[14px] font-bold">Assistente Divino</p><p className="text-[10px] text-white/85">Ajuda do sistema</p></div>
+          <span className="grid size-8 place-items-center rounded-lg bg-white/20"><X className="size-4" /></span>
+        </div>
+        <div className="space-y-2.5 bg-[#fffaf5] p-3">
+          <div className="flex items-start gap-2">
+            <img src="/divino-assistente-laranja.png" alt="" width="24" height="24" className="mt-1 size-6 object-contain" />
+            <p className="rounded-xl bg-white p-2.5 text-[12px] text-ink-900 shadow-sm">Olá! Onde posso ajudar? Escolha uma área do sistema.</p>
+          </div>
+          <div className="flex flex-wrap gap-1.5 pl-8">
+            {areas.map((a, i) => (
+              <span key={a} className={`rounded-full border-2 px-2.5 py-1 text-[10.5px] font-bold ${i === 6 ? 'border-gold-500 bg-gold-500 text-white' : 'border-orange-300 bg-white text-ink-900'}`}>{a}</span>
+            ))}
+          </div>
+          <div className="space-y-1.5 pl-8">
+            <p className="text-[11px] text-ink-700">Resumo de <b>P2P › PIX</b>:</p>
+            {linhas.map((l) => <p key={l} className="rounded-lg border-l-[3px] border-gold-500 bg-white px-2.5 py-1.5 text-[11px] text-ink-800 shadow-sm">{l}</p>)}
+          </div>
+          <div className="grid grid-cols-2 gap-2 pt-1 text-[10.5px] font-bold">
+            <span className="flex items-center justify-center gap-1 rounded-xl bg-orange-100 py-2 text-gold-600"><RefreshCw className="size-3" />Atualizar dados</span>
+            <span className="flex items-center justify-center gap-1 rounded-xl bg-gold-500 py-2 text-white"><ExternalLink className="size-3" />Me leve até lá</span>
+          </div>
         </div>
       </div>
+      <span className="absolute right-0 bottom-0 grid size-14 place-items-center rounded-2xl bg-[#e8701c] shadow-[0_12px_24px_-8px_rgba(232,112,28,.8)]">
+        <img src="/divino-assistente-laranja.png" alt="" width="40" height="40" className="size-10 rounded-lg bg-white object-contain p-0.5" />
+      </span>
     </div>
   )
 }

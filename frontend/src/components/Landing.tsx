@@ -1,7 +1,7 @@
 // Landing 2.2 — estilo da referência "Forcha": gradiente forte, ondas, formas redondas
 // e a dupla Divino Mineiro ERP como personagens. Telas do sistema em miniatura nos cards.
 import {
-  Bell, Camera, Check, ClipboardCheck, Eye, Mail, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
+  Bell, Camera, Check, ClipboardCheck, Mail, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
 import { brand, faq } from '../content'
@@ -96,14 +96,14 @@ function Hero() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Pill href={mail()} variant="white">Falar com a equipe</Pill>
-            <Pill href="#como-funciona" variant="outlineLight">Como funciona</Pill>
+            <Pill href="#recursos" variant="outlineLight">Ver o que ele faz</Pill>
           </div>
         </div>
         <div className="relative mx-auto w-full max-w-[600px]">
-          <div aria-hidden className="absolute inset-x-[6%] bottom-0 top-[12%] rounded-t-full bg-white/15" />
-          <img src="/dupla-divino.webp" alt="A dupla do Divino Mineiro ERP, de braços cruzados, com a camisa da marca" width="1200" height="800" className="relative block h-auto w-full" fetchPriority="high" />
-          <Bubble icon={ScanFace} t="Equipe completa" d="12 de 12 bateram o ponto" className="top-[18%] -left-2 sm:left-0" />
-          <Bubble icon={Camera} t="Tarefa aprovada" d="Fechar caixa · 2 fotos" className="top-[44%] -right-2 hidden sm:flex [animation-delay:-2.5s]" />
+          <div aria-hidden className="absolute inset-x-[6%] bottom-0 top-[12%] rounded-t-full bg-white/15 [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" />
+          <img src="/dupla-divino.webp" alt="A dupla do Divino Mineiro ERP, de braços cruzados, com a camisa da marca" width="1200" height="800" className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" fetchPriority="high" />
+          <Bubble icon={ScanFace} t="Equipe completa" d="12 de 12 bateram o ponto" className="bottom-[22%] left-0 sm:-left-6" />
+          <Bubble icon={Camera} t="Tarefa aprovada" d="Fechar caixa · 2 fotos" className="bottom-[40%] -right-2 hidden sm:flex lg:-right-10 [animation-delay:-2.5s]" />
         </div>
       </div>
       <Wave className="-mt-px" />
@@ -130,31 +130,6 @@ function FacaMais() {
           <Pill href={mail()} variant="outline" className="mt-8">Quero conhecer</Pill>
         </div>
       </div>
-    </section>
-  )
-}
-
-/* ---------------- 3. Como ele trabalha ---------------- */
-const pilares = [
-  { icon: ClipboardCheck, t: 'Passa o serviço', d: 'As tarefas certas chegam no celular de cada pessoa, na hora certa, todos os dias.' },
-  { icon: Eye, t: 'Cobra e confere', d: 'A tarefa só termina com foto e o ponto é batido pelo rosto. Nada fica no "eu fiz".' },
-  { icon: Bell, t: 'Te mantém informado', d: 'Preço que subiu, boleto vencendo, pagamento pendente: você fica sabendo antes.' },
-]
-
-function ComoFunciona() {
-  return (
-    <section id="como-funciona" className="bg-[#fff8f2] py-20 sm:py-24">
-      <Heading over="Como ele trabalha" title="Um gerente que faz o que precisa ser feito" text="As decisões continuam com você. O trabalho repetitivo fica com ele." />
-      <div className="mx-auto mt-12 grid max-w-5xl gap-6 px-5 md:grid-cols-3">
-        {pilares.map((p) => (
-          <article key={p.t} className="rounded-3xl bg-white p-8 text-center shadow-[0_22px_50px_-25px_rgba(184,80,15,.45)]">
-            <span className="mx-auto grid size-16 place-items-center rounded-full bg-orange-100 text-gold-500"><p.icon className="size-8" /></span>
-            <h3 className="lp-h mt-5 text-lg text-ink-900">{p.t}</h3>
-            <p className="mt-2 leading-relaxed text-ink-700">{p.d}</p>
-          </article>
-        ))}
-      </div>
-      <div className="mt-12 text-center"><Pill href={mail()}>Falar com a equipe</Pill></div>
     </section>
   )
 }
@@ -387,7 +362,7 @@ function Contato() {
             {brand.whatsapp && <Pill href={`https://wa.me/${brand.whatsapp}?text=${msg}`} variant="outlineLight"><MessageCircle className="size-4" /> WhatsApp</Pill>}
           </div>
         </div>
-        <img src="/dupla-divino.webp" alt="" width="1200" height="800" className="mx-auto block h-auto w-full max-w-[460px]" loading="lazy" />
+        <img src="/dupla-divino.webp" alt="" width="1200" height="800" className="mx-auto block h-auto w-full max-w-[460px] [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" loading="lazy" />
       </div>
     </section>
   )
@@ -398,7 +373,6 @@ export function Landing() {
     <div className="lp">
       <Hero />
       <FacaMais />
-      <ComoFunciona />
       <OQueFaz />
       <Compras />
       <Pagamentos />
