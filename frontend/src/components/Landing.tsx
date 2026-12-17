@@ -4,7 +4,7 @@ import {
   Bell, Check, ClipboardCheck, Mail, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
 } from 'lucide-react'
 import type { ReactNode } from 'react'
-import { brand, faq } from '../content'
+import { brand, comparaPlanos, faq, planos } from '../content'
 import { DashboardScreen, screens } from './screens'
 import { ProvaSocial } from './ProvaSocial'
 import { AssistentePainel, BoletoModal, CmvMobile, DespesasFixas, FornecedorProdutos, MensagemMobile, PixModal, SolicitacaoMobile, SolicitacoesMobile } from './screens2'
@@ -288,23 +288,80 @@ function ParaQuem() {
 }
 
 /* ---------------- 8. Planos ---------------- */
+function Valor({ v, destaque }: { v: boolean | string; destaque?: boolean }) {
+  if (v === true) return <Check className={`mx-auto size-5 ${destaque ? 'text-gold-600' : 'text-gold-500'}`} strokeWidth={3} aria-label="Incluso" />
+  if (v === false) return <span className="text-ink-300" aria-label="Não incluso">—</span>
+  return <span className="text-[13px] font-semibold text-ink-800">{v}</span>
+}
+
 function Planos() {
-  const planos = [
-    { n: 'Básico', d: 'Para organizar a rotina e o ponto da equipe.' },
-    { n: 'Profissional', d: 'O gerente digital completo: ponto, tarefas, fornecedores, contas e motoboys.', destaque: true },
-    { n: 'Max', d: 'Para empresas maiores ou com mais de uma unidade.' },
-  ]
   return (
     <section id="planos" className="bg-white py-20 sm:py-24">
-      <Heading over="Planos" title="Um plano para cada tamanho de empresa" text="O valor depende do tamanho da equipe. Conte como é a sua empresa e mandamos uma proposta." />
-      <div className="mx-auto mt-12 grid max-w-5xl items-center gap-6 px-5 md:grid-cols-3">
+      <Heading over="Planos" title="Um plano para cada tamanho de empresa" text="Sem fidelidade e sem taxa de adesão. Comece pelo plano que cabe hoje e suba quando a equipe crescer." />
+      <div className="mx-auto mt-12 grid max-w-7xl items-stretch gap-6 px-5 md:grid-cols-2 xl:grid-cols-4">
         {planos.map((p) => (
-          <article key={p.n} className={`rounded-3xl p-8 text-center ${p.destaque ? `${GRAD} py-12 text-white shadow-[0_30px_60px_-25px_rgba(184,80,15,.8)]` : 'bg-white shadow-[0_22px_50px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]'}`}>
-            <h3 className="lp-h text-2xl">{p.n}</h3>
-            <p className={`mt-3 leading-relaxed ${p.destaque ? 'text-white/90' : 'text-ink-700'}`}>{p.d}</p>
-            <Pill href={mail(`Proposta do plano ${p.n}`)} variant={p.destaque ? 'white' : 'outline'} className="mt-7">Pedir proposta</Pill>
+          <article key={p.id} className={`relative flex flex-col rounded-3xl p-7 ${p.destaque ? `${GRAD} text-white shadow-[0_30px_60px_-25px_rgba(184,80,15,.8)] xl:-my-3 xl:py-10` : 'bg-white shadow-[0_22px_50px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]'}`}>
+            {p.destaque && <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-ink-900 px-4 py-1 text-xs font-bold tracking-wide text-white">Mais escolhido</span>}
+            <h3 className="lp-h text-2xl">{p.nome}</h3>
+            <p className={`mt-2 min-h-12 text-sm leading-relaxed ${p.destaque ? 'text-white/90' : 'text-ink-700'}`}>{p.descricao}</p>
+            <div className="mt-5">
+              {p.preco ? (
+                <p className="flex items-end gap-1"><span className="pb-1.5 text-lg font-bold">R$</span><span className="lp-h text-5xl leading-none">{p.preco}</span><span className={`pb-1 text-sm ${p.destaque ? 'text-white/80' : 'text-ink-500'}`}>/mês</span></p>
+              ) : (
+                <p className="lp-h text-3xl leading-[3rem]">Sob consulta</p>
+              )}
+              {p.promo
+                ? <p className="mt-2 inline-block rounded-full bg-white px-3 py-1 text-xs font-bold text-gold-600">{p.promo}</p>
+                : <p className="mt-2 hidden h-6 xl:block" aria-hidden />}
+            </div>
+            <p className={`mt-4 text-sm font-bold ${p.destaque ? 'text-white' : 'text-ink-900'}`}>{p.usuarios}</p>
+            <p className={`text-xs ${p.destaque ? 'text-white/80' : 'text-ink-500'}`}>{p.extra ?? 'Preço montado para a sua empresa'}</p>
+            <Pill href={mail(p.preco ? `Quero contratar o plano ${p.nome}` : 'Plano Customer: quero um orçamento')} variant={p.destaque ? 'white' : 'solid'} className="mt-6 w-full">{p.cta}</Pill>
+            <div className={`mt-7 border-t pt-6 ${p.destaque ? 'border-white/25' : 'border-[#f1e6db]'}`}>
+              {p.base && <p className={`mb-3 text-sm font-bold ${p.destaque ? 'text-white' : 'text-ink-900'}`}>{p.base}</p>}
+              <ul className="space-y-2.5">
+                {p.inclui.map((item) => (
+                  <li key={item} className="flex gap-2.5 text-sm leading-snug">
+                    <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-full ${p.destaque ? 'bg-white text-gold-600' : 'bg-orange-100 text-gold-600'}`}><Check className="size-3.5" strokeWidth={3} /></span>
+                    <span className={p.destaque ? 'text-white/95' : 'text-ink-800'}>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </article>
         ))}
+      </div>
+
+      <p className="mx-auto mt-10 max-w-3xl px-5 text-center text-sm text-ink-700">
+        <b>Precisa de mais gente?</b> Dá para somar usuários a qualquer plano. Mas confira: com 4 usuários extras no Básico, o Profissional já sai mais em conta; com 4 extras no Profissional, o Max custa o mesmo e vem com 40 usuários.
+      </p>
+
+      <div className="mx-auto mt-14 max-w-6xl px-5">
+        <h3 className="lp-h text-center text-2xl text-ink-900">Compare os planos</h3>
+        <div className="mt-6 overflow-x-auto rounded-3xl shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]">
+          <table className="w-full min-w-[720px] border-collapse bg-white text-sm">
+            <thead>
+              <tr className="text-left">
+                <th className="sticky left-0 z-10 bg-white p-4 font-bold text-ink-500">Recurso</th>
+                {planos.map((p) => (
+                  <th key={p.id} className={`p-4 text-center font-bold ${p.destaque ? 'bg-gold-500 text-white' : 'text-ink-900'}`}>
+                    {p.nome}<span className="block text-xs font-semibold opacity-80">{p.preco ? `R$ ${p.preco}/mês` : 'Sob consulta'}</span>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {comparaPlanos.map((linha) => (
+                <tr key={linha.item} className="border-t border-[#f1e6db]">
+                  <th scope="row" className="sticky left-0 z-10 bg-white p-4 text-left font-medium text-ink-900">{linha.item}</th>
+                  {linha.v.map((v, k) => (
+                    <td key={k} className={`p-4 text-center ${planos[k].destaque ? 'bg-orange-50' : ''}`}><Valor v={v} destaque={planos[k].destaque} /></td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
     </section>
   )
