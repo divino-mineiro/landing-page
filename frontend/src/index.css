@@ -107,3 +107,11 @@ body {
 @keyframes feed-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .feed-in { animation: feed-in .6s cubic-bezier(.22,1,.36,1) both; }
 @media (prefers-reduced-motion: reduce) { .feed-in { animation: none; } }
+
+/* Prova social: faixa de logos contínua e carrossel sem barra de rolagem */
+.lp-marquee-trilho { animation: lp-marquee 40s linear infinite; }
+.lp-marquee:hover .lp-marquee-trilho { animation-play-state: paused; }
+@keyframes lp-marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .lp-marquee-trilho { animation: none; flex-wrap: wrap; justify-content: center; width: auto; } .lp-marquee-trilho > ul[aria-hidden] { display: none; } }
+.lp-carrossel { scrollbar-width: none; }
+.lp-carrossel::-webkit-scrollbar { display: none; }

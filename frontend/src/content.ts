@@ -175,12 +175,18 @@ export const trustPillars = [
 ]
 
 // PROVA SOCIAL — só coloque depoimentos e logos reais, com autorização do cliente.
-// Enquanto as listas estiverem vazias, as seções ficam escondidas.
-// Formato:
-//   { quote: 'O que o cliente disse', name: 'Nome', role: 'Cargo, Empresa', city: 'Cidade/UF' }
-export const testimonials: { quote: string; name: string; role: string; city?: string }[] = []
-// Formato: { name: 'Empresa', logo: '/logos/empresa.svg' }  (arquivo em frontend/public/logos)
-export const clientLogos: { name: string; logo: string }[] = []
+// Enquanto a lista de depoimentos estiver vazia, o carrossel de comentários fica escondido
+// (a faixa de logos aparece sozinha).
+// Formato (rating de 1 a 5; logo = um dos clientLogos):
+//   { quote: 'O que o cliente disse, com as palavras dele', name: 'Nome', role: 'Cargo', company: 'Empresa', logo: '/logos/empresa.webp', rating: 5 }
+export const testimonials: { quote: string; name: string; role: string; company?: string; logo?: string; rating?: number; city?: string }[] = []
+// Marcas que usam / confiam no ERP Divino (logos em frontend/public/logos).
+export const clientLogos: { name: string; logo: string }[] = [
+  { name: 'Divino Mineiro', logo: '/logos/divino-mineiro.webp' },
+  { name: 'Zinidtec', logo: '/logos/zinidtec.webp' },
+  { name: 'Allbinotech', logo: '/logos/allbinotech.webp' },
+  { name: 'Giro Certo', logo: '/logos/giro-certo.webp' },
+]
 
 export const steps = [
   { title: 'Fale conosco', text: 'Mande um e-mail para contato@divinoerp.com.br.' },
