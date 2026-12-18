@@ -2,17 +2,19 @@ import { CheckCircle2, Loader2, Send } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { brand } from '../content'
 import { assuntoDe, assuntos, onIntent, type Assunto } from '../lib/intent'
+import { Escolha } from './Escolha'
 
 const ramos = ['Restaurante', 'Pizzaria', 'Hamburgueria', 'Lanchonete ou padaria', 'Mercado', 'Salão de beleza', 'Outro comércio']
 
 type Estado = { t: 'livre' } | { t: 'enviando' } | { t: 'ok' } | { t: 'erro'; msg: string }
 
-const campo = 'w-full rounded-xl border border-[#e9d9c9] bg-white px-4 py-3 text-[15px] text-ink-900 placeholder:text-ink-300 outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/25'
+const campo = 'w-full rounded-xl border border-[#f0dfcf] bg-[#fffaf6] px-4 py-3 text-[15px] text-ink-900 placeholder:text-ink-300 outline-none transition-[border-color,box-shadow] hover:border-[#e8c9ad] focus:border-gold-500 focus:bg-white focus:ring-2 focus:ring-gold-500/25'
 const rotulo = 'mb-1.5 block text-sm font-bold text-ink-800'
 
 /** Formulário de contato: envia para /api/contato, que manda o e-mail pelo Resend. */
 export function ContatoForm() {
   const [assunto, setAssunto] = useState<Assunto>('Quero uma demonstração')
+  const [ramo, setRamo] = useState('')
   const [estado, setEstado] = useState<Estado>({ t: 'livre' })
 
   useEffect(() => onIntent((i) => { setAssunto(assuntoDe(i)); setEstado({ t: 'livre' }) }), [])
@@ -46,6 +48,10 @@ export function ContatoForm() {
   const enviando = estado.t === 'enviando'
   return (
     <form onSubmit={enviar} className="rounded-3xl bg-white p-6 text-ink-900 shadow-[0_30px_60px_-25px_rgba(0,0,0,.45)] sm:p-8" noValidate={false}>
+      <div className="mb-6">
+        <h3 className="lp-h text-2xl text-ink-900">Ficou com alguma dúvida?</h3>
+        <p className="mt-1 text-sm text-ink-700">Preencha e a nossa equipe responde no seu e-mail.</p>
+      </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="sm:col-span-2">
           <span className={rotulo}>Seu nome *</span>
@@ -63,19 +69,14 @@ export function ContatoForm() {
           <span className={rotulo}>Nome da empresa</span>
           <input name="empresa" maxLength={120} autoComplete="organization" className={campo} />
         </label>
-        <label>
+        <div>
           <span className={rotulo}>Tipo de negócio</span>
-          <select name="ramo" className={campo} defaultValue="">
-            <option value="" disabled>Escolha</option>
-            {ramos.map((r) => <option key={r}>{r}</option>)}
-          </select>
-        </label>
-        <label className="sm:col-span-2">
+          <Escolha name="ramo" opcoes={ramos} value={ramo} onChange={setRamo} />
+        </div>
+        <div className="sm:col-span-2">
           <span className={rotulo}>Assunto</span>
-          <select name="assunto" className={campo} value={assunto} onChange={(e) => setAssunto(e.target.value as Assunto)}>
-            {assuntos.map((a) => <option key={a}>{a}</option>)}
-          </select>
-        </label>
+          <Escolha name="assunto" opcoes={assuntos} value={assunto} onChange={(v) => setAssunto(v as Assunto)} />
+        </div>
         <label className="sm:col-span-2">
           <span className={rotulo}>Conte um pouco da sua rotina</span>
           <textarea name="mensagem" rows={4} maxLength={3000} className={`${campo} resize-y`} placeholder="Quantas pessoas na equipe, o que mais dá trabalho hoje..." />

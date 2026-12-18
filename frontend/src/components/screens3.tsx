@@ -1,21 +1,20 @@
 // Mais réplicas de telas do sistema, para a página de demonstração.
+// Cada tela segue a página real do ERP (campos, colunas e textos tirados do código do sistema).
 // Todos os nomes, produtos e valores são DADOS DE EXEMPLO.
-import { CalendarDays, ChefHat, FileSpreadsheet, FileText, Megaphone, Package, Pin, RefreshCw, Shield, Users } from 'lucide-react'
+import { BookOpenCheck, CalendarCog, ChevronLeft, ChevronRight, FileSpreadsheet, FileText, Megaphone, Package, Plus, PlayCircle, Repeat2, Shield, Tag, Users } from 'lucide-react'
 import { Frame } from './screens'
 
 const th = 'px-3 py-2 text-left text-[10px] font-semibold uppercase tracking-wide text-ink-500'
 const td = 'px-3 py-2.5 border-t border-[#ded3c8]'
 
-/* ---------------- Estoque ---------------- */
+/* ---------------- Estoque (colunas da página Estoque) ---------------- */
 const produtos = [
-  ['Muçarela fatiada', 'Laticínios Serra', '12,4 kg', 'ok', '#f6d37a'],
-  ['Farinha de trigo 5 kg', 'Atacado Bom Preço', '3 un', 'baixo', '#efe3cf'],
-  ['Tomate italiano', 'Hortifruti Vale', '8,0 kg', 'ok', '#e8573f'],
-  ['Pão brioche', 'Padaria Aurora', '0 un', 'zerado', '#d9a15b'],
-  ['Refrigerante lata', 'Distribuidora Sul', '96 un', 'ok', '#c43b3b'],
-  ['Shampoo profissional 1 L', 'Beleza Pro', '4 un', 'baixo', '#7aa7d9'],
+  ['Muçarela fatiada', 'Laticínios Exemplo', 'Laticínios Serra', '12,4 KG', '#f6d37a'],
+  ['Farinha de trigo 5 kg', 'Marca Exemplo', 'Atacado Exemplo', '3 UN', '#e9dcc6'],
+  ['Tomate italiano', 'Sem marca', 'Hortifruti Vale', '8,0 KG', '#e8573f'],
+  ['Refrigerante lata', 'Marca Exemplo', 'Distribuidora Sul', '96 UN', '#c43b3b'],
+  ['Shampoo profissional 1 L', 'Beleza Exemplo', 'Distribuidora Bela', '4 UN', '#7aa7d9'],
 ] as const
-const nivel = { ok: ['bg-emerald-100 text-emerald-700', 'Em estoque'], baixo: ['bg-amber-100 text-amber-800', 'Baixo'], zerado: ['bg-red-100 text-red-700', 'Zerado'] } as const
 
 export function EstoqueScreen() {
   return (
@@ -25,18 +24,19 @@ export function EstoqueScreen() {
           <p className="text-lg font-bold text-ink-950">Estoque</p>
           <p className="text-[10px] text-ink-500">Quantidade atual dos produtos cadastrados nos fornecedores.</p>
         </div>
-        <span className="flex items-center gap-1.5 rounded-xl bg-gold-500 px-3 py-1.5 text-xs font-semibold text-white"><RefreshCw className="size-3.5" /> Atualizar produto</span>
+        <span className="flex items-center gap-1.5 rounded-xl bg-gold-500 px-3 py-1.5 text-xs font-semibold text-white"><Package className="size-3.5" /> Atualizar produto</span>
       </div>
       <div className="mt-3 overflow-x-auto rounded-xl border border-[#ded3c8] bg-white text-xs">
-        <table className="w-full min-w-[520px]">
-          <thead className="bg-paper-2/70"><tr>{['Produto', 'Fornecedor', 'Quantidade', 'Situação'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+        <table className="w-full min-w-[560px]">
+          <thead className="bg-paper-2/70"><tr>{['Produto', 'Marca', 'Fornecedor', 'Quantidade', 'Última atualização'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
           <tbody>
-            {produtos.map(([n, f, q, st, c]) => (
+            {produtos.map(([n, m, f, q, c]) => (
               <tr key={n}>
                 <td className={td}><span className="flex items-center gap-2.5"><span className="grid size-8 shrink-0 place-items-center rounded-lg" style={{ background: c }}><Package className="size-4 text-white/90" /></span><b className="text-ink-900">{n}</b></span></td>
+                <td className={td}><span className="rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-semibold text-gold-600">{m}</span></td>
                 <td className={`${td} text-ink-700`}>{f}</td>
                 <td className={`${td} font-bold tabular-nums text-ink-900`}>{q}</td>
-                <td className={td}><span className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${nivel[st][0]}`}>{nivel[st][1]}</span></td>
+                <td className={`${td} tabular-nums text-ink-500`}>16/12/2026, 09:12</td>
               </tr>
             ))}
           </tbody>
@@ -46,20 +46,30 @@ export function EstoqueScreen() {
   )
 }
 
-/* ---------------- Inventário ---------------- */
+/* ---------------- Inventário: os bens da empresa, com etiquetas ---------------- */
 export function InventarioScreen() {
-  const linhas = [['Muçarela fatiada', '12,4 kg', '11,9 kg', '-0,5 kg'], ['Farinha de trigo 5 kg', '3 un', '3 un', '0'], ['Refrigerante lata', '96 un', '92 un', '-4 un']]
+  const ativos = [
+    ['Maquininha de cartão', 'Marca Exemplo', '3', ['INV-001', 'INV-002', 'INV-003']],
+    ['Freezer horizontal', 'Marca Exemplo', '2', ['INV-010', 'INV-011']],
+    ['Tablet do ponto', 'Marca Exemplo', '1', ['INV-020']],
+  ] as const
   return (
     <Frame path={['Controle de Estoque', 'Inventário']}>
-      <p className="text-lg font-bold text-ink-950">Contagem de 15/12</p>
-      <p className="text-[10px] text-ink-500">O sistema compara o que você contou com o que deveria ter.</p>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-lg font-bold text-ink-950">Inventário</p>
+        <span className="flex items-center gap-1.5 rounded-xl bg-gold-500 px-3 py-1.5 text-xs font-semibold text-white"><Plus className="size-3.5" /> Cadastrar ativo</span>
+      </div>
       <div className="mt-3 overflow-x-auto rounded-xl border border-[#ded3c8] bg-white text-xs">
-        <table className="w-full min-w-[420px]">
-          <thead className="bg-paper-2/70"><tr>{['Produto', 'No sistema', 'Contado', 'Diferença'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
+        <table className="w-full min-w-[460px]">
+          <thead className="bg-paper-2/70"><tr>{['Categoria / ativo', 'Marca', 'Quantidade', 'Etiquetas'].map((h) => <th key={h} className={th}>{h}</th>)}</tr></thead>
           <tbody>
-            {linhas.map(([n, a, b, d]) => (
-              <tr key={n}><td className={`${td} font-bold text-ink-900`}>{n}</td><td className={`${td} tabular-nums`}>{a}</td><td className={`${td} tabular-nums`}>{b}</td>
-                <td className={`${td} font-bold tabular-nums ${d === '0' ? 'text-emerald-700' : 'text-red-700'}`}>{d}</td></tr>
+            {ativos.map(([n, m, q, et]) => (
+              <tr key={n}>
+                <td className={`${td} font-bold text-ink-900`}>{n}</td>
+                <td className={`${td} text-ink-700`}>{m}</td>
+                <td className={`${td} font-bold tabular-nums`}>{q}</td>
+                <td className={td}><span className="flex flex-wrap gap-1">{et.map((e) => <span key={e} className="flex items-center gap-1 rounded-md bg-paper-2 px-1.5 py-0.5 text-[9px] font-semibold text-ink-700"><Tag className="size-2.5" />{e}</span>)}</span></td>
+              </tr>
             ))}
           </tbody>
         </table>
@@ -68,60 +78,63 @@ export function InventarioScreen() {
   )
 }
 
-/* ---------------- Ficha técnica ---------------- */
+/* ---------------- Ficha técnica: o guia de como fazer, vinculado à tarefa ---------------- */
 export function FichaTecnicaScreen() {
-  const itens = [['Pão brioche', '1 un', 'R$ 1,90'], ['Blend bovino 160 g', '160 g', 'R$ 6,40'], ['Queijo cheddar', '2 fatias', 'R$ 1,30'], ['Bacon', '30 g', 'R$ 1,45'], ['Molho da casa', '20 g', 'R$ 0,55']]
   return (
-    <Frame path={['Colaboradores', 'Ficha Técnica']}>
-      <div className="flex flex-wrap items-start justify-between gap-3">
-        <div className="flex items-center gap-3">
-          <span className="grid size-11 place-items-center rounded-xl bg-orange-100 text-gold-500"><ChefHat className="size-5" /></span>
-          <div><p className="text-lg font-bold text-ink-950">X-Bacon da casa</p><p className="text-[10px] text-ink-500">Rende 1 porção · preparo 8 min</p></div>
+    <div className="grid items-start gap-6 lg:grid-cols-[1.2fr_1fr]">
+      <Frame path={['Colaboradores', 'Ficha Técnica']}>
+        <p className="text-lg font-bold text-ink-950">Limpeza da coifa</p>
+        <p className="text-[10px] text-ink-500">Instruções para as atividades da operação.</p>
+        <div className="mt-3 rounded-xl border border-[#ded3c8] bg-white p-3 text-xs leading-relaxed text-ink-800">
+          <p className="font-semibold text-ink-900">Passo a passo</p>
+          <p>1. Desligue o exaustor e espere esfriar.</p>
+          <p>2. Retire os filtros e deixe de molho com desengordurante.</p>
+          <p>3. Limpe a parte interna com pano e escova.</p>
+          <p>4. Recoloque os filtros secos e tire a foto da conclusão.</p>
         </div>
-        <div className="flex gap-2 text-center text-[10px]">
-          <div className="rounded-xl border border-[#ded3c8] bg-white px-3 py-1.5"><p className="text-ink-500">Custo</p><p className="text-sm font-bold text-ink-900">R$ 11,60</p></div>
-          <div className="rounded-xl border border-[#ded3c8] bg-white px-3 py-1.5"><p className="text-ink-500">Venda</p><p className="text-sm font-bold text-ink-900">R$ 34,90</p></div>
-          <div className="rounded-xl bg-emerald-50 px-3 py-1.5 ring-1 ring-emerald-200"><p className="text-emerald-700">Margem</p><p className="text-sm font-bold text-emerald-700">66,8%</p></div>
+        <div className="mt-3 space-y-2 text-xs">
+          {[[FileText, 'passo-a-passo.pdf'], [PlayCircle, 'como-limpar.mp4']].map(([I, n]) => {
+            const Ic = I as typeof FileText
+            return <div key={n as string} className="flex items-center gap-2 rounded-xl border border-[#ded3c8] bg-white px-3 py-2"><Ic className="size-4 text-gold-500" /><span className="font-semibold text-ink-900">{n as string}</span></div>
+          })}
         </div>
-      </div>
-      <div className="mt-3 overflow-hidden rounded-xl border border-[#ded3c8] bg-white text-xs">
-        {itens.map(([n, q, v]) => (
-          <div key={n} className="flex items-center justify-between border-t border-[#ded3c8] px-3 py-2 first:border-t-0">
-            <span className="font-semibold text-ink-900">{n}</span><span className="text-ink-500">{q}</span><b className="tabular-nums text-ink-900">{v}</b>
-          </div>
-        ))}
-      </div>
-    </Frame>
+      </Frame>
+      <Frame path={['Tickets', 'Tarefas']}>
+        <div className="rounded-xl border border-[#ded3c8] bg-white p-3">
+          <p className="text-[10px] font-bold text-gold-600">Ticket #1565</p>
+          <p className="text-sm font-bold text-ink-900">Limpeza da coifa</p>
+          <p className="mt-1 text-[10px] text-ink-500">Prazo: 15/12/2026</p>
+          <span className="mt-3 flex items-center justify-center gap-1.5 rounded-lg bg-ink-900 py-2 text-xs font-semibold text-white"><BookOpenCheck className="size-4" /> Ficha técnica</span>
+          <p className="mt-2 text-center text-[10px] text-ink-500">Abre o guia direto na tarefa</p>
+        </div>
+      </Frame>
+    </div>
   )
 }
 
-/* ---------------- Agenda ---------------- */
-const dias = ['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom']
+/* ---------------- Agenda: recorrente, semanal ou agendada + regra única de dias ---------------- */
 export function AgendaScreen() {
   const ags = [
-    ['Limpeza da coifa', 'Cozinha', 'Recorrente', [1, 0, 0, 1, 0, 0, 0], '15:00'],
-    ['Conferir validade dos frios', 'Estoque', 'Recorrente', [1, 1, 1, 1, 1, 1, 0], '09:30'],
-    ['Lista de compras da semana', 'Compras', 'Recorrente', [0, 0, 0, 0, 1, 0, 0], '16:00'],
-    ['Dedetização', 'Manutenção', 'Única', [0, 0, 0, 0, 0, 0, 0], '22/12 · 08:00'],
+    ['Abrir o caixa', 'Recorrente', 'Todos os dias, exceto Segunda-feira. • abre às 08:00'],
+    ['Limpeza da coifa', 'Semanal', 'Terça-feira, Sexta-feira. • abre às 15:00'],
+    ['Lista de compras', 'Semanal', 'Sexta-feira. • abre às 16:00'],
+    ['Dedetização', 'Agendada', '22/12/2026 • abre às 08:00'],
   ] as const
   return (
     <Frame path={['Tickets', 'Agenda']}>
-      <div className="flex items-center justify-between gap-2">
-        <div><p className="text-lg font-bold text-ink-950">Agenda</p><p className="text-[10px] text-ink-500">As tarefas nascem sozinhas nos dias marcados.</p></div>
-        <span className="rounded-xl bg-gold-500 px-3 py-1.5 text-xs font-semibold text-white">+ Nova agenda</span>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div><p className="text-lg font-bold text-ink-950">Agenda</p><p className="text-[10px] text-ink-500">Crie tarefas recorrentes, semanais ou para datas específicas.</p></div>
+        <div className="flex gap-1.5">
+          <span className="flex items-center gap-1 rounded-xl border border-[#ded3c8] bg-white px-2.5 py-1.5 text-[11px] font-semibold text-ink-900"><CalendarCog className="size-3.5" /> Dias de recorrência</span>
+          <span className="flex items-center gap-1 rounded-xl bg-gold-500 px-2.5 py-1.5 text-[11px] font-semibold text-white"><Plus className="size-3.5" /> Criar agenda</span>
+        </div>
       </div>
       <div className="mt-3 space-y-2">
-        {ags.map(([n, cat, tipo, d, h]) => (
-          <div key={n} className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#ded3c8] bg-white px-3 py-2.5">
-            <div className="min-w-0">
-              <p className="truncate text-sm font-bold text-ink-900">{n}</p>
-              <p className="text-[10px] text-ink-500">{cat} · {h}</p>
-            </div>
-            <div className="flex items-center gap-1">
-              {tipo === 'Recorrente'
-                ? dias.map((x, i) => <span key={x} className={`rounded-full px-1.5 py-0.5 text-[9px] font-semibold ${d[i] ? 'bg-orange-100 text-gold-600 ring-1 ring-orange-300' : 'text-ink-300'}`}>{x}</span>)
-                : <span className="rounded-full bg-sky-100 px-2 py-0.5 text-[9px] font-semibold text-sky-800">Única</span>}
-            </div>
+        {ags.map(([n, tipo, r]) => (
+          <div key={n} className="flex items-center gap-3 rounded-xl border border-[#ded3c8] bg-white px-3 py-2.5">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-orange-100 text-gold-500"><Repeat2 className="size-4" /></span>
+            <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-ink-900">{n}</p><p className="truncate text-[10px] text-ink-500">{r}</p></div>
+            <span className="rounded-full bg-paper-2 px-2 py-0.5 text-[9px] font-semibold text-ink-700">{tipo}</span>
           </div>
         ))}
       </div>
@@ -129,54 +142,65 @@ export function AgendaScreen() {
   )
 }
 
-/* ---------------- Calendário de escala ---------------- */
+/* ---------------- Calendário de escala: anotações do dia e feriados ---------------- */
+const tipos = {
+  Folga: 'bg-sky-100 text-sky-800',
+  Presença: 'bg-emerald-100 text-emerald-800',
+  Falta: 'bg-red-100 text-red-800',
+  Extra: 'bg-amber-100 text-amber-800',
+  'Banco de horas': 'bg-violet-100 text-violet-800',
+  Feriado: 'bg-orange-100 text-gold-600',
+} as const
+type TipoAnot = keyof typeof tipos
 export function EscalaScreen() {
-  const pessoas = ['Ana Lima', 'Bruno Reis', 'Carla Nunes', 'Diego Prado']
-  const t = [
-    ['M', 'M', 'F', 'M', 'M', 'T', 'T'],
-    ['T', 'T', 'T', 'F', 'T', 'M', 'M'],
-    ['F', 'M', 'M', 'M', 'F', 'T', 'T'],
-    ['T', 'F', 'T', 'T', 'M', 'M', 'F'],
-  ]
-  const cor = { M: 'bg-amber-100 text-amber-800', T: 'bg-indigo-100 text-indigo-800', F: 'bg-paper-2 text-ink-500' } as const
-  const nome = { M: 'Manhã', T: 'Tarde', F: 'Folga' } as const
+  const notas: Record<number, [TipoAnot, string][]> = {
+    2: [['Folga', 'Ana']], 4: [['Extra', 'Bruno']], 8: [['Falta', 'Carla']], 10: [['Folga', 'Diego']],
+    12: [['Banco de horas', 'Ana']], 16: [['Presença', 'Bruno']], 19: [['Extra', 'Carla']], 25: [['Feriado', 'Natal']], 29: [['Folga', 'Bruno']],
+  }
+  const vazios = 1 // dezembro/2026 começa numa terça
   return (
     <Frame path={['Colaboradores', 'Calendário de escala']}>
-      <div className="flex items-center gap-2"><CalendarDays className="size-5 text-gold-500" /><p className="text-lg font-bold text-ink-950">Semana de 21 a 27/12</p></div>
-      <div className="mt-3 overflow-x-auto rounded-xl border border-[#ded3c8] bg-white text-xs">
-        <table className="w-full min-w-[520px]">
-          <thead className="bg-paper-2/70"><tr><th className={th}>Pessoa</th>{dias.map((d) => <th key={d} className={`${th} text-center`}>{d}</th>)}</tr></thead>
-          <tbody>
-            {pessoas.map((p, i) => (
-              <tr key={p}><td className={`${td} font-bold text-ink-900`}>{p}</td>
-                {t[i].map((x, k) => <td key={k} className={`${td} text-center`}><span className={`rounded-md px-1.5 py-0.5 text-[9px] font-semibold ${cor[x as keyof typeof cor]}`}>{nome[x as keyof typeof nome]}</span></td>)}
-              </tr>
-            ))}
-          </tbody>
-        </table>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div><p className="text-lg font-bold text-ink-950">Calendário de escala</p><p className="text-[10px] text-ink-500">Quadro de folgas, presenças, faltas, extras, banco de horas e feriados da equipe.</p></div>
+        <span className="flex items-center gap-1 text-xs font-bold text-ink-900"><ChevronLeft className="size-4" /> Dezembro de 2026 <ChevronRight className="size-4" /></span>
+      </div>
+      <div className="mt-3 grid grid-cols-7 gap-1 text-[9px]">
+        {['Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom'].map((d) => <span key={d} className="px-1 font-semibold text-ink-500">{d}</span>)}
+        {Array.from({ length: vazios }).map((_, i) => <span key={`v${i}`} />)}
+        {Array.from({ length: 31 }, (_, i) => i + 1).map((d) => (
+          <div key={d} className="min-h-12 rounded-lg border border-[#ded3c8] bg-white p-1">
+            <p className="font-bold text-ink-700">{d}</p>
+            {(notas[d] || []).map(([t, q]) => <p key={q} className={`mt-0.5 truncate rounded px-1 font-semibold ${tipos[t]}`}>{t === 'Feriado' ? q : `${t} · ${q}`}</p>)}
+          </div>
+        ))}
+      </div>
+      <div className="mt-3 flex flex-wrap gap-1.5 text-[9px] font-semibold">
+        {(Object.keys(tipos) as TipoAnot[]).map((t) => <span key={t} className={`rounded-full px-2 py-0.5 ${tipos[t]}`}>{t}</span>)}
       </div>
     </Frame>
   )
 }
 
-/* ---------------- Mural ---------------- */
+/* ---------------- Mural: publicações para toda a equipe ou para um público ---------------- */
 export function MuralScreen() {
   const posts = [
-    ['Gerência', 'hoje, 09:12', 'Reunião rápida às 15h com toda a equipe para o cardápio de fim de ano.', true],
-    ['Compras', 'ontem, 17:40', 'Novo fornecedor de embalagens a partir de segunda. Pedidos pelo sistema, como sempre.', false],
-    ['RH', '14/12', 'Lembrete: a escala do Natal já está no Calendário de escala.', false],
+    ['Reunião de equipe', 'Sexta às 15h, todos na cozinha. É rapidinho.', 'Toda a equipe', 'hoje, 09:12'],
+    ['Novo fornecedor de embalagens', 'A partir de segunda os pedidos de embalagem vão para o novo fornecedor.', 'Público selecionado', 'ontem, 17:40'],
   ] as const
   return (
     <Frame path={['Mural']}>
-      <div className="flex items-center gap-2"><Megaphone className="size-5 text-gold-500" /><p className="text-lg font-bold text-ink-950">Mural de avisos</p></div>
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <div className="flex items-center gap-2"><Megaphone className="size-5 text-gold-500" /><div><p className="text-lg font-bold text-ink-950">Mural</p><p className="text-[10px] text-ink-500">Avisos, novidades e informações para as pessoas certas.</p></div></div>
+        <span className="flex items-center gap-1 rounded-xl bg-gold-500 px-3 py-1.5 text-xs font-semibold text-white"><Plus className="size-3.5" /> Nova publicação</span>
+      </div>
       <div className="mt-3 space-y-2.5">
-        {posts.map(([a, q, t, fixo]) => (
-          <div key={t} className={`rounded-xl border bg-white p-3 ${fixo ? 'border-orange-300 ring-1 ring-orange-200' : 'border-[#ded3c8]'}`}>
-            <div className="flex items-center justify-between text-[10px] text-ink-500">
-              <span className="font-bold text-ink-800">{a}</span>
-              <span className="flex items-center gap-1">{fixo && <Pin className="size-3 text-gold-500" />}{q}</span>
+        {posts.map(([t, m, p, q]) => (
+          <div key={t} className="rounded-xl border border-[#ded3c8] bg-white p-3">
+            <div className="flex items-center justify-between gap-2 text-[10px] text-ink-500">
+              <span className="rounded-full bg-orange-50 px-2 py-0.5 font-semibold text-gold-600">{p}</span><span>{q}</span>
             </div>
-            <p className="mt-1 text-sm text-ink-900">{t}</p>
+            <p className="mt-1.5 text-sm font-bold text-ink-900">{t}</p>
+            <p className="text-xs text-ink-700">{m}</p>
           </div>
         ))}
       </div>
@@ -184,20 +208,20 @@ export function MuralScreen() {
   )
 }
 
-/* ---------------- Relatórios ---------------- */
+/* ---------------- Relatórios (seções da página Relatórios) ---------------- */
 export function RelatoriosScreen() {
-  const secoes = ['Ponto', 'Tarefas', 'Colaboradores', 'Motoboys', 'Diaristas', 'Fornecedores', 'Boletos', 'PIX', 'CMV', 'Despesas fixas']
+  const secoes = ['Mural', 'Ranking', 'Ponto', 'Tarefas', 'Colaboradores', 'Calendário de escala', 'Zona de tarefas', 'Motoboys', 'Diaristas', 'Fornecedores', 'Solicitações', 'Boletos', 'PIX', 'CMV', 'Despesas fixas']
   const linhas = [['Hortifruti Vale', '24/12/2026', 'R$ 540,00', 'Pendente'], ['Laticínios Serra', '22/12/2026', 'R$ 1.230,50', 'Pendente'], ['Distribuidora Sul', '18/12/2026', 'R$ 880,00', 'Pago']]
   return (
     <Frame path={['Sistema', 'Relatórios']}>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-lg font-bold text-ink-950">Relatórios</p>
+        <div><p className="text-lg font-bold text-ink-950">Relatórios</p><p className="text-[10px] text-ink-500">Consulte o histórico salvo no sistema por assunto e período.</p></div>
         <div className="flex gap-1.5 text-[10px] font-semibold">
           <span className="flex items-center gap-1 rounded-lg border border-orange-300 px-2 py-1 text-gold-600"><FileSpreadsheet className="size-3.5" /> Baixar Excel</span>
           <span className="flex items-center gap-1 rounded-lg border border-[#ded3c8] bg-white px-2 py-1 text-ink-800"><FileText className="size-3.5" /> Salvar PDF</span>
         </div>
       </div>
-      <div className="mt-3 grid gap-3 @container sm:grid-cols-[150px_1fr]">
+      <div className="mt-3 grid gap-3 sm:grid-cols-[150px_1fr]">
         <div className="hidden flex-col gap-1 rounded-xl border border-[#ded3c8] bg-white p-2 text-[11px] sm:flex">
           {secoes.map((s) => <span key={s} className={`rounded-lg px-2 py-1 ${s === 'Boletos' ? 'bg-gold-500 font-semibold text-white' : 'text-ink-700'}`}>{s}</span>)}
         </div>
@@ -217,30 +241,31 @@ export function RelatoriosScreen() {
   )
 }
 
-/* ---------------- Usuários, grupos e auditoria ---------------- */
+/* ---------------- Grupos de acesso e auditoria ---------------- */
 export function AcessosScreen() {
-  const grupos = [['Gerência', 'Tudo, menos configurações', 3], ['Cozinha', 'Tarefas, ponto, estoque', 8], ['Caixa', 'PIX, boletos, ponto', 2]] as const
-  const log = [['10:42', 'Carla Nunes', 'aprovou a tarefa “Limpeza da coifa”'], ['10:15', 'Bruno Reis', 'lançou a nota da Hortifruti Vale'], ['09:58', 'Ana Lima', 'pagou o PIX da Distribuidora Sul']]
+  const grupos = [['Gerência', ['Tarefas', 'Agenda', 'Ponto', 'P2P', 'Financeiro']], ['Cozinha', ['Tarefas', 'Meu ponto', 'Estoque']], ['Caixa', ['PIX', 'Boletos', 'Meu ponto']]] as const
+  const log = [['10:42', 'Carla Nunes', 'Atualizou', 'Agenda'], ['10:15', 'Bruno Reis', 'Criou', 'Solicitação'], ['09:58', 'Ana Lima', 'Entrou', 'Login']]
   return (
     <div className="grid gap-4 lg:grid-cols-2">
       <Frame path={['Sistema', 'Grupos']}>
-        <div className="flex items-center gap-2"><Users className="size-5 text-gold-500" /><p className="text-lg font-bold text-ink-950">Grupos de acesso</p></div>
+        <div className="flex items-center gap-2"><Users className="size-5 text-gold-500" /><div><p className="text-lg font-bold text-ink-950">Grupos</p><p className="text-[10px] text-ink-500">Defina módulos, criação de tarefas e acesso individual aos colaboradores.</p></div></div>
         <div className="mt-3 space-y-2">
-          {grupos.map(([g, d, n]) => (
-            <div key={g} className="flex items-center justify-between rounded-xl border border-[#ded3c8] bg-white px-3 py-2.5">
-              <div><p className="text-sm font-bold text-ink-900">{g}</p><p className="text-[10px] text-ink-500">{d}</p></div>
-              <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-bold text-gold-600">{n} pessoas</span>
+          {grupos.map(([g, mods]) => (
+            <div key={g} className="rounded-xl border border-[#ded3c8] bg-white px-3 py-2.5">
+              <p className="text-sm font-bold text-ink-900">{g}</p>
+              <p className="mt-1 flex flex-wrap gap-1">{mods.map((m) => <span key={m} className="rounded-full bg-orange-50 px-2 py-0.5 text-[9px] font-semibold text-gold-600">{m}</span>)}</p>
             </div>
           ))}
         </div>
       </Frame>
       <Frame path={['Sistema', 'Auditoria']}>
-        <div className="flex items-center gap-2"><Shield className="size-5 text-gold-500" /><p className="text-lg font-bold text-ink-950">Quem fez o quê</p></div>
-        <div className="mt-3 space-y-2 text-xs">
-          {log.map(([h, q, o]) => (
-            <div key={h} className="flex gap-3 rounded-xl border border-[#ded3c8] bg-white px-3 py-2.5">
+        <div className="flex items-center gap-2"><Shield className="size-5 text-gold-500" /><div><p className="text-lg font-bold text-ink-950">Auditoria</p><p className="text-[10px] text-ink-500">Acompanhe logins e alterações registradas no sistema.</p></div></div>
+        <div className="mt-3 overflow-hidden rounded-xl border border-[#ded3c8] bg-white text-xs">
+          {log.map(([h, q, a, m]) => (
+            <div key={h} className="grid grid-cols-[48px_1fr_auto] items-center gap-2 border-t border-[#ded3c8] px-3 py-2.5 first:border-t-0">
               <span className="font-bold tabular-nums text-gold-600">{h}</span>
-              <p className="text-ink-800"><b className="text-ink-900">{q}</b> {o}</p>
+              <span className="font-semibold text-ink-900">{q}</span>
+              <span className="text-ink-700">{a} · {m}</span>
             </div>
           ))}
         </div>
