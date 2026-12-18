@@ -120,3 +120,11 @@ body {
 @media (prefers-reduced-motion: reduce) { .lp-marquee-trilho { animation-duration: 45s !important; } }
 .lp-carrossel { scrollbar-width: none; }
 .lp-carrossel::-webkit-scrollbar { display: none; }
+
+/* Barra de rolagem fina e escura, como no menu do sistema (menu lateral da /demonstracao). */
+.scroll-escuro { scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.18) transparent; }
+.scroll-escuro::-webkit-scrollbar { width: 6px; }
+.scroll-escuro::-webkit-scrollbar-track { background: transparent; }
+.scroll-escuro::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.18); border-radius: 999px; }
+.scroll-escuro::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.32); }
+.scroll-escuro::-webkit-scrollbar-button { display: none; height: 0; }

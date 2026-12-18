@@ -93,7 +93,7 @@ function MenuLateral({ ativo, aoEscolher }: { ativo: string; aoEscolher?: () => 
         <img src="/divino-panela-laranja.png" alt="" width="40" height="40" className="size-10 object-contain" />
         <span className="leading-tight"><b className="block text-white">{brand.name}</b><small className="text-[11px] text-white/60">Demonstração</small></span>
       </a>
-      <div className="flex-1 space-y-4 overflow-y-auto px-3 pb-6">
+      <div className="scroll-escuro flex-1 space-y-4 overflow-y-auto pr-1.5 pl-3 pb-6">
         {grupos.map((g) => (
           <div key={g.grupo}>
             <p className="px-3 pb-1 text-[11px] font-bold tracking-wide text-white/45 uppercase">{g.grupo}</p>
