@@ -73,15 +73,15 @@ function Hero() {
     <section id="topo" className={`relative overflow-hidden ${GRAD} pt-24 text-white`}>
       <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 size-[34rem] rounded-full bg-white/10" />
       <div aria-hidden className="pointer-events-none absolute top-24 right-[-12rem] size-[30rem] rounded-full bg-white/[0.07]" />
-      <div className="relative mx-auto grid max-w-6xl items-end gap-6 px-5 lg:grid-cols-[1fr_1.05fr]">
-        <div className="pt-10 pb-6 lg:pb-28">
+      <div className="relative mx-auto grid max-w-6xl items-end gap-2 px-5 lg:grid-cols-[1fr_1.05fr] lg:gap-6">
+        <div className="pt-6 pb-2 lg:pt-10 lg:pb-28">
           <h1 className="lp-h text-[clamp(2.4rem,5.4vw,4rem)] leading-[1.08] text-balance">
             O gerente que nunca tira folga
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/90">
             Passa o serviço para a equipe, confere com foto, controla o ponto, vigia os preços e te avisa quando algo sai do trilho.
           </p>
-          <div className="mt-8 flex flex-wrap gap-3">
+          <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
             <Pill intent="demo" variant="white">Falar com a equipe</Pill>
             <Pill href="#recursos" variant="outlineLight">Ver o que ele faz</Pill>
           </div>
