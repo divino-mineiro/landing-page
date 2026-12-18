@@ -75,10 +75,7 @@ function Hero() {
       <div aria-hidden className="pointer-events-none absolute top-24 right-[-12rem] size-[30rem] rounded-full bg-white/[0.07]" />
       <div className="relative mx-auto grid max-w-6xl items-end gap-6 px-5 lg:grid-cols-[1fr_1.05fr]">
         <div className="pt-10 pb-6 lg:pb-28">
-          <p className="inline-flex items-center gap-2 rounded-full bg-white/15 px-4 py-1.5 text-sm font-semibold backdrop-blur">
-            <span className="size-2 rounded-full bg-white" /> Seu gerente digital
-          </p>
-          <h1 className="lp-h mt-5 text-[clamp(2.4rem,5.4vw,4rem)] leading-[1.08] text-balance">
+          <h1 className="lp-h text-[clamp(2.4rem,5.4vw,4rem)] leading-[1.08] text-balance">
             O gerente que nunca tira folga
           </h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/90">
