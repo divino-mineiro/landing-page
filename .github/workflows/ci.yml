@@ -24,7 +24,7 @@ jobs:
           url=http://127.0.0.1:9090
           curl -fsS --retry 15 --retry-all-errors --retry-delay 1 --max-time 3 "$url/" -o /tmp/landing.html
           grep -F 'ERP Divino' /tmp/landing.html
-          for page in sugestoes termos-de-uso privacidade; do
+          for page in sugestoes termos-de-uso privacidade demonstracao; do
             curl -fsS "$url/$page" -o "/tmp/$page.html"
             cmp /tmp/landing.html "/tmp/$page.html"
           done
@@ -35,3 +35,6 @@ jobs:
             cmp "frontend/public/$asset" "/tmp/$asset"
           done
           test "$(curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:9090/api/leads)" = 404
+          # Formulário: sem RESEND_API_KEY o envio responde 503 (desligado), e GET não é aceito.
+          test "$(curl -s -o /dev/null -w '%{http_code}' -X POST -H 'Content-Type: application/json' -d '{"nome":"Teste","email":"teste@exemplo.com"}' $url/api/contato)" = 503
+          test "$(curl -s -o /dev/null -w '%{http_code}' $url/api/contato)" = 405
