@@ -14,7 +14,14 @@
     }
     @hashed path /assets/*
     header @hashed Cache-Control "public, max-age=31536000, immutable"
-    @subpages path /sugestoes /sugestoes/ /termos-de-uso /termos-de-uso/ /privacidade /privacidade/
+    # Formulário de contato: vai para o Node em 127.0.0.1 (server/contato.mjs).
+    handle /api/contato {
+        request_body {
+            max_size 16KB
+        }
+        reverse_proxy 127.0.0.1:3001
+    }
+    @subpages path /sugestoes /sugestoes/ /termos-de-uso /termos-de-uso/ /privacidade /privacidade/ /demonstracao /demonstracao/
     rewrite @subpages /index.html
     file_server
 }

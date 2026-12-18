@@ -1,9 +1,15 @@
 # ERP Divino — landing React e Vite
 
-No Railway, use a raiz / e o Dockerfile padrão. Deixe os comandos de build e início sem substituições. O Node compila frontend/dist e o Caddy serve apenas os arquivos estáticos na porta PORT. Healthcheck em /. Não conecte o banco do ERP.
+No Railway, use a raiz / e o Dockerfile padrão. Deixe os comandos de build e início sem substituições. O Node compila frontend/dist; no container, o Caddy serve o site na porta PORT e repassa POST /api/contato para um Node pequeno (server/contato.mjs, sem dependências) que envia o formulário por e-mail pelo Resend. Healthcheck em /. Não conecte o banco do ERP.
 
 Configure VITE_WHATSAPP com o número comercial incluindo 55 e DDD, só dígitos, e/ou VITE_CONTACT_EMAIL com o e-mail público. Refaça o build depois de alterar. Sem um canal válido a seção de contato fica indisponível. Confira os dois botões de contato antes de divulgar. Revise também os preços, depoimentos e promessas comerciais em frontend/src/content.ts.
 
-O visitante confirma o envio no WhatsApp ou no cliente de e-mail. A página não grava leads nem cria contas de teste automaticamente. As variáveis VITE_ são públicas.
+Formulário de contato (variáveis do serviço, não VITE_, nunca no front):
+- RESEND_API_KEY: chave do Resend. Sem ela o formulário responde que o envio ainda não está ativo e mostra o e-mail.
+- CONTACT_TO: quem recebe (padrão contato@divinoerp.com.br).
+- CONTACT_FROM: remetente num domínio verificado no Resend (padrão ERP Divino <site@divinoerp.com.br>).
+O envio tem limite de 5 por IP e 60 no total por hora, e um campo escondido contra robôs. O site não grava os contatos: eles só chegam por e-mail. As variáveis VITE_ são públicas.
+
+A página /demonstracao mostra todas as telas do sistema com dados fictícios.
 
 Para desenvolvimento entre em frontend, use Node 24, execute npm ci e npm run dev. Para validar use npm run lint e npm run build.
