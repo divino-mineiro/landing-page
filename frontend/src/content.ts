@@ -209,7 +209,7 @@ export type Plano = {
   nome: string
   descricao: string
   preco: string | null // null = sob consulta
-  promo?: string
+  promo?: string // preço do 1º mês (destaque no card); o preço cheio aparece riscado embaixo
   usuarios: string
   extra: string | null
   inclui: string[]
@@ -237,7 +237,7 @@ export const planos: Plano[] = [
     cta: 'Contratar o Básico',
   },
   {
-    id: 'profissional', nome: 'Profissional', preco: '197', promo: '1º mês por R$ 47', usuarios: 'Até 15 usuários', extra: 'Usuário extra: R$ 25/mês',
+    id: 'profissional', nome: 'Profissional', preco: '197', promo: '47', usuarios: 'Até 15 usuários', extra: 'Usuário extra: R$ 25/mês',
     descricao: 'O gerente digital completo para o dia a dia da empresa.', destaque: true, base: 'Tudo do Básico, mais:',
     inclui: [
       'Lançar nota (XML, foto e PDF) com os preços atualizados',
