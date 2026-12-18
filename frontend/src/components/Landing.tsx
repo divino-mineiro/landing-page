@@ -91,7 +91,7 @@ function Hero() {
         </div>
         <div className="relative mx-auto w-full max-w-[600px]">
           <div aria-hidden className="absolute inset-x-[6%] bottom-0 top-[12%] rounded-t-full bg-white/15 [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" />
-          <img src="/dupla-divino.webp" alt="A dupla do Divino Mineiro ERP, de braços cruzados, com a camisa da marca" width="1200" height="800" className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" fetchPriority="high" />
+          <img src="/dupla-divino.webp" alt="A dupla do Divino ERP, de braços cruzados, com a camisa da marca" width="1200" height="800" className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" fetchPriority="high" />
           <img src="/mockup-visao-geral.webp" alt="Início do sistema com boletos, variação de preços e usuários online" width="1448" height="1086" className="bob absolute bottom-[2%] -left-[4%] w-[44%] drop-shadow-[0_18px_30px_rgba(0,0,0,.35)] sm:-left-[8%] lg:-left-[2%] xl:-left-[8%]" />
           <img src="/mockup-compras.webp" alt="Solicitações de compra e pedido enviado pelo WhatsApp" width="1448" height="1086" className="bob absolute -right-[1%] -bottom-[3%] w-[36%] drop-shadow-[0_18px_30px_rgba(0,0,0,.35)] [animation-delay:-2.5s] sm:-right-[12%] lg:-right-[4%] xl:-right-[13%]" />
         </div>
@@ -173,13 +173,13 @@ function OQueFaz() {
 /* ---------------- 4b. Do pedido ao pagamento ---------------- */
 function Compras() {
   const passos = [
-    { t: 'A equipe pede', d: 'Escolhe o fornecedor, marca os produtos e a quantidade.', el: <SolicitacaoMobile /> },
-    { t: 'A mensagem sai pronta', d: 'O pedido vai para o WhatsApp do fornecedor, já escrito.', el: <MensagemMobile /> },
-    { t: 'Você aprova e acompanha', d: 'Cada solicitação com status, data e boletos ligados.', el: <SolicitacoesMobile /> },
+    { t: 'Crie a solicitação', d: 'Escolha o fornecedor, marque os produtos e a quantidade.', el: <SolicitacaoMobile /> },
+    { t: 'Ela fica pronta na lista', d: 'Cada solicitação com o fornecedor, a data e o número.', el: <SolicitacoesMobile /> },
+    { t: 'Envie pelo WhatsApp', d: 'No botão do WhatsApp, a mensagem já sai escrita para o fornecedor.', el: <MensagemMobile /> },
   ]
   return (
     <section id="compras" className="overflow-hidden bg-[#fff8f2] py-20 sm:py-24">
-      <Heading over="Compras" title="Do pedido ao fornecedor em três toques" text="A equipe pede pelo celular, o pedido sai pronto no WhatsApp e você acompanha tudo numa lista." />
+      <Heading over="Compras" title="Do pedido ao fornecedor em três toques" text="Crie a solicitação, veja ela pronta e clique no WhatsApp: a mensagem personalizada para o seu fornecedor já vai escrita." />
       <ol className="mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-8 overflow-x-auto px-5 pb-6 lg:justify-center">
         {passos.map((p, i) => (
           <li key={p.t} className="flex w-[270px] shrink-0 snap-center flex-col items-center text-center">
@@ -411,7 +411,7 @@ function Planos() {
                     <td key={k} className={`p-4 text-center ${planos[k].destaque ? 'bg-orange-50' : ''}`}><Valor v={v} destaque={planos[k].destaque} /></td>
                   ))}
                   {r === 0 && (
-                    <td rowSpan={comparaPlanos.length} className="w-52 border-l border-[#f1e6db] bg-[#fff8f2] p-6 text-center align-middle">
+                    <td rowSpan={comparaPlanos.length} className="w-52 border-l border-[#f1e6db] bg-[#fff8f2] p-6 text-center align-top">
                       <p className="lp-h text-lg text-ink-900">Customizado</p>
                       <p className="mt-2 text-[13px] leading-relaxed text-ink-700">Você escolhe cada função: pode ter menos ou mais do que os outros planos.</p>
                     </td>
