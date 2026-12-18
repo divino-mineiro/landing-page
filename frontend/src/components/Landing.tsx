@@ -308,7 +308,9 @@ function CompararCelular() {
         ))}
       </div>
       <p className="mt-4 text-center text-sm font-bold text-ink-900">
-        {planos[k].nome} · {planos[k].preco ? `R$ ${planos[k].preco}/mês` : 'Sob consulta'}
+        {planos[k].nome} · {planos[k].promo
+          ? <>R$ {planos[k].promo} no 1º mês <s className="font-medium text-ink-500">R$ {planos[k].preco}</s></>
+          : planos[k].preco ? `R$ ${planos[k].preco}/mês` : 'Sob consulta'}
       </p>
       <ul className="mt-3 overflow-hidden rounded-3xl bg-white shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]" role="tabpanel">
         {comparaPlanos.map((linha) => (
@@ -334,12 +336,17 @@ function Planos() {
             <p className={`mt-2 min-h-12 text-sm leading-relaxed ${p.destaque ? 'text-white/90' : 'text-ink-700'}`}>{p.descricao}</p>
             <div className="mt-5">
               {p.preco ? (
-                <p className="flex items-end gap-1"><span className="pb-1.5 text-lg font-bold">R$</span><span className="lp-h text-5xl leading-none">{p.preco}</span><span className={`pb-1 text-sm ${p.destaque ? 'text-white/80' : 'text-ink-500'}`}>/mês</span></p>
+                <p className="flex items-end gap-1">
+                  <span className="pb-1.5 text-lg font-bold">R$</span>
+                  <span className="lp-h text-5xl leading-none">{p.promo ?? p.preco}</span>
+                  <span className={`pb-1 text-sm ${p.destaque ? 'text-white/80' : 'text-ink-500'}`}>{p.promo ? '/1º mês' : '/mês'}</span>
+                </p>
               ) : (
                 <p className="lp-h text-3xl leading-[3rem]">Sob consulta</p>
               )}
+              {/* Preço do 1º mês em destaque; o valor cheio fica riscado, menor, mas sempre visível. */}
               {p.promo
-                ? <p className="mt-2 inline-block rounded-full bg-white px-3 py-1 text-xs font-bold text-gold-600">{p.promo}</p>
+                ? <p className={`mt-2 h-6 text-sm ${p.destaque ? 'text-white/85' : 'text-ink-500'}`}><s className="font-semibold">R$ {p.preco}</s> · depois R$ {p.preco}/mês</p>
                 : <p className="mt-2 hidden h-6 xl:block" aria-hidden />}
             </div>
             <p className={`mt-4 text-sm font-bold ${p.destaque ? 'text-white' : 'text-ink-900'}`}>{p.usuarios}</p>
@@ -374,7 +381,10 @@ function Planos() {
                 <th className="sticky left-0 z-10 bg-white p-4 font-bold text-ink-500">Recurso</th>
                 {planos.map((p) => (
                   <th key={p.id} className={`p-4 text-center font-bold ${p.destaque ? 'bg-gold-500 text-white' : 'text-ink-900'}`}>
-                    {p.nome}<span className="block text-xs font-semibold opacity-80">{p.preco ? `R$ ${p.preco}/mês` : 'Sob consulta'}</span>
+                    {p.nome}
+                    {p.promo
+                      ? <span className="block text-xs font-semibold"><b className="text-sm">R$ {p.promo}</b> 1º mês · <s className="opacity-80">R$ {p.preco}</s></span>
+                      : <span className="block text-xs font-semibold opacity-80">{p.preco ? `R$ ${p.preco}/mês` : 'Sob consulta'}</span>}
                   </th>
                 ))}
               </tr>
