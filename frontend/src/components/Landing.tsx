@@ -3,7 +3,7 @@
 import {
   Bell, Check, ClipboardCheck, Mail, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
 } from 'lucide-react'
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { brand, comparaPlanos, faq, planos } from '../content'
 import { DashboardScreen, screens } from './screens'
 import { ProvaSocial } from './ProvaSocial'
@@ -294,6 +294,34 @@ function Valor({ v, destaque }: { v: boolean | string; destaque?: boolean }) {
   return <span className="text-[13px] font-semibold text-ink-800">{v}</span>
 }
 
+/** Celular: em vez da tabela larga, escolhe um plano e vê a lista de recursos com ✓ / —. */
+function CompararCelular() {
+  const [k, setK] = useState(1)
+  return (
+    <div className="mt-6 md:hidden">
+      <div className="grid grid-cols-4 gap-1 rounded-2xl bg-[#fff1e6] p-1" role="tablist" aria-label="Escolha o plano">
+        {planos.map((p, i) => (
+          <button key={p.id} type="button" role="tab" aria-selected={i === k} onClick={() => setK(i)}
+            className={`rounded-xl px-1 py-2.5 text-[13px] font-bold ${i === k ? 'bg-gold-500 text-white shadow' : 'text-ink-800'}`}>
+            {p.nome === 'Profissional' ? 'Pro' : p.nome}
+          </button>
+        ))}
+      </div>
+      <p className="mt-4 text-center text-sm font-bold text-ink-900">
+        {planos[k].nome} · {planos[k].preco ? `R$ ${planos[k].preco}/mês` : 'Sob consulta'}
+      </p>
+      <ul className="mt-3 overflow-hidden rounded-3xl bg-white shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]" role="tabpanel">
+        {comparaPlanos.map((linha) => (
+          <li key={linha.item} className="flex items-center justify-between gap-3 border-t border-[#f1e6db] px-4 py-3 first:border-t-0">
+            <span className={`text-sm ${linha.v[k] === false ? 'text-ink-300 line-through decoration-ink-300/60' : 'text-ink-900'}`}>{linha.item}</span>
+            <span className="shrink-0 text-right"><Valor v={linha.v[k]} /></span>
+          </li>
+        ))}
+      </ul>
+    </div>
+  )
+}
+
 function Planos() {
   return (
     <section id="planos" className="bg-white py-20 sm:py-24">
@@ -338,7 +366,8 @@ function Planos() {
 
       <div className="mx-auto mt-14 max-w-6xl px-5">
         <h3 className="lp-h text-center text-2xl text-ink-900">Compare os planos</h3>
-        <div className="mt-6 overflow-x-auto rounded-3xl shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]">
+        <CompararCelular />
+        <div className="mt-6 hidden overflow-x-auto rounded-3xl md:block shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]">
           <table className="w-full min-w-[720px] border-collapse bg-white text-sm">
             <thead>
               <tr className="text-left">
