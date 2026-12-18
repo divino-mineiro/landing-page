@@ -1,0 +1,135 @@
+// Recebe o formulário de contato da landing e envia por e-mail pelo Resend.
+// Roda ao lado do Caddy, só em 127.0.0.1: o Caddy repassa POST /api/contato para cá.
+// Sem dependências: só o Node.
+//
+// Variáveis (no serviço da landing no Railway):
+//   RESEND_API_KEY  chave do Resend (obrigatória para enviar)
+//   CONTACT_TO      quem recebe (padrão: contato@divinoerp.com.br)
+//   CONTACT_FROM    remetente num domínio verificado no Resend (padrão: ERP Divino <site@divinoerp.com.br>)
+import { createServer } from 'node:http'
+
+const PORT = Number(process.env.CONTACT_PORT || 3001)
+const KEY = (process.env.RESEND_API_KEY || '').trim()
+const TO = (process.env.CONTACT_TO || 'contato@divinoerp.com.br').trim()
+const FROM = (process.env.CONTACT_FROM || 'ERP Divino <site@divinoerp.com.br>').trim()
+
+const LIMITE_IP = 5 // envios por IP a cada hora
+const LIMITE_GERAL = 60 // envios no total a cada hora (trava contra abuso)
+const HORA = 60 * 60 * 1000
+const porIp = new Map()
+let geral = []
+
+const ASSUNTOS = new Set([
+  'Quero uma demonstração',
+  'Plano Básico',
+  'Plano Profissional',
+  'Plano Max',
+  'Plano Customer (personalizado)',
+  'Outro assunto',
+])
+
+const limpa = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, max)
+const umaLinha = (v, max) => limpa(v, max).replace(/[\r\n]+/g, ' ')
+const esc = (s) => s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c])
+const emailOk = (e) => /^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[^\s@<>()",;:]{2,}$/.test(e) && e.length <= 160
+
+function responde(res, status, corpo) {
+  res.writeHead(status, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store' })
+  res.end(JSON.stringify(corpo))
+}
+
+function ipDe(req) {
+  // O Railway põe o IP do visitante no início do X-Forwarded-For; o Caddy acrescenta depois.
+  const xff = String(req.headers['x-forwarded-for'] || '').split(',')[0].trim()
+  return xff || req.socket.remoteAddress || '?'
+}
+
+function dentroDoLimite(ip) {
+  const agora = Date.now()
+  geral = geral.filter((t) => agora - t < HORA)
+  const lista = (porIp.get(ip) || []).filter((t) => agora - t < HORA)
+  if (lista.length >= LIMITE_IP || geral.length >= LIMITE_GERAL) return false
+  lista.push(agora)
+  porIp.set(ip, lista)
+  geral.push(agora)
+  if (porIp.size > 5000) porIp.clear()
+  return true
+}
+
+function lerCorpo(req) {
+  return new Promise((ok, falha) => {
+    let tamanho = 0
+    const partes = []
+    req.on('data', (c) => {
+      tamanho += c.length
+      if (tamanho > 16 * 1024) { falha(new Error('grande')); req.destroy() } else partes.push(c)
+    })
+    req.on('end', () => ok(Buffer.concat(partes).toString('utf8')))
+    req.on('error', falha)
+  })
+}
+
+async function envia(d) {
+  const linhas = [
+    ['Nome', d.nome],
+    ['E-mail', d.email],
+    ['WhatsApp', d.telefone || '—'],
+    ['Empresa', d.empresa || '—'],
+    ['Tipo de negócio', d.ramo || '—'],
+    ['Assunto', d.assunto],
+  ]
+  const texto = linhas.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\nMensagem:\n${d.mensagem || '—'}\n`
+  const html = `<h2 style="font-family:sans-serif">Novo contato pelo site</h2><table style="font-family:sans-serif;font-size:14px">${linhas
+    .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#667"><b>${k}</b></td><td>${esc(v)}</td></tr>`)
+    .join('')}</table><p style="font-family:sans-serif;font-size:14px;white-space:pre-wrap"><b>Mensagem:</b><br>${esc(d.mensagem || '—')}</p>`
+  const r = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      from: FROM,
+      to: [TO],
+      reply_to: d.email,
+      subject: `[Site] ${d.assunto} — ${d.nome}${d.empresa ? ` (${d.empresa})` : ''}`,
+      text: texto,
+      html,
+    }),
+    signal: AbortSignal.timeout(10000),
+  })
+  if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`)
+}
+
+createServer(async (req, res) => {
+  if (req.url !== '/api/contato') return responde(res, 404, { ok: false })
+  if (req.method !== 'POST') return responde(res, 405, { ok: false })
+  if (!String(req.headers['content-type'] || '').includes('application/json')) return responde(res, 415, { ok: false })
+  let d
+  try {
+    d = JSON.parse(await lerCorpo(req))
+  } catch {
+    return responde(res, 400, { ok: false, erro: 'Não foi possível ler o formulário.' })
+  }
+  // Campo escondido: só robôs preenchem. Finge que deu certo.
+  if (limpa(d.site, 200)) return responde(res, 200, { ok: true })
+
+  const dados = {
+    nome: umaLinha(d.nome, 100),
+    email: umaLinha(d.email, 160).toLowerCase(),
+    telefone: umaLinha(d.telefone, 30),
+    empresa: umaLinha(d.empresa, 120),
+    ramo: umaLinha(d.ramo, 60),
+    assunto: ASSUNTOS.has(umaLinha(d.assunto, 60)) ? umaLinha(d.assunto, 60) : 'Outro assunto',
+    mensagem: limpa(d.mensagem, 3000),
+  }
+  if (dados.nome.length < 2) return responde(res, 422, { ok: false, erro: 'Preencha o seu nome.' })
+  if (!emailOk(dados.email)) return responde(res, 422, { ok: false, erro: 'Confira o seu e-mail.' })
+  if (!KEY) return responde(res, 503, { ok: false, erro: 'O envio pelo site ainda não está ativo.' })
+  if (!dentroDoLimite(ipDe(req))) return responde(res, 429, { ok: false, erro: 'Muitos envios seguidos. Tente de novo mais tarde.' })
+
+  try {
+    await envia(dados)
+    return responde(res, 200, { ok: true })
+  } catch (e) {
+    console.error('[contato]', e.message)
+    return responde(res, 502, { ok: false, erro: 'Não conseguimos enviar agora.' })
+  }
+}).listen(PORT, '127.0.0.1', () => console.log(`[contato] ouvindo em 127.0.0.1:${PORT}${KEY ? '' : ' (sem RESEND_API_KEY: envio desligado)'}`))

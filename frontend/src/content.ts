@@ -197,7 +197,7 @@ export const clientLogos: { name: string; logo: string }[] = [
 ]
 
 export const steps = [
-  { title: 'Fale conosco', text: 'Mande um e-mail para contato@divinoerp.com.br.' },
+  { title: 'Fale conosco', text: 'Preencha o formulário de contato no fim da página.' },
   { title: 'Configuramos com você', text: 'Equipe, grupos de acesso, fornecedores e a rotina de tarefas da sua empresa.' },
   { title: 'Comece a usar', text: 'Bata ponto, rode as tarefas e lance notas com a sua equipe.' },
 ]
@@ -214,6 +214,7 @@ export type Plano = {
   extra: string | null
   inclui: string[]
   base?: string // "Tudo do Básico, mais:"
+  personalizado?: string // Customer: no lugar da lista de recursos
   destaque?: boolean
   cta: string
 }
@@ -254,7 +255,7 @@ export const planos: Plano[] = [
     cta: 'Contratar o Profissional',
   },
   {
-    id: 'max', nome: 'Max', preco: '297', usuarios: 'Até 40 usuários', extra: 'Usuário extra: R$ 20/mês',
+    id: 'max', nome: 'Max', preco: '297', usuarios: 'Até 25 usuários', extra: 'Usuário extra: R$ 20/mês',
     descricao: 'Para quem quer saber se está tendo lucro, prato por prato.', base: 'Tudo do Profissional, mais:',
     inclui: [
       'CMV completo: custo por prato, margem e alerta de aumento',
@@ -270,45 +271,39 @@ export const planos: Plano[] = [
   },
   {
     id: 'customer', nome: 'Customer', preco: null, usuarios: 'Usuários sob medida', extra: null,
-    descricao: 'Para redes, várias unidades ou quem precisa de algo do seu jeito.', base: 'Tudo do Max, mais:',
-    inclui: [
-      'Várias unidades e filiais',
-      'Tablets de ponto sem limite',
-      'Integrações com outros sistemas',
-      'Funções feitas sob medida',
-      'Suporte dedicado',
-      'Implantação na sua empresa',
-    ],
-    cta: 'Falar com a equipe',
+    descricao: 'Personalizado para o seu negócio.',
+    personalizado: 'Todas as funções são editáveis: o seu plano pode ter menos ou mais do que os outros. Você escolhe só o que a sua empresa usa, e o preço acompanha.',
+    inclui: [],
+    cta: 'Montar o meu plano',
   },
 ]
 
-export const comparaPlanos: { item: string; v: [boolean | string, boolean | string, boolean | string, boolean | string] }[] = [
-  { item: 'Visão geral com gráficos', v: [true, true, true, true] },
-  { item: 'Fornecedores, prestadores e categorias', v: [true, true, true, true] },
-  { item: 'Solicitações e compras', v: [true, true, true, true] },
-  { item: 'Boletos e PIX (aviso de 24 h)', v: [true, true, true, true] },
-  { item: 'Boleto por foto e por PDF', v: [true, true, true, true] },
-  { item: 'Contas fixas e mural', v: [true, true, true, true] },
-  { item: 'Ponto pelo celular + apuração', v: [true, true, true, true] },
-  { item: 'Lançar nota (XML, foto e PDF) e preços atualizados', v: ['Só consulta', true, true, true] },
-  { item: 'CMV completo: custo por prato, margem, variação e alertas', v: [false, false, true, true] },
-  { item: 'Estoque, inventário e ficha técnica', v: [false, true, true, true] },
-  { item: 'Tarefas, Zona de tarefas e Ranking', v: [false, true, true, true] },
-  { item: 'Agenda e Calendário de escala', v: [false, true, true, true] },
-  { item: 'Freelancers, diaristas e motoboys', v: [false, true, true, true] },
-  { item: 'Extratos e fluxo de caixa', v: [false, true, true, true] },
-  { item: 'DRE: lucro ou prejuízo do mês', v: [false, false, true, true] },
-  { item: 'Relatórios em Excel e PDF', v: ['Básicos', true, true, true] },
-  { item: 'Assistente virtual', v: [false, true, true, true] },
-  { item: 'Ponto facial (tablet)', v: [false, '1 tablet', 'Até 5', 'Sem limite'] },
-  { item: 'Auditoria', v: [false, false, true, true] },
-  { item: 'DDA: boletos pelo CNPJ', v: [false, false, true, true] },
-  { item: 'Várias unidades e integrações', v: [false, false, false, true] },
-  { item: 'Usuários inclusos', v: ['5', '15', '40', 'Sob medida'] },
-  { item: 'Usuário extra', v: ['R$ 30', 'R$ 25', 'R$ 20', 'Negociado'] },
-  { item: 'Funcionários no ponto', v: ['Até 15', 'Até 50', 'Ilimitado', 'Ilimitado'] },
-  { item: 'Suporte', v: ['E-mail', 'E-mail + WhatsApp', 'Prioritário', 'Dedicado'] },
+// O Customer não entra na comparação: ele é montado função por função.
+export const comparaPlanos: { item: string; v: [boolean | string, boolean | string, boolean | string] }[] = [
+  { item: 'Visão geral com gráficos', v: [true, true, true] },
+  { item: 'Fornecedores, prestadores e categorias', v: [true, true, true] },
+  { item: 'Solicitações e compras', v: [true, true, true] },
+  { item: 'Boletos e PIX (aviso de 24 h)', v: [true, true, true] },
+  { item: 'Boleto por foto e por PDF', v: [true, true, true] },
+  { item: 'Contas fixas e mural', v: [true, true, true] },
+  { item: 'Ponto pelo celular + apuração', v: [true, true, true] },
+  { item: 'Lançar nota (XML, foto e PDF) e preços atualizados', v: ['Só consulta', true, true] },
+  { item: 'CMV completo: custo por prato, margem, variação e alertas', v: [false, false, true] },
+  { item: 'Estoque, inventário e ficha técnica', v: [false, true, true] },
+  { item: 'Tarefas, Zona de tarefas e Ranking', v: [false, true, true] },
+  { item: 'Agenda e Calendário de escala', v: [false, true, true] },
+  { item: 'Freelancers, diaristas e motoboys', v: [false, true, true] },
+  { item: 'Extratos e fluxo de caixa', v: [false, true, true] },
+  { item: 'DRE: lucro ou prejuízo do mês', v: [false, false, true] },
+  { item: 'Relatórios em Excel e PDF', v: ['Básicos', true, true] },
+  { item: 'Assistente virtual', v: [false, true, true] },
+  { item: 'Ponto facial (tablet)', v: [false, '1 tablet', 'Até 5'] },
+  { item: 'Auditoria', v: [false, false, true] },
+  { item: 'DDA: boletos pelo CNPJ', v: [false, false, true] },
+  { item: 'Usuários inclusos', v: ['5', '15', '25'] },
+  { item: 'Usuário extra', v: ['R$ 30', 'R$ 25', 'R$ 20'] },
+  { item: 'Funcionários no ponto', v: ['Até 15', 'Até 50', 'Ilimitado'] },
+  { item: 'Suporte', v: ['E-mail', 'E-mail + WhatsApp', 'Prioritário'] },
 ]
 
 export const faq = [

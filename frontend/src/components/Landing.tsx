@@ -1,20 +1,21 @@
 // Landing 2.2 — estilo da referência "Forcha": gradiente forte, ondas, formas redondas
 // e a dupla Divino Mineiro ERP como personagens. Telas do sistema em miniatura nos cards.
 import {
-  Bell, Check, ClipboardCheck, Mail, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
+  Bell, Check, ClipboardCheck, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { brand, comparaPlanos, faq, planos } from '../content'
 import { DashboardScreen, screens } from './screens'
 import { ProvaSocial } from './ProvaSocial'
+import { ContatoForm } from './ContatoForm'
+import { setIntent, type Intent } from '../lib/intent'
 import { AssistentePainel, BoletoModal, CmvMobile, DespesasFixas, FornecedorProdutos, MensagemMobile, PixModal, SolicitacaoMobile, SolicitacoesMobile } from './screens2'
 
-const mail = (subject = 'Quero conhecer o ERP Divino') =>
-  `mailto:${brand.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`Olá! Gostaria de conhecer o ${brand.name}.`)}`
 
 const GRAD = 'bg-[linear-gradient(135deg,#f7a531_0%,#e8701c_35%,#b8500f_62%,#0e1f3a_100%)]'
 
-function Pill({ href, children, variant = 'solid', className = '' }: { href: string; children: ReactNode; variant?: 'solid' | 'white' | 'outline' | 'outlineLight'; className?: string }) {
+/** Botão em pílula. Com `intent`, leva ao formulário de contato já com o assunto marcado. */
+function Pill({ href = '#contato', intent, children, variant = 'solid', className = '' }: { href?: string; intent?: Intent; children: ReactNode; variant?: 'solid' | 'white' | 'outline' | 'outlineLight'; className?: string }) {
   const v = {
     solid: 'bg-gold-500 text-white shadow-[0_12px_24px_-10px_rgba(218,97,22,.8)] hover:bg-[#c55713]',
     white: 'bg-white text-gold-600 shadow-[0_12px_24px_-12px_rgba(0,0,0,.4)] hover:bg-orange-50',
@@ -22,7 +23,7 @@ function Pill({ href, children, variant = 'solid', className = '' }: { href: str
     outlineLight: 'border-2 border-white/80 text-white hover:bg-white/10',
   }[variant]
   return (
-    <a href={href} className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-bold tracking-wide transition-[background-color,transform] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 ${v} ${className}`}>
+    <a href={href} onClick={intent ? () => setIntent(intent) : undefined} className={`inline-flex min-h-12 items-center justify-center gap-2 rounded-full px-8 text-sm font-bold tracking-wide transition-[background-color,transform] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-400 ${v} ${className}`}>
       {children}
     </a>
   )
@@ -84,7 +85,7 @@ function Hero() {
             Passa o serviço para a equipe, confere com foto, controla o ponto, vigia os preços e te avisa quando algo sai do trilho.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Pill href={mail()} variant="white">Falar com a equipe</Pill>
+            <Pill intent="demo" variant="white">Falar com a equipe</Pill>
             <Pill href="#recursos" variant="outlineLight">Ver o que ele faz</Pill>
           </div>
         </div>
@@ -116,7 +117,7 @@ function FacaMais() {
               <li key={t} className="flex gap-3 text-ink-800"><span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold-500 text-white"><Check className="size-3" strokeWidth={3} /></span>{t}</li>
             ))}
           </ul>
-          <Pill href={mail()} variant="outline" className="mt-8">Quero conhecer</Pill>
+          <Pill intent="demo" variant="outline" className="mt-8">Quero conhecer</Pill>
         </div>
       </div>
     </section>
@@ -162,7 +163,7 @@ function OQueFaz() {
         <article className={`flex flex-col justify-center rounded-3xl ${GRAD} p-8 text-white`}>
           <h3 className="lp-h text-2xl">E mais de 30 telas</h3>
           <p className="mt-3 leading-relaxed text-white/90">Estoque e inventário, solicitações de compra, agenda, mural de avisos, calendário de escala, relatórios, permissões e auditoria.</p>
-          <Pill href={mail()} variant="white" className="mt-6 self-start">Ver tudo numa demonstração</Pill>
+          <Pill href="/demonstracao" variant="white" className="mt-6 self-start">Ver todas as telas</Pill>
         </article>
       </div>
     </section>
@@ -219,7 +220,7 @@ function VisaoGeral() {
       <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 lg:grid-cols-[.9fr_1.1fr]">
         <div>
           <Heading center={false} light over="Visão geral" title="Você acompanha tudo de onde estiver" text="Pagamentos, boletos, PIX, tarefas e agendas numa tela só, no celular ou no computador. Cada pessoa vê só o que pode ver." />
-          <Pill href={mail()} variant="white" className="mt-8">Agendar demonstração</Pill>
+          <Pill intent="demo" variant="white" className="mt-8">Agendar demonstração</Pill>
         </div>
         <div className="relative pb-0 lg:pb-10">
           <div className="relative h-[300px] overflow-hidden rounded-3xl bg-white/10 p-4 ring-1 ring-white/20 sm:h-[380px]">
@@ -312,6 +313,12 @@ function CompararCelular() {
           ? <>R$ {planos[k].promo} no 1º mês <s className="font-medium text-ink-500">R$ {planos[k].preco}</s></>
           : planos[k].preco ? `R$ ${planos[k].preco}/mês` : 'Sob consulta'}
       </p>
+      {planos[k].personalizado ? (
+        <div className="mt-3 rounded-3xl bg-white p-6 text-center shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]" role="tabpanel">
+          <p className="lp-h text-lg text-ink-900">Customizado para o seu negócio</p>
+          <p className="mt-2 text-sm leading-relaxed text-ink-700">{planos[k].personalizado}</p>
+        </div>
+      ) : (
       <ul className="mt-3 overflow-hidden rounded-3xl bg-white shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]" role="tabpanel">
         {comparaPlanos.map((linha) => (
           <li key={linha.item} className="flex items-center justify-between gap-3 border-t border-[#f1e6db] px-4 py-3 first:border-t-0">
@@ -320,6 +327,7 @@ function CompararCelular() {
           </li>
         ))}
       </ul>
+      )}
     </div>
   )
 }
@@ -351,8 +359,14 @@ function Planos() {
             </div>
             <p className={`mt-4 text-sm font-bold ${p.destaque ? 'text-white' : 'text-ink-900'}`}>{p.usuarios}</p>
             <p className={`text-xs ${p.destaque ? 'text-white/80' : 'text-ink-500'}`}>{p.extra ?? 'Preço montado para a sua empresa'}</p>
-            <Pill href={mail(p.preco ? `Quero contratar o plano ${p.nome}` : 'Plano Customer: quero um orçamento')} variant={p.destaque ? 'white' : 'solid'} className="mt-6 w-full">{p.cta}</Pill>
+            <Pill intent={p.id === 'customer' ? 'Plano Customer (personalizado)' : (`Plano ${p.nome}` as Intent)} variant={p.destaque ? 'white' : 'solid'} className="mt-6 w-full">{p.cta}</Pill>
             <div className={`mt-7 border-t pt-6 ${p.destaque ? 'border-white/25' : 'border-[#f1e6db]'}`}>
+              {p.personalizado && (
+                <div className="rounded-2xl bg-orange-50 p-5 text-sm leading-relaxed text-ink-800">
+                  <p className="lp-h text-base text-ink-900">Customizado para o seu negócio</p>
+                  <p className="mt-2">{p.personalizado}</p>
+                </div>
+              )}
               {p.base && <p className={`mb-3 text-sm font-bold ${p.destaque ? 'text-white' : 'text-ink-900'}`}>{p.base}</p>}
               <ul className="space-y-2.5">
                 {p.inclui.map((item) => (
@@ -368,7 +382,7 @@ function Planos() {
       </div>
 
       <p className="mx-auto mt-10 max-w-3xl px-5 text-center text-sm text-ink-700">
-        <b>Precisa de mais gente?</b> Dá para somar usuários a qualquer plano. Mas confira: com 4 usuários extras no Básico, o Profissional já sai mais em conta; com 4 extras no Profissional, o Max custa o mesmo e vem com 40 usuários.
+        <b>Precisa de mais gente?</b> Dá para somar usuários a qualquer plano. Mas confira: com 4 usuários extras no Básico, o Profissional já sai mais em conta; com 4 extras no Profissional, o Max custa o mesmo e vem com 25 usuários. Quer algo diferente disso? O Customer é montado do seu jeito.
       </p>
 
       <div className="mx-auto mt-14 max-w-6xl px-5">
@@ -390,12 +404,18 @@ function Planos() {
               </tr>
             </thead>
             <tbody>
-              {comparaPlanos.map((linha) => (
+              {comparaPlanos.map((linha, r) => (
                 <tr key={linha.item} className="border-t border-[#f1e6db]">
                   <th scope="row" className="sticky left-0 z-10 bg-white p-4 text-left font-medium text-ink-900">{linha.item}</th>
                   {linha.v.map((v, k) => (
                     <td key={k} className={`p-4 text-center ${planos[k].destaque ? 'bg-orange-50' : ''}`}><Valor v={v} destaque={planos[k].destaque} /></td>
                   ))}
+                  {r === 0 && (
+                    <td rowSpan={comparaPlanos.length} className="w-52 border-l border-[#f1e6db] bg-[#fff8f2] p-6 text-center align-middle">
+                      <p className="lp-h text-lg text-ink-900">Customizado</p>
+                      <p className="mt-2 text-[13px] leading-relaxed text-ink-700">Você escolhe cada função: pode ter menos ou mais do que os outros planos.</p>
+                    </td>
+                  )}
                 </tr>
               ))}
             </tbody>
@@ -437,17 +457,16 @@ function Contato() {
   return (
     <section id="contato" className={`relative overflow-hidden ${GRAD} text-white`}>
       <Wave fill="#fff8f2" className="rotate-180" />
-      <div className="mx-auto grid max-w-6xl items-end gap-8 px-5 md:grid-cols-[1.1fr_.9fr]">
-        <div className="pb-16 md:pb-24">
+      <div className="mx-auto grid max-w-6xl items-start gap-10 px-5 pb-16 md:grid-cols-[.9fr_1.1fr] md:pb-24">
+        <div>
           <h2 className="lp-h text-3xl leading-tight text-balance sm:text-5xl">Coloque o gerente para trabalhar na sua empresa</h2>
           <p className="mt-4 max-w-lg text-lg text-white/90">Conte como é a sua empresa. A gente responde e mostra o {brand.name} funcionando com a sua rotina.</p>
-          <a href={mail()} className="lp-h mt-6 inline-block break-all text-2xl underline decoration-white/50 underline-offset-8 sm:text-3xl">{brand.email}</a>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Pill href={mail()} variant="white"><Mail className="size-4" /> Enviar e-mail</Pill>
-            {brand.whatsapp && <Pill href={`https://wa.me/${brand.whatsapp}?text=${msg}`} variant="outlineLight"><MessageCircle className="size-4" /> WhatsApp</Pill>}
-          </div>
+          {brand.whatsapp && (
+            <div className="mt-8"><Pill href={`https://wa.me/${brand.whatsapp}?text=${msg}`} variant="outlineLight"><MessageCircle className="size-4" /> Prefiro o WhatsApp</Pill></div>
+          )}
+          <img src="/dupla-divino.webp" alt="" width="1200" height="800" className="mt-8 hidden h-auto w-full max-w-[420px] md:block [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" loading="lazy" />
         </div>
-        <img src="/dupla-divino.webp" alt="" width="1200" height="800" className="mx-auto block h-auto w-full max-w-[460px] [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" loading="lazy" />
+        <ContatoForm />
       </div>
     </section>
   )
