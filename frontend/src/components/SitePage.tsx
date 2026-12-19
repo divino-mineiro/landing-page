@@ -30,6 +30,7 @@ const pages = {
     intro: 'Informações sobre privacidade e canais de atendimento.',
     sections: [
       { title: 'Contato pela landing page', text: 'Os botões de contato direcionam ao WhatsApp ou ao seu aplicativo de e-mail, quando esses canais estiverem configurados. O envio ocorre no aplicativo escolhido.' },
+      { title: 'Cookies', text: 'O site usa cookies necessários para funcionar e para guardar a sua escolha sobre cookies. Cookies de análise (Google Analytics) e de marketing (Google Ads) só são ativados se você permitir no aviso de cookies. Você pode mudar a escolha a qualquer momento pelo link Cookies no rodapé.' },
       { title: 'Dados compartilhados', text: 'Envie somente as informações necessárias para o atendimento. Evite compartilhar senhas, documentos pessoais ou dados de terceiros.' },
       { title: 'Privacidade no ERP', text: 'Solicite à equipe o aviso de privacidade específico do sistema contratado, incluindo identificação do responsável pelos dados, finalidades e procedimentos de atendimento.' },
       { title: 'Dúvidas e solicitações', text: 'Use um dos canais abaixo para encaminhar uma questão de privacidade.' },

@@ -1,5 +1,6 @@
 import { brand } from '../content'
 import { Logo } from './Header'
+import { abrirPreferencias } from '../lib/consentimento'
 
 const links = [
   { label: 'Sugestões', href: '/sugestoes' },
@@ -16,6 +17,7 @@ export function Footer() {
           {links.map((n) => (
             <a key={n.href} href={n.href} className="hover:text-paper">{n.label}</a>
           ))}
+          <button type="button" onClick={abrirPreferencias} className="hover:text-paper">Cookies</button>
         </nav>
         <p className="text-sm">© {new Date().getFullYear()} {brand.name}</p>
       </div>

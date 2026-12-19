@@ -9,12 +9,17 @@ import { ContatoForm } from '../components/ContatoForm'
 import { ProvaSocial } from '../components/ProvaSocial'
 import { CmvScreen, MotoboysScreen, PontoScreen, TarefasScreen } from '../components/screens'
 import { EscalaScreen } from '../components/screens3'
+import { abrirPreferencias, evento } from '../lib/consentimento'
 import { blocos, comparacao, dores, duvidas, hero, oferta, passos, tudo, type Bloco } from './pro'
 
 const LARANJA = 'bg-[#ec6a12]'
 const LARANJA_GRAD = 'bg-[radial-gradient(120%_90%_at_15%_0%,#ffa53a_0%,#f27a14_40%,#dc5a0c_100%)]'
 const MARINHO = 'bg-[#0e1f3a]'
 const ORIGEM = '/pro'
+// Link de pagamento do gateway (Railway: VITE_CHECKOUT_PRO_URL). Sem ele, os botões descem para o formulário.
+const CHECKOUT = (import.meta.env.VITE_CHECKOUT_PRO_URL ?? '').trim()
+const COMPRAR = CHECKOUT || '#comprar'
+const aoComprar = () => { if (CHECKOUT) evento('begin_checkout', { currency: 'BRL', value: Number(oferta.promo) }) }
 
 const telas: Record<Bloco['tela'], ComponentType> = {
   ponto: PontoScreen, tarefas: TarefasScreen, nota: CmvScreen, motoboys: MotoboysScreen, escala: EscalaScreen,
@@ -28,7 +33,7 @@ function Comprar({ children, tom = 'marinho', className = '' }: { children: Reac
     laranja: 'bg-[#ec6a12] text-white hover:bg-[#d65c0c] shadow-[0_16px_30px_-12px_rgba(236,106,18,.8)]',
   }[tom]
   return (
-    <a href="#comprar"
+    <a href={COMPRAR} onClick={aoComprar}
       className={`group inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl px-8 py-4 text-base font-extrabold uppercase tracking-wide transition-[background-color,transform] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${cor} ${className}`}>
       {children}
       <ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" />
@@ -70,7 +75,7 @@ function Topo() {
       <div className={`${LARANJA} shadow-[0_8px_24px_-12px_rgba(0,0,0,.4)]`}>
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
           <Logo light href={null} />
-          <a href="#comprar" className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-extrabold text-[#dc5a0c] hover:bg-orange-50">
+          <a href={COMPRAR} onClick={aoComprar} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-extrabold text-[#dc5a0c] hover:bg-orange-50">
             Começar <span className="hidden sm:inline">por R$ {oferta.promo}</span><ArrowRight className="size-4" />
           </a>
         </div>
@@ -284,16 +289,33 @@ function Fechamento() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[.9fr_1.1fr]">
         <div>
           <h2 className="lp-h text-[2.2rem] leading-[1.08] text-balance sm:text-5xl">Comece agora por <span className="whitespace-nowrap">R$ {oferta.promo}</span> no 1º mês</h2>
-          <p className="mt-4 max-w-lg text-lg text-white/95">Preencha os seus dados. A nossa equipe responde para colocar a sua empresa para rodar.</p>
+          {CHECKOUT ? (
+            <>
+              <p className="mt-4 max-w-lg text-lg text-white/95">Depois R$ {oferta.preco}/mês, com até 15 usuários. O pagamento é feito no ambiente seguro do nosso parceiro de pagamentos.</p>
+              <Comprar className="mt-8 w-full sm:w-auto">Comprar agora por R$ {oferta.promo}</Comprar>
+            </>
+          ) : (
+            <p className="mt-4 max-w-lg text-lg text-white/95">Preencha os seus dados. A nossa equipe responde para colocar a sua empresa para rodar.</p>
+          )}
           <Selo className="mt-10 hidden md:grid" />
         </div>
-        <ContatoForm
-          titulo="Quero começar"
-          subtitulo="Leva menos de um minuto."
-          botao={`Começar por R$ ${oferta.promo}`}
-          assuntoFixo="Plano Profissional"
-          origem={ORIGEM}
-        />
+        {CHECKOUT ? (
+          <ContatoForm
+            titulo="Ficou com alguma dúvida antes de comprar?"
+            subtitulo="Mande sua pergunta e a nossa equipe responde."
+            botao="Enviar dúvida"
+            assuntoFixo="Plano Profissional"
+            origem={ORIGEM}
+          />
+        ) : (
+          <ContatoForm
+            titulo="Quero começar"
+            subtitulo="Leva menos de um minuto."
+            botao={`Começar por R$ ${oferta.promo}`}
+            assuntoFixo="Plano Profissional"
+            origem={ORIGEM}
+          />
+        )}
       </div>
     </section>
   )
@@ -315,7 +337,7 @@ function BarraCelular() {
   if (!mostra) return null
   return (
     <div className={`fixed inset-x-0 bottom-0 z-40 ${MARINHO} px-4 py-3 md:hidden`}>
-      <a href="#comprar" className={`flex min-h-12 items-center justify-center gap-2 rounded-xl ${LARANJA} text-sm font-extrabold uppercase tracking-wide text-white`}>
+      <a href={COMPRAR} onClick={aoComprar} className={`flex min-h-12 items-center justify-center gap-2 rounded-xl ${LARANJA} text-sm font-extrabold uppercase tracking-wide text-white`}>
         Começar por R$ {oferta.promo} <ArrowRight className="size-4" />
       </a>
     </div>
@@ -330,6 +352,7 @@ function Rodape() {
         <nav className="flex gap-6" aria-label="Rodapé">
           <a href="/termos-de-uso" className="hover:text-paper">Termos de uso</a>
           <a href="/privacidade" className="hover:text-paper">Privacidade</a>
+          <button type="button" onClick={abrirPreferencias} className="hover:text-paper">Cookies</button>
         </nav>
         <p>© {new Date().getFullYear()} {brand.name}</p>
       </div>
