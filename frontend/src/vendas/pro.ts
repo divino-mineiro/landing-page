@@ -16,8 +16,10 @@ export const oferta = {
   porPessoa: Math.round(Number(pro.preco) / 15), // R$ 197 ÷ 15 usuários
 }
 
+// A página de venda NÃO cita nome de plano nem outras opções: para quem cai aqui,
+// existe só esta oferta.
 export const hero = {
-  selo: `Plano ${pro.nome} · 1º mês por R$ ${oferta.promo}`,
+  selo: `Oferta de entrada · 1º mês por R$ ${oferta.promo}`,
   titulo: 'Tire a sua empresa do caderno, do grupo do WhatsApp e da memória.',
   texto:
     'Ponto pelo rosto no tablet, tarefas que só terminam com foto, notas de compra com o preço de antes e de agora, motoboys e o caixa da empresa. Tudo num lugar só, para até 15 pessoas.',
@@ -100,15 +102,18 @@ export const blocos: Bloco[] = [
   },
 ]
 
-// Lista completa do plano: o que vem do Básico + o que o Profissional soma.
-export const tudoQueVem = {
-  // O limite de funcionários do Básico não vale aqui: no Profissional o ponto vai até 50.
-  basico: basico.inclui.filter((i) => !i.startsWith('Suporte')).map((i) => (i.startsWith('Ponto pelo celular') ? 'Ponto pelo celular + apuração' : i)),
-  pro: pro.inclui,
-}
+// Tudo que vem, numa lista só (Básico + o que o Profissional soma), sem citar planos.
+const rotulo = (i: string) =>
+  i.startsWith('Ponto pelo celular') ? 'Ponto pelo celular + apuração'
+  : i.startsWith('Ponto facial') ? 'Ponto facial em 1 tablet (até 50 funcionários)'
+  : i === 'Relatórios básicos' ? null
+  : i
+export const tudo = [...basico.inclui.filter((i) => !i.startsWith('Suporte')), ...pro.inclui]
+  .map(rotulo)
+  .filter((i): i is string => !!i)
 
 export const comparacao = {
-  colunas: ['Caderno, planilha e WhatsApp', `ERP Divino ${pro.nome}`],
+  colunas: ['Caderno, planilha e WhatsApp', 'Com o ERP Divino'],
   linhas: [
     'Ponto pelo rosto no tablet',
     'Prova em foto de cada tarefa',
@@ -121,13 +126,13 @@ export const comparacao = {
 }
 
 export const passos = [
-  { titulo: 'Preencha o formulário', texto: 'Leva menos de um minuto. O plano Profissional já vem marcado.' },
+  { titulo: 'Preencha o formulário', texto: 'Leva menos de um minuto: nome, e-mail e WhatsApp.' },
   { titulo: 'A gente fala com você', texto: 'A nossa equipe responde no seu e-mail ou WhatsApp para começar.' },
   { titulo: 'Coloque a equipe para usar', texto: 'Ponto, tarefas e notas rodando no celular, no tablet e no computador.' },
 ]
 
 export const duvidas = [
-  { q: `Quanto custa depois do 1º mês?`, a: `O 1º mês sai por R$ ${oferta.promo}. A partir do 2º mês, o ${pro.nome} custa R$ ${oferta.preco} por mês, com ${pro.usuarios.toLowerCase()}.` },
+  { q: `Quanto custa depois do 1º mês?`, a: `O 1º mês sai por R$ ${oferta.promo}. A partir do 2º mês, são R$ ${oferta.preco} por mês, com ${pro.usuarios.toLowerCase()}.` },
   { q: 'E se a minha equipe tiver mais de 15 pessoas usando?', a: `Cada usuário a mais custa R$ 25 por mês. No ponto facial, cabem até 50 funcionários.` },
   { q: 'Preciso instalar alguma coisa?', a: 'Não. O sistema roda no navegador do celular, do tablet ou do computador. Para o ponto, basta um tablet ou celular com câmera na entrada.' },
   { q: 'O ponto substitui o relógio de ponto homologado?', a: 'O ERP Divino faz o controle de jornada interno: batidas, faltas, atrasos e saldo. Se a sua empresa precisa de ponto eletrônico nos termos da Portaria 671 do MTE, confirme com seu contador antes de trocar o equipamento.' },
