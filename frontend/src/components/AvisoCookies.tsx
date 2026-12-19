@@ -7,8 +7,8 @@ function Chave({ ligado, onChange, travado = false, rotulo }: { ligado: boolean;
   return (
     <button type="button" role="switch" aria-checked={ligado} aria-label={rotulo} disabled={travado}
       onClick={() => onChange?.(!ligado)}
-      className={`relative h-7 w-12 shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500 ${ligado ? 'bg-[#ec6a12]' : 'bg-ink-300'} ${travado ? 'opacity-60' : ''}`}>
-      <span className={`absolute top-1 size-5 rounded-full bg-white shadow transition-[left] ${ligado ? 'left-6' : 'left-1'}`} />
+      className={`relative h-6 w-10 shrink-0 rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold-500 ${ligado ? 'bg-[#ec6a12]' : 'bg-ink-300'} ${travado ? 'opacity-60' : ''}`}>
+      <span className={`absolute top-1 size-4 rounded-full bg-white shadow transition-[left] ${ligado ? 'left-5' : 'left-1'}`} />
     </button>
   )
 }
@@ -30,29 +30,27 @@ export function AvisoCookies() {
   if (!aberto) return null
   const fechar = (a: boolean, m: boolean) => { salvarEscolha(a, m); setAnalise(a); setMarketing(m); setAberto(false); setDetalhes(false) }
 
+  const btn = 'min-h-9 rounded-lg px-3.5 text-[13px] font-extrabold'
   return (
-    <div role="dialog" aria-label="Cookies" className="fixed inset-x-3 bottom-3 z-[70] mx-auto max-w-3xl rounded-2xl bg-white p-5 text-ink-900 shadow-[0_24px_60px_-15px_rgba(14,31,58,.55)] ring-1 ring-[#f3e2d3] sm:inset-x-5 sm:bottom-5 sm:p-6">
-      <div className="flex items-start gap-4">
-        <span className="hidden size-11 shrink-0 place-items-center rounded-xl bg-[#ec6a12] text-white sm:grid"><Cookie className="size-6" /></span>
-        <div className="min-w-0 flex-1">
-          <p className="lp-h text-lg">Cookies neste site</p>
-          <p className="mt-1 text-sm leading-relaxed text-ink-700">
-            Usamos cookies necessários para o site funcionar e, se você permitir, cookies de análise e de marketing para melhorar o site e os nossos anúncios.{' '}
-            <a href="/privacidade" className="font-bold text-gold-600 underline underline-offset-2">Saiba mais</a>
-          </p>
-        </div>
+    <div role="dialog" aria-label="Cookies" className="fixed bottom-3 left-3 right-3 z-[70] rounded-xl bg-white p-3.5 text-ink-900 shadow-[0_18px_45px_-15px_rgba(14,31,58,.55)] ring-1 ring-[#f3e2d3] sm:left-auto sm:right-5 sm:bottom-5 sm:w-[25rem]">
+      <div className="flex items-start gap-2">
+        <p className="flex-1 text-[13px] leading-snug text-ink-700">
+          <Cookie className="mr-1 inline size-4 -translate-y-px text-[#ec6a12]" />
+          Usamos cookies para o site funcionar e, se você permitir, para análise e anúncios.{' '}
+          <a href="/privacidade" className="font-bold text-gold-600 underline underline-offset-2">Saiba mais</a>
+        </p>
         {lerEscolha() && (
-          <button type="button" onClick={() => { setAberto(false); setDetalhes(false) }} aria-label="Fechar" className="grid size-8 shrink-0 place-items-center rounded-lg text-ink-500 hover:bg-paper-2"><X className="size-4" /></button>
+          <button type="button" onClick={() => { setAberto(false); setDetalhes(false) }} aria-label="Fechar" className="grid size-7 shrink-0 place-items-center rounded-md text-ink-500 hover:bg-paper-2"><X className="size-4" /></button>
         )}
       </div>
 
       {detalhes && (
-        <ul className="mt-5 space-y-3">
+        <ul className="mt-3 space-y-2">
           {tipos.map((t) => (
-            <li key={t.id} className="flex items-center justify-between gap-4 rounded-xl bg-[#fff6ee] p-4">
+            <li key={t.id} className="flex items-center justify-between gap-3 rounded-lg bg-[#fff6ee] px-3 py-2.5">
               <div>
-                <p className="text-sm font-extrabold">{t.titulo}</p>
-                <p className="mt-0.5 text-[13px] leading-snug text-ink-700">{t.texto}</p>
+                <p className="text-[13px] font-extrabold">{t.titulo}</p>
+                <p className="text-xs leading-snug text-ink-700">{t.texto}</p>
               </div>
               {t.id === 'necessarios' ? <Chave ligado travado rotulo={t.titulo} />
                 : t.id === 'analise' ? <Chave ligado={analise} onChange={setAnalise} rotulo={t.titulo} />
@@ -62,16 +60,16 @@ export function AvisoCookies() {
         </ul>
       )}
 
-      <div className="mt-5 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+      <div className="mt-3 flex flex-wrap items-center justify-end gap-1.5">
         {detalhes ? (
-          <button type="button" onClick={() => fechar(analise, marketing)} className="min-h-11 rounded-xl px-5 text-sm font-extrabold text-ink-900 ring-1 ring-ink-300 hover:bg-paper-2">Salvar escolhas</button>
+          <button type="button" onClick={() => fechar(analise, marketing)} className={`${btn} text-ink-900 ring-1 ring-ink-300 hover:bg-paper-2`}>Salvar</button>
         ) : (
           <>
-            <button type="button" onClick={() => setDetalhes(true)} className="min-h-11 rounded-xl px-5 text-sm font-bold text-ink-700 hover:bg-paper-2">Personalizar</button>
-            <button type="button" onClick={() => fechar(false, false)} className="min-h-11 rounded-xl px-5 text-sm font-extrabold text-ink-900 ring-1 ring-ink-300 hover:bg-paper-2">Só os necessários</button>
+            <button type="button" onClick={() => setDetalhes(true)} className={`${btn} mr-auto px-1 font-bold text-ink-500 hover:text-ink-900`}>Personalizar</button>
+            <button type="button" onClick={() => fechar(false, false)} className={`${btn} text-ink-900 ring-1 ring-ink-300 hover:bg-paper-2`}>Recusar</button>
           </>
         )}
-        <button type="button" onClick={() => fechar(true, true)} className="min-h-11 rounded-xl bg-[#ec6a12] px-6 text-sm font-extrabold text-white hover:bg-[#d65c0c]">Aceitar todos</button>
+        <button type="button" onClick={() => fechar(true, true)} className={`${btn} bg-[#ec6a12] text-white hover:bg-[#d65c0c]`}>Aceitar</button>
       </div>
     </div>
   )
