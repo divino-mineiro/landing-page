@@ -77,6 +77,7 @@ async function envia(d) {
     ['Empresa', d.empresa || '—'],
     ['Tipo de negócio', d.ramo || '—'],
     ['Assunto', d.assunto],
+    ...(d.origem ? [['Página', d.origem]] : []),
   ]
   const texto = linhas.map(([k, v]) => `${k}: ${v}`).join('\n') + `\n\nMensagem:\n${d.mensagem || '—'}\n`
   const html = `<h2 style="font-family:sans-serif">Novo contato pelo site</h2><table style="font-family:sans-serif;font-size:14px">${linhas
@@ -89,7 +90,7 @@ async function envia(d) {
       from: FROM,
       to: [TO],
       reply_to: d.email,
-      subject: `[Site] ${d.assunto} — ${d.nome}${d.empresa ? ` (${d.empresa})` : ''}`,
+      subject: `[${d.origem ? `Venda ${d.origem}` : 'Site'}] ${d.assunto} — ${d.nome}${d.empresa ? ` (${d.empresa})` : ''}`,
       text: texto,
       html,
     }),
@@ -119,6 +120,7 @@ createServer(async (req, res) => {
     ramo: umaLinha(d.ramo, 60),
     assunto: ASSUNTOS.has(umaLinha(d.assunto, 60)) ? umaLinha(d.assunto, 60) : 'Outro assunto',
     mensagem: limpa(d.mensagem, 3000),
+    origem: umaLinha(d.origem, 60).replace(/[^\w/ .-]/g, ''),
   }
   if (dados.nome.length < 2) return responde(res, 422, { ok: false, erro: 'Preencha o seu nome.' })
   if (!emailOk(dados.email)) return responde(res, 422, { ok: false, erro: 'Confira o seu e-mail.' })

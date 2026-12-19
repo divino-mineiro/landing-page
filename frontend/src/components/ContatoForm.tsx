@@ -12,12 +12,22 @@ const campo = 'w-full rounded-xl border border-[#f0dfcf] bg-[#fffaf6] px-4 py-3 
 const rotulo = 'mb-1.5 block text-sm font-bold text-ink-800'
 
 /** Formulário de contato: envia para /api/contato, que manda o e-mail pelo Resend. */
-export function ContatoForm() {
-  const [assunto, setAssunto] = useState<Assunto>('Quero uma demonstração')
+type Props = {
+  titulo?: string
+  subtitulo?: string
+  botao?: string
+  /** Assunto travado (landings de venda): some o seletor e o assunto vai escondido. */
+  assuntoFixo?: Assunto
+  /** De qual página veio o contato (aparece no e-mail). */
+  origem?: string
+}
+
+export function ContatoForm({ titulo = 'Ficou com alguma dúvida?', subtitulo = 'Preencha e a nossa equipe responde no seu e-mail.', botao = 'Enviar', assuntoFixo, origem }: Props = {}) {
+  const [assunto, setAssunto] = useState<Assunto>(assuntoFixo ?? 'Quero uma demonstração')
   const [ramo, setRamo] = useState('')
   const [estado, setEstado] = useState<Estado>({ t: 'livre' })
 
-  useEffect(() => onIntent((i) => { setAssunto(assuntoDe(i)); setEstado({ t: 'livre' }) }), [])
+  useEffect(() => onIntent((i) => { if (!assuntoFixo) setAssunto(assuntoDe(i)); setEstado({ t: 'livre' }) }), [assuntoFixo])
 
   async function enviar(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -49,8 +59,8 @@ export function ContatoForm() {
   return (
     <form onSubmit={enviar} className="rounded-3xl bg-white p-6 text-ink-900 shadow-[0_30px_60px_-25px_rgba(0,0,0,.45)] sm:p-8" noValidate={false}>
       <div className="mb-6">
-        <h3 className="lp-h text-2xl text-ink-900">Ficou com alguma dúvida?</h3>
-        <p className="mt-1 text-sm text-ink-700">Preencha e a nossa equipe responde no seu e-mail.</p>
+        <h3 className="lp-h text-2xl text-ink-900">{titulo}</h3>
+        <p className="mt-1 text-sm text-ink-700">{subtitulo}</p>
       </div>
       <div className="grid gap-4 sm:grid-cols-2">
         <label className="sm:col-span-2">
@@ -73,10 +83,15 @@ export function ContatoForm() {
           <span className={rotulo}>Tipo de negócio</span>
           <Escolha name="ramo" opcoes={ramos} value={ramo} onChange={setRamo} />
         </div>
-        <div className="sm:col-span-2">
-          <span className={rotulo}>Assunto</span>
-          <Escolha name="assunto" opcoes={assuntos} value={assunto} onChange={(v) => setAssunto(v as Assunto)} />
-        </div>
+        {assuntoFixo ? (
+          <input type="hidden" name="assunto" value={assuntoFixo} />
+        ) : (
+          <div className="sm:col-span-2">
+            <span className={rotulo}>Assunto</span>
+            <Escolha name="assunto" opcoes={assuntos} value={assunto} onChange={(v) => setAssunto(v as Assunto)} />
+          </div>
+        )}
+        {origem && <input type="hidden" name="origem" value={origem} />}
         <label className="sm:col-span-2">
           <span className={rotulo}>Conte um pouco da sua rotina</span>
           <textarea name="mensagem" rows={4} maxLength={3000} className={`${campo} resize-y`} placeholder="Quantas pessoas na equipe, o que mais dá trabalho hoje..." />
@@ -93,7 +108,7 @@ export function ContatoForm() {
       )}
       <button type="submit" disabled={enviando}
         className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-gold-500 px-8 text-sm font-bold tracking-wide text-white shadow-[0_12px_24px_-10px_rgba(218,97,22,.8)] transition-[background-color,transform] hover:bg-[#c55713] active:scale-[0.97] disabled:opacity-70">
-        {enviando ? <><Loader2 className="size-4 animate-spin" /> Enviando…</> : <><Send className="size-4" /> Enviar</>}
+        {enviando ? <><Loader2 className="size-4 animate-spin" /> Enviando…</> : <><Send className="size-4" /> {botao}</>}
       </button>
       <p className="mt-3 text-center text-xs text-ink-500">Usamos os seus dados só para responder este contato.</p>
     </form>

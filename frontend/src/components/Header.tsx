@@ -3,15 +3,17 @@ import { useEffect, useState } from 'react'
 import { brand, nav } from '../content'
 import { Cta } from './Cta'
 
-export function Logo({ light = false }: { light?: boolean }) {
+/** `href={null}`: só a marca, sem link (landings de venda não levam ao site institucional). */
+export function Logo({ light = false, href = '/#topo' }: { light?: boolean; href?: string | null }) {
+  const Tag = href === null ? 'span' : 'a'
   return (
-    <a href="/#topo" className="flex items-center gap-2.5" aria-label={`${brand.name} — início`}>
+    <Tag {...(href === null ? {} : { href, 'aria-label': `${brand.name} — início` })} className="flex items-center gap-2.5">
       {/* Panela laranja no cabeçalho; branca no rodapé escuro. Sem fundo. */}
       <img src={light ? '/divino-panela-branca.png' : '/divino-panela-laranja.png'} alt="" width="40" height="40" className="size-10 shrink-0 object-contain" />
       <span className={`whitespace-nowrap text-lg font-bold tracking-tight ${light ? 'text-paper' : 'text-ink-900'}`}>
         {brand.name}
       </span>
-    </a>
+    </Tag>
   )
 }
 
