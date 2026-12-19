@@ -5,6 +5,8 @@ RUN npm ci --include=dev --no-audit --no-fund
 COPY frontend/ ./
 ARG VITE_WHATSAPP
 ARG VITE_CONTACT_EMAIL
+ARG VITE_CHECKOUT_PRO_URL
+ARG VITE_GOOGLE_TAG
 RUN npm run build
 
 # Caddy serve o site; um Node pequeno (sem dependências) recebe o formulário e envia pelo Resend.

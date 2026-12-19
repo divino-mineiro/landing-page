@@ -4,8 +4,18 @@ import { Header } from './components/Header'
 import { Landing } from './components/Landing'
 import { Demonstracao } from './components/Demonstracao'
 import { VendaPro } from './vendas/VendaPro'
+import { AvisoCookies } from './components/AvisoCookies'
 
 export default function App() {
+  return (
+    <>
+      <Pagina />
+      <AvisoCookies />
+    </>
+  )
+}
+
+function Pagina() {
   const path = window.location.pathname.replace(/\/$/, '')
   if (isSitePage(path)) return <SitePage path={path} />
   if (path === '/demonstracao') return <Demonstracao />
