@@ -125,10 +125,11 @@ export const comparacao = {
   ],
 }
 
+// Compra automática: pagou, recebeu o acesso. O formulário da página é só para dúvidas.
 export const passos = [
-  { titulo: 'Preencha o formulário', texto: 'Leva menos de um minuto: nome, e-mail e WhatsApp.' },
-  { titulo: 'A gente fala com você', texto: 'A nossa equipe responde no seu e-mail ou WhatsApp para começar.' },
-  { titulo: 'Coloque a equipe para usar', texto: 'Ponto, tarefas e notas rodando no celular, no tablet e no computador.' },
+  { titulo: 'Clique em comprar', texto: `Pague R$ ${oferta.promo} do 1º mês no ambiente seguro de pagamento. Leva poucos minutos.` },
+  { titulo: 'Receba o seu acesso', texto: 'Assim que o pagamento é confirmado, o acesso ao sistema chega no seu e-mail.' },
+  { titulo: 'Coloque a equipe para usar', texto: 'Cadastre a equipe e comece: ponto, tarefas e notas no celular, no tablet e no computador.' },
 ]
 
 export const duvidas = [
