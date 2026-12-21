@@ -6,7 +6,8 @@ Configure VITE_WHATSAPP com o número comercial incluindo 55 e DDD, só dígitos
 
 Formulário de contato (variáveis do serviço, não VITE_, nunca no front):
 - RESEND_API_KEY: chave do Resend. Sem ela o formulário responde que o envio ainda não está ativo e mostra o e-mail.
-- CONTACT_TO: quem recebe (padrão contato@divinoerp.com.br).
+- CONTACT_TO: quem recebe o que não tem destino próprio ("Outro assunto"). Padrão contato@divinoerp.com.br.
+- CONTACT_TO_VENDAS: quem recebe demonstração, planos e o formulário das páginas de venda (/pro). Sem ela, vai para CONTACT_TO. Aceita mais de um, separados por vírgula.
 - CONTACT_FROM: remetente num domínio verificado no Resend (padrão ERP Divino <site@divinoerp.com.br>).
 O envio tem limite de 5 por IP e 60 no total por hora, e um campo escondido contra robôs. O site não grava os contatos: eles só chegam por e-mail. As variáveis VITE_ são públicas.
 
