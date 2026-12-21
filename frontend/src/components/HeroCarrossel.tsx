@@ -54,6 +54,8 @@ export function HeroCarrossel({ slides: secoes }: { slides: SlideSecao[] }) {
   const [altura, setAltura] = useState<number | undefined>(undefined)
   const [semAuto] = useState(() => typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
   const raiz = useRef<HTMLElement>(null)
+  const barra = useRef<HTMLDivElement>(null)
+  const [alturaBarra, setAlturaBarra] = useState(80)
   const pags = useRef<(HTMLDivElement | null)[]>([])
   const toque = useRef<{ x: number; y: number; livre: boolean } | null>(null)
   const timer = useRef<number | undefined>(undefined)
@@ -76,6 +78,17 @@ export function HeroCarrossel({ slides: secoes }: { slides: SlideSecao[] }) {
     obs.observe(el)
     return () => obs.disconnect()
   }, [atual])
+
+  // Todo slide ocupa a tela até a barra das abas: a barra fica sempre no rodapé, em qualquer slide.
+  useLayoutEffect(() => {
+    const el = barra.current
+    if (!el) return
+    const medir = () => setAlturaBarra(el.offsetHeight)
+    medir()
+    const obs = new ResizeObserver(medir)
+    obs.observe(el)
+    return () => obs.disconnect()
+  }, [])
 
   // Avança sozinho; pausa com o mouse nas abas, com a aba do navegador escondida ou fora da tela.
   useEffect(() => {
@@ -123,7 +136,7 @@ export function HeroCarrossel({ slides: secoes }: { slides: SlideSecao[] }) {
   return (
     <section
       ref={raiz} id="topo" aria-roledescription="carrossel" aria-label="Conheça o ERP Divino"
-      className={`hc ${parado ? 'parado' : ''} ${semAuto ? 'sem-auto' : ''}`}
+      className={`hc ${parado ? 'parado' : ''} ${semAuto ? 'sem-auto' : ''}`} style={{ '--hc-barra': `${alturaBarra}px` } as CSSProperties}
       onKeyDown={(e) => { if (e.key === 'ArrowRight') ir(atual + 1); if (e.key === 'ArrowLeft') ir(atual - 1) }}
     >
       <div
@@ -148,7 +161,7 @@ export function HeroCarrossel({ slides: secoes }: { slides: SlideSecao[] }) {
         </div>
       </div>
 
-      <div className="hc-ctl" onPointerEnter={() => setParado(true)} onPointerLeave={() => setParado(false)}>
+      <div ref={barra} className="hc-ctl" onPointerEnter={() => setParado(true)} onPointerLeave={() => setParado(false)}>
         <div className="hc-ctl-in">
           <div className="hc-tabs" role="tablist" aria-label="Escolher slide">
             {slides.map((s, i) => (

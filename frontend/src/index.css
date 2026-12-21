@@ -196,9 +196,12 @@ body {
 .hc { position: relative; overflow-x: clip; background: #fff; }
 .hc-vp { overflow: hidden; touch-action: pan-y; transition: height .6s cubic-bezier(.65,0,.35,1); }
 .hc-trk { display: flex; align-items: flex-start; transition: transform .9s cubic-bezier(.65,0,.35,1); }
-.hc-pag { flex: 0 0 100%; min-width: 0; overflow: hidden; opacity: .35; transition: opacity .9s cubic-bezier(.65,0,.35,1); }
+.hc-pag { flex: 0 0 100%; min-width: 0; overflow: hidden; min-height: calc(100svh - var(--hc-barra, 80px)); display: flex; flex-direction: column; opacity: .35; transition: opacity .9s cubic-bezier(.65,0,.35,1); }
 .hc-pag.on { opacity: 1; }
-.hc-sl { position: relative; color: #fff; min-height: clamp(560px, calc(100svh - 76px), 760px); display: flex; isolation: isolate;
+/* A seção ocupa o slide inteiro com o conteúdo no meio (o topo fica por baixo do cabeçalho fixo). */
+.hc-pag > section { flex: 1 0 auto; display: flex; flex-direction: column; justify-content: center; }
+.hc-pag > .hc-sl { flex: 1 0 auto; }
+.hc-sl { position: relative; color: #fff; min-height: 560px; display: flex; isolation: isolate;
   background: radial-gradient(60% 70% at 78% 112%, rgba(232,112,28,.42) 0%, rgba(232,112,28,0) 70%), radial-gradient(40% 50% at 0% 0%, rgba(243,148,22,.12) 0%, rgba(243,148,22,0) 70%), linear-gradient(160deg, #0b1d36 0%, #0e2748 60%, #10315c 100%); }
 .hc-bgi { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 72% center; z-index: -2; transform: scale(1.06); transition: transform 7s linear; }
 .hc-pag.on .hc-bgi { transform: scale(1); }
@@ -253,7 +256,7 @@ body {
 .hc-flutua { animation: bob 6s ease-in-out infinite; }
 @media (max-width: 960px) {
   .hc-in { grid-template-columns: 1fr; padding: 96px 22px 48px; gap: 28px; }
-  .hc-sl { min-height: clamp(520px, calc(100svh - 70px), 700px); align-items: flex-end; }
+  .hc-sl { min-height: 520px; align-items: flex-end; }
   .hc-ctl { padding: 12px 0 14px; }
   .hc-ctl-in { padding: 0 16px; }
   .hc-vis { min-height: 0; max-width: 420px; }
