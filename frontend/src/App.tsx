@@ -6,6 +6,7 @@ import { Demonstracao } from './components/Demonstracao'
 import { VendaPro } from './vendas/VendaPro'
 import { Contratar } from './components/Contratar'
 import { AvisoCookies } from './components/AvisoCookies'
+import { Chatbot } from './components/Chatbot'
 import { useEffect } from 'react'
 
 export default function App() {
@@ -40,6 +41,7 @@ function Pagina() {
         <Landing />
       </main>
       <Footer />
+      <Chatbot />
     </>
   )
 }
