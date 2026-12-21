@@ -5,6 +5,7 @@ import { Landing } from './components/Landing'
 import { Demonstracao } from './components/Demonstracao'
 import { VendaPro } from './vendas/VendaPro'
 import { VendaMax } from './vendas/VendaMax'
+import { VendaBasico } from './vendas/VendaBasico'
 import { Contratar } from './components/Contratar'
 import { AvisoCookies } from './components/AvisoCookies'
 import { useEffect } from 'react'
@@ -32,6 +33,7 @@ function Pagina() {
   // Landings de venda: página fechada, sem o menu do site institucional.
   if (path === '/pro' || path === '/profissional') return <VendaPro />
   if (path === '/max') return <VendaMax />
+  if (path === '/basico') return <VendaBasico />
   return (
     <>
       <a href="#contato" className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-lg focus:bg-ink-900 focus:px-4 focus:py-2 focus:text-paper">
