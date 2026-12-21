@@ -185,6 +185,7 @@ export const testimonials: { quote: string; name: string; role: string; company?
   { quote: 'Antes a gente controlava ponto, boleto e compra no papel e no WhatsApp. Hoje está tudo no ERP, e eu sei na hora quando um fornecedor aumenta o preço.', name: 'Divino Mineiro', role: 'Cliente ERP Divino', logo: '/logos/divino-mineiro.webp', rating: 5 },
   { quote: 'O que mais ajudou foi ver o CMV mudando junto com as notas. Lanço a foto da nota e já vejo o que subiu.', name: 'Giro Certo', role: 'Cliente ERP Divino', logo: '/logos/giro-certo.webp', rating: 5 },
   { quote: 'Sistema simples de usar no celular, e o suporte responde rápido no WhatsApp.', name: 'Allbinotech', role: 'Cliente ERP Divino', logo: '/logos/allbinotech.webp', rating: 5 },
+  { quote: 'Os avisos de boleto e PIX que vencem em 24 horas acabaram com as contas atrasadas.', name: 'Giro Certo', role: 'Cliente ERP Divino', logo: '/logos/giro-certo.webp', rating: 5 },
 ]
 // Marcas que usam / confiam no ERP Divino (logos em frontend/public/logos).
 export const clientLogos: { name: string; logo: string }[] = [
