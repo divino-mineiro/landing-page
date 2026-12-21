@@ -28,7 +28,7 @@ export const menu: { id: string; rotulo: string; card: { img: string; titulo: st
   },
   {
     id: 'para-quem', rotulo: 'Para quem é',
-    card: { img: '/equipe-divino.webp', titulo: 'Para qualquer empresa com equipe', texto: 'Nasceu dentro de um restaurante em operação e serve para todo negócio que tem gente trabalhando junto.', cta: 'Ver sem sistema x com o ERP Divino', href: '#para-quem' },
+    card: { img: '/personagens-divino.webp', contain: true, titulo: 'Para qualquer empresa com equipe', texto: 'Nasceu dentro de um restaurante em operação e serve para todo negócio que tem gente trabalhando junto.', cta: 'Ver sem sistema x com o ERP Divino', href: '#para-quem' },
     colunas: [
       { titulo: 'Alimentação', links: [{ rotulo: 'Restaurantes e bares', href: '#para-quem' }, { rotulo: 'Lanchonetes e padarias', href: '#para-quem' }, { rotulo: 'Delivery', href: '#para-quem' }] },
       { titulo: 'Comércio', links: [{ rotulo: 'Comércio e varejo', href: '#para-quem' }, { rotulo: 'Mercados e atacados', href: '#para-quem' }, { rotulo: 'Oficinas', href: '#para-quem' }] },
