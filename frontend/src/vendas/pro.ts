@@ -53,7 +53,7 @@ export const blocos: Bloco[] = [
       'Prova de vida em dois passos: foto impressa ou na tela não passa',
       'Apuração com faltas, atrasos e saldo',
       'Cada funcionário vê a própria apuração',
-      '1 tablet e até 50 funcionários no ponto',
+      'Ponto facial em 1 tablet',
     ],
   },
   {
@@ -106,7 +106,7 @@ export const blocos: Bloco[] = [
 // O ponto (celular e facial) é só do Profissional para cima: vem da lista do Pro.
 const rotulo = (i: string) =>
   i.startsWith('Ponto pelo celular') ? 'Ponto pelo celular + apuração'
-  : i.startsWith('Ponto facial') ? 'Ponto facial em 1 tablet (até 50 funcionários)'
+  : i.startsWith('Ponto facial') ? 'Ponto facial em 1 tablet'
   : i === 'Relatórios básicos' ? null
   : i
 export const tudo = [...basico.inclui.filter((i) => !i.startsWith('Suporte')), ...pro.inclui]
@@ -135,7 +135,7 @@ export const passos = [
 
 export const duvidas = [
   { q: `Quanto custa depois do 1º mês?`, a: `O 1º mês sai por R$ ${oferta.promo}. A partir do 2º mês, são R$ ${oferta.preco} por mês, com ${pro.usuarios.toLowerCase()}.` },
-  { q: 'E se a minha equipe tiver mais de 15 pessoas usando?', a: `Cada usuário a mais custa R$ 25 por mês. No ponto facial, cabem até 50 funcionários.` },
+  { q: 'E se a minha equipe tiver mais de 15 pessoas usando?', a: `O plano inclui até 15 usuários. Cada usuário a mais custa R$ 25 por mês.` },
   { q: 'Preciso instalar alguma coisa?', a: 'Não. O sistema roda no navegador do celular, do tablet ou do computador. Para o ponto, basta um tablet ou celular com câmera na entrada.' },
   { q: 'O ponto substitui o relógio de ponto homologado?', a: 'O ERP Divino faz o controle de jornada interno: batidas, faltas, atrasos e saldo. Se a sua empresa precisa de ponto eletrônico nos termos da Portaria 671 do MTE, confirme com seu contador antes de trocar o equipamento.' },
   { q: 'O reconhecimento facial é seguro?', a: 'Ele pede o rosto de frente e depois virado, o que barra foto impressa ou na tela de outro celular. O rosto só é cadastrado com o consentimento do funcionário, conforme a LGPD.' },
