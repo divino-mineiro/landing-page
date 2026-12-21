@@ -249,7 +249,7 @@ export const planos: Plano[] = [
       'Relatórios completos em Excel e PDF',
       'Assistente virtual',
       'Ponto pelo celular + apuração',
-      'Ponto facial em 1 tablet (até 50 funcionários)',
+      'Ponto facial em 1 tablet',
       'Suporte por e-mail e WhatsApp',
     ],
     cta: 'Contratar o Profissional',
