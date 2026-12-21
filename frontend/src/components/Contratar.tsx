@@ -64,7 +64,7 @@ export function Contratar() {
           })}
         </div>
 
-        <p className="mt-5 text-sm text-[#a9b8d1]">Precisa de algo sob medida? O plano <b className="text-white">Customer</b> é montado com a gente: <a href="/#contato" className="text-[#ff9b2f] underline">fale conosco</a>.</p>
+        <p className="mt-5 text-sm text-[#a9b8d1]">Precisa de algo sob medida? O plano <b className="text-white">Customer</b> é montado com a gente: <a href="/?assunto=customer#contato" className="text-[#ff9b2f] underline">fale conosco</a>.</p>
         <ol className="mt-3 max-w-2xl list-decimal space-y-1 pl-5 text-[13px] leading-relaxed text-[#a9b8d1]">
           <li>Você escolhe o plano e vai direto para a página segura de pagamento do Asaas.</li>
           <li>Preenche seus dados e paga com Pix, boleto ou cartão.</li>

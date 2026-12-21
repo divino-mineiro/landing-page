@@ -6,8 +6,14 @@ import { Demonstracao } from './components/Demonstracao'
 import { VendaPro } from './vendas/VendaPro'
 import { Contratar } from './components/Contratar'
 import { AvisoCookies } from './components/AvisoCookies'
+import { useEffect } from 'react'
 
 export default function App() {
+  // Link de outra página com #ancora (ex.: /?assunto=customer#contato): desce até a seção depois que ela aparece.
+  useEffect(() => {
+    const id = window.location.hash.slice(1)
+    if (id) requestAnimationFrame(() => document.getElementById(id)?.scrollIntoView())
+  }, [])
   return (
     <>
       <Pagina />
