@@ -43,7 +43,7 @@ export function Header() {
               {n.label}
             </a>
           ))}
-          <Cta intent="demo" className="!rounded-full whitespace-nowrap px-5 py-2 text-sm">
+          <Cta href="/contratar" className="!rounded-full whitespace-nowrap px-5 py-2 text-sm">
             Contratar agora
           </Cta>
         </nav>
@@ -63,7 +63,7 @@ export function Header() {
               {n.label}
             </a>
           ))}
-          <Cta intent="demo" onClick={() => setOpen(false)} className="!rounded-full mt-2 flex w-full px-4 py-3">
+          <Cta href="/contratar" onClick={() => setOpen(false)} className="!rounded-full mt-2 flex w-full px-4 py-3">
             Contratar agora
           </Cta>
         </nav>

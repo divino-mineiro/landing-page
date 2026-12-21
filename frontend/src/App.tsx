@@ -4,6 +4,7 @@ import { Header } from './components/Header'
 import { Landing } from './components/Landing'
 import { Demonstracao } from './components/Demonstracao'
 import { VendaPro } from './vendas/VendaPro'
+import { Contratar } from './components/Contratar'
 import { AvisoCookies } from './components/AvisoCookies'
 
 export default function App() {
@@ -19,6 +20,8 @@ function Pagina() {
   const path = window.location.pathname.replace(/\/$/, '')
   if (isSitePage(path)) return <SitePage path={path} />
   if (path === '/demonstracao') return <Demonstracao />
+  // Botões "Contratar" sem plano: escolha do plano, cada um direto ao pagamento do Asaas.
+  if (path === '/contratar') return <Contratar />
   // Landings de venda: página fechada, sem o menu do site institucional.
   if (path === '/pro' || path === '/profissional') return <VendaPro />
   return (

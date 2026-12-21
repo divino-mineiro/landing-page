@@ -21,7 +21,7 @@
         }
         reverse_proxy 127.0.0.1:3001
     }
-    @subpages path /sugestoes /sugestoes/ /termos-de-uso /termos-de-uso/ /privacidade /privacidade/ /demonstracao /demonstracao/ /pro /pro/ /profissional /profissional/
+    @subpages path /sugestoes /sugestoes/ /termos-de-uso /termos-de-uso/ /privacidade /privacidade/ /demonstracao /demonstracao/ /pro /pro/ /profissional /profissional/ /contratar /contratar/
     rewrite @subpages /index.html
     file_server
 }
