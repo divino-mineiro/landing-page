@@ -221,7 +221,7 @@ export type Plano = {
 export const planos: Plano[] = [
   {
     id: 'basico', nome: 'Básico', preco: '97', usuarios: 'Até 5 usuários', extra: 'Usuário extra: R$ 30/mês',
-    descricao: 'Para organizar compras, contas e o ponto da equipe.',
+    descricao: 'Para organizar compras, fornecedores e contas.',
     inclui: [
       'Visão geral com gráficos',
       'Fornecedores, prestadores e categorias',
@@ -229,7 +229,6 @@ export const planos: Plano[] = [
       'Boletos e PIX com aviso de vencimento em 24 h',
       'Boleto por foto e por PDF (preenche sozinho)',
       'Contas fixas e mural',
-      'Ponto pelo celular + apuração (até 15 funcionários)',
       'CMV: consulta dos preços',
       'Relatórios básicos',
       'Suporte por e-mail',
@@ -248,6 +247,7 @@ export const planos: Plano[] = [
       'Extratos e fluxo de caixa',
       'Relatórios completos em Excel e PDF',
       'Assistente virtual',
+      'Ponto pelo celular + apuração',
       'Ponto facial em 1 tablet (até 50 funcionários)',
       'Suporte por e-mail e WhatsApp',
     ],
@@ -284,7 +284,7 @@ export const comparaPlanos: { item: string; v: [boolean | string, boolean | stri
   { item: 'Boletos e PIX (aviso de 24 h)', v: [true, true, true] },
   { item: 'Boleto por foto e por PDF', v: [true, true, true] },
   { item: 'Contas fixas e mural', v: [true, true, true] },
-  { item: 'Ponto pelo celular + apuração', v: [true, true, true] },
+  { item: 'Ponto pelo celular + apuração', v: [false, true, true] },
   { item: 'Lançar nota (XML, foto e PDF) e preços atualizados', v: ['Só consulta', true, true] },
   { item: 'CMV completo: evolução dos preços por fornecedor, produto e marca', v: [false, false, true] },
   { item: 'Estoque, inventário e ficha técnica', v: [false, true, true] },
@@ -299,7 +299,7 @@ export const comparaPlanos: { item: string; v: [boolean | string, boolean | stri
   { item: 'Auditoria', v: [false, false, true] },
   { item: 'Usuários inclusos', v: ['5', '15', '25'] },
   { item: 'Usuário extra', v: ['R$ 30', 'R$ 25', 'R$ 20'] },
-  { item: 'Funcionários no ponto', v: ['Até 15', 'Até 50', 'Ilimitado'] },
+  { item: 'Funcionários no ponto', v: [false, 'Até 50', 'Ilimitado'] },
   { item: 'Suporte', v: ['E-mail', 'E-mail + WhatsApp', 'Prioritário'] },
 ]
 
