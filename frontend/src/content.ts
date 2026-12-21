@@ -11,6 +11,53 @@ export const brand = {
   email: validEmail ? email : '',
 }
 
+/**
+ * Menu do cabeçalho (abre ao passar o mouse). Os links "#topo", "#equipe", "#recursos", "#compras",
+ * "#pagamentos" e "#visao-geral" abrem o slide correspondente do carrossel do topo.
+ * `chat: true` abre o assistente do site.
+ */
+type LinkMenu = { rotulo: string; href?: string; tag?: string; preco?: string; chat?: boolean }
+export const menu: { id: string; rotulo: string; card: { img: string; titulo: string; texto: string; cta: string; href: string; contain?: boolean }; colunas: { titulo: string; links: LinkMenu[] }[] }[] = [
+  {
+    id: 'sistema', rotulo: 'O sistema',
+    card: { img: '/mockup-visao-geral.webp', titulo: 'O gerente que nunca tira folga', texto: 'Passa o serviço para a equipe, confere com foto, controla o ponto e vigia os preços.', cta: 'Ver todas as telas', href: '/demonstracao' },
+    colunas: [
+      { titulo: 'Equipe', links: [{ rotulo: 'Faça mais com a sua equipe', href: '#equipe' }, { rotulo: 'O que ele faz', href: '#recursos' }, { rotulo: 'Assistente do sistema', href: '#assistente' }] },
+      { titulo: 'Gestão', links: [{ rotulo: 'Compras e fornecedores', href: '#compras' }, { rotulo: 'PIX, boletos e despesas', href: '#pagamentos' }, { rotulo: 'Visão geral', href: '#visao-geral' }] },
+    ],
+  },
+  {
+    id: 'para-quem', rotulo: 'Para quem é',
+    card: { img: '/equipe-divino.webp', titulo: 'Para qualquer empresa com equipe', texto: 'Nasceu dentro de um restaurante em operação e serve para todo negócio que tem gente trabalhando junto.', cta: 'Ver sem sistema x com o ERP Divino', href: '#para-quem' },
+    colunas: [
+      { titulo: 'Alimentação', links: [{ rotulo: 'Restaurantes e bares', href: '#para-quem' }, { rotulo: 'Lanchonetes e padarias', href: '#para-quem' }, { rotulo: 'Delivery', href: '#para-quem' }] },
+      { titulo: 'Comércio', links: [{ rotulo: 'Comércio e varejo', href: '#para-quem' }, { rotulo: 'Mercados e atacados', href: '#para-quem' }, { rotulo: 'Oficinas', href: '#para-quem' }] },
+      { titulo: 'Serviços', links: [{ rotulo: 'Clínicas e salões', href: '#para-quem' }, { rotulo: 'Academias', href: '#para-quem' }, { rotulo: 'Serviços e escritórios', href: '#para-quem' }] },
+    ],
+  },
+  {
+    id: 'planos', rotulo: 'Planos',
+    card: { img: '/dispositivos-divino.webp', titulo: 'Comece pelo plano certo', texto: 'Celular, tablet e computador. Escolha o plano e contrate direto pelo site.', cta: 'Contratar agora', href: '/contratar', contain: true },
+    colunas: [
+      { titulo: 'Planos', links: [
+        { rotulo: 'Básico', preco: 'R$ 97/mês', href: '#planos' },
+        { rotulo: 'Profissional', tag: '1º mês R$ 47', href: '#planos' },
+        { rotulo: 'Max', preco: 'R$ 297/mês', href: '#planos' },
+        { rotulo: 'Customer', preco: 'sob medida', href: '#planos' },
+      ] },
+      { titulo: 'Escolher', links: [{ rotulo: 'Comparar os planos', href: '#planos' }, { rotulo: 'Contratar agora', href: '/contratar' }, { rotulo: 'Falar com a equipe', href: '#contato' }] },
+    ],
+  },
+  {
+    id: 'ajuda', rotulo: 'Ajuda',
+    card: { img: '/divino-assistente-azul.png', titulo: 'Tire as dúvidas com o assistente', texto: 'Pergunte sobre o sistema, os planos e o ponto. Se precisar, ele te passa para a equipe.', cta: 'Abrir o assistente', href: '#chat', contain: true },
+    colunas: [
+      { titulo: 'Atendimento', links: [{ rotulo: 'Conversar com o assistente', chat: true }, { rotulo: 'Perguntas frequentes', href: '#duvidas' }, { rotulo: 'Fale com a equipe', href: '#contato' }, { rotulo: 'Enviar sugestão', href: '/sugestoes' }] },
+      { titulo: 'Conta', links: [{ rotulo: 'Entrar no sistema', href: 'https://admin.divinoerp.com.br/login' }, { rotulo: 'Termos de uso', href: '/termos-de-uso' }, { rotulo: 'Privacidade', href: '/privacidade' }] },
+    ],
+  },
+]
+
 export const nav = [
   { label: 'Compras', href: '#compras' },
   { label: 'O que ele faz', href: '#recursos' },

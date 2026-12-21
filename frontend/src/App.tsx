@@ -8,6 +8,7 @@ import { VendaMax } from './vendas/VendaMax'
 import { VendaBasico } from './vendas/VendaBasico'
 import { Contratar } from './components/Contratar'
 import { AvisoCookies } from './components/AvisoCookies'
+import { Chatbot } from './components/Chatbot'
 import { useEffect } from 'react'
 
 export default function App() {
@@ -44,6 +45,7 @@ function Pagina() {
         <Landing />
       </main>
       <Footer />
+      <Chatbot />
     </>
   )
 }
