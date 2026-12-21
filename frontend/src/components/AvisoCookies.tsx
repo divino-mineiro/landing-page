@@ -2,6 +2,10 @@
 import { Cookie, X } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { aoAbrirPreferencias, lerEscolha, salvarEscolha } from '../lib/consentimento'
+import { abrirLegal } from '../vendas/TextoLegal'
+
+// Páginas de venda: nenhum link sai delas (nem para a Privacidade do site institucional).
+const paginaDeVenda = () => /^\/(pro|profissional)\/?$/.test(window.location.pathname)
 
 function Chave({ ligado, onChange, travado = false, rotulo }: { ligado: boolean; onChange?: (v: boolean) => void; travado?: boolean; rotulo: string }) {
   return (
@@ -37,7 +41,11 @@ export function AvisoCookies() {
         <p className="flex-1 text-[13px] leading-snug text-ink-700">
           <Cookie className="mr-1 inline size-4 -translate-y-px text-[#ec6a12]" />
           Usamos cookies para o site funcionar e, se você permitir, para análise e anúncios.{' '}
-          <a href="/privacidade" className="font-bold text-gold-600 underline underline-offset-2">Saiba mais</a>
+          {paginaDeVenda() ? (
+            <button type="button" onClick={() => abrirLegal('/privacidade')} className="font-bold text-gold-600 underline underline-offset-2">Saiba mais</button>
+          ) : (
+            <a href="/privacidade" className="font-bold text-gold-600 underline underline-offset-2">Saiba mais</a>
+          )}
         </p>
         {lerEscolha() && (
           <button type="button" onClick={() => { setAberto(false); setDetalhes(false) }} aria-label="Fechar" className="grid size-7 shrink-0 place-items-center rounded-md text-ink-500 hover:bg-paper-2"><X className="size-4" /></button>

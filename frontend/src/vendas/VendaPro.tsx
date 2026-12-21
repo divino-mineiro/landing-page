@@ -10,6 +10,7 @@ import { ProvaSocial } from '../components/ProvaSocial'
 import { CmvScreen, MotoboysScreen, PontoScreen, TarefasScreen } from '../components/screens'
 import { EscalaScreen } from '../components/screens3'
 import { abrirPreferencias, evento } from '../lib/consentimento'
+import { ABRIR_LEGAL, TextoLegal, abrirLegal, type Legal } from './TextoLegal'
 import { blocos, comparacao, dores, duvidas, hero, oferta, passos, tudo, type Bloco } from './pro'
 
 const LARANJA = 'bg-[#ec6a12]'
@@ -344,8 +345,8 @@ function Rodape() {
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 md:flex-row md:items-center md:justify-between">
         <Logo light href={null} />
         <nav className="flex gap-6" aria-label="Rodapé">
-          <a href="/termos-de-uso" className="hover:text-paper">Termos de uso</a>
-          <a href="/privacidade" className="hover:text-paper">Privacidade</a>
+          <button type="button" onClick={() => abrirLegal('/termos-de-uso')} className="hover:text-paper">Termos de uso</button>
+          <button type="button" onClick={() => abrirLegal('/privacidade')} className="hover:text-paper">Privacidade</button>
           <button type="button" onClick={abrirPreferencias} className="hover:text-paper">Cookies</button>
         </nav>
         <p>© {new Date().getFullYear()} {brand.name}</p>
@@ -356,6 +357,12 @@ function Rodape() {
 
 export function VendaPro() {
   useEffect(() => { document.title = `${brand.name} — 1º mês por R$ ${oferta.promo}` }, [])
+  const [legal, setLegal] = useState<Legal | null>(null)
+  useEffect(() => {
+    const f = (e: Event) => setLegal((e as CustomEvent<Legal>).detail)
+    window.addEventListener(ABRIR_LEGAL, f)
+    return () => window.removeEventListener(ABRIR_LEGAL, f)
+  }, [])
   return (
     <div className="lp">
       <Topo />
@@ -372,6 +379,7 @@ export function VendaPro() {
       </main>
       <Rodape />
       <BarraCelular />
+      <TextoLegal qual={legal} fechar={() => setLegal(null)} />
     </div>
   )
 }
