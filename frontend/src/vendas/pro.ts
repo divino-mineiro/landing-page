@@ -103,6 +103,7 @@ export const blocos: Bloco[] = [
 ]
 
 // Tudo que vem, numa lista só (Básico + o que o Profissional soma), sem citar planos.
+// O ponto (celular e facial) é só do Profissional para cima: vem da lista do Pro.
 const rotulo = (i: string) =>
   i.startsWith('Ponto pelo celular') ? 'Ponto pelo celular + apuração'
   : i.startsWith('Ponto facial') ? 'Ponto facial em 1 tablet (até 50 funcionários)'
