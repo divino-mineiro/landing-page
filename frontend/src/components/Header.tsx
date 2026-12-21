@@ -8,8 +8,8 @@ export function Logo({ light = false, href = '/#topo' }: { light?: boolean; href
   const Tag = href === null ? 'span' : 'a'
   return (
     <Tag {...(href === null ? {} : { href, 'aria-label': `${brand.name} — início` })} className="flex items-center gap-2.5">
-      {/* Panela laranja no cabeçalho; branca no rodapé escuro. Sem fundo. */}
-      <img src={light ? '/divino-panela-branca.png' : '/divino-panela-laranja.png'} alt="" width="40" height="40" className="size-10 shrink-0 object-contain" />
+      {/* "D" do ERP Divino: laranja no fundo claro; branco no fundo escuro ou laranja. Sem fundo. */}
+      <img src={light ? '/divino-d-branco.webp' : '/divino-d-laranja.webp'} alt="" width="40" height="40" className="size-10 shrink-0 object-contain" />
       <span className={`whitespace-nowrap text-lg font-bold tracking-tight ${light ? 'text-paper' : 'text-ink-900'}`}>
         {brand.name}
       </span>
