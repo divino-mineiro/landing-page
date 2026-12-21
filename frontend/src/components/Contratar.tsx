@@ -36,13 +36,20 @@ export function Contratar() {
             const link = linkCheckout(p.id)!
             const valor = p.promo ?? p.preco
             return (
-              <div key={p.id} className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl border border-white/10 bg-white/[0.03] p-4 transition-colors hover:border-[#ff7a18]/50 sm:flex-nowrap">
+              <div
+                key={p.id}
+                className={`flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl p-4 transition-colors sm:flex-nowrap ${
+                  p.destaque
+                    ? 'border-2 border-[#f2c94c] bg-[linear-gradient(135deg,rgba(242,201,76,.14),rgba(255,122,24,.10))] py-5 shadow-[0_0_0_4px_rgba(242,201,76,.12),0_18px_40px_-12px_rgba(242,201,76,.45)] sm:-mx-2 sm:px-6'
+                    : 'border border-white/10 bg-white/[0.03] hover:border-[#ff7a18]/50'
+                }`}
+              >
                 <div className="min-w-0 flex-1">
-                  <p className="text-[17px] font-extrabold">{p.nome}{p.destaque && <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-[#ff7a18]/20 px-2 py-0.5 align-middle text-[11px] font-bold text-[#ffb15c]">Mais escolhido</span>}</p>
+                  <p className="text-[17px] font-extrabold">{p.nome}{p.destaque && <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-[#f2c94c] px-2.5 py-0.5 align-middle text-[11px] font-extrabold text-[#3a2a00]">★ Mais escolhido</span>}</p>
                   <p className="mt-0.5 text-[13px] text-[#a9b8d1]">{detalhe(p.id, p.usuarios)}</p>
                 </div>
                 <div className="ml-auto text-right">
-                  <p className="text-xl font-extrabold">R$ {valor},00</p>
+                  <p className={`font-extrabold ${p.destaque ? 'text-2xl text-[#f2c94c]' : 'text-xl'}`}>R$ {valor},00</p>
                   <p className="text-xs text-[#a9b8d1]">{p.promo ? `no 1º mês, depois R$ ${p.preco},00/mês` : 'por mês'}</p>
                 </div>
                 <a
