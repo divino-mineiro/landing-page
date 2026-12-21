@@ -129,7 +129,7 @@ export function Chatbot() {
     <>
       <div
         role="dialog" aria-label="Assistente do ERP Divino" aria-hidden={!aberto}
-        className={`chat-janela fixed right-3 bottom-24 z-[65] flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_30px_80px_-20px_rgba(6,20,40,.55)] ring-1 ring-ink-900/10 transition-[opacity,transform] duration-300 [transition-timing-function:cubic-bezier(.16,1,.3,1)] sm:right-5 ${
+        className={`chat-janela fixed right-3 bottom-40 sm:bottom-24 z-[65] flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_30px_80px_-20px_rgba(6,20,40,.55)] ring-1 ring-ink-900/10 transition-[opacity,transform] duration-300 [transition-timing-function:cubic-bezier(.16,1,.3,1)] sm:right-5 ${
           grande ? 'h-[min(760px,calc(100svh-8rem))] w-[min(640px,calc(100vw-1.5rem))]' : 'h-[min(560px,calc(100svh-8rem))] w-[min(400px,calc(100vw-1.5rem))]'
         } ${aberto ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
       >
@@ -194,7 +194,7 @@ export function Chatbot() {
       </div>
 
       {balao && !aberto && (
-        <div className="chat-balao fixed right-5 bottom-24 z-[64] w-60 rounded-2xl bg-white p-3.5 pr-8 text-[14px] text-ink-900 shadow-[0_18px_45px_-15px_rgba(14,31,58,.5)] ring-1 ring-ink-900/10 rise">
+        <div className="chat-balao fixed right-5 bottom-40 sm:bottom-24 z-[64] w-60 rounded-2xl bg-white p-3.5 pr-8 text-[14px] text-ink-900 shadow-[0_18px_45px_-15px_rgba(14,31,58,.5)] ring-1 ring-ink-900/10 rise">
           <button type="button" onClick={() => setBalao(false)} className="absolute top-2 right-2 text-ink-500 hover:text-ink-900" aria-label="Fechar aviso"><X className="size-4" /></button>
           <button type="button" className="text-left" onClick={() => { setAberto(true); setBalao(false) }}>Ficou com dúvida? <b className="text-gold-600">Fale com o assistente.</b></button>
         </div>
@@ -202,7 +202,7 @@ export function Chatbot() {
 
       <button
         type="button" onClick={() => { setAberto((v) => !v); setBalao(false) }} aria-label={aberto ? 'Fechar o assistente' : 'Abrir o assistente'} aria-expanded={aberto}
-        className="chat-fab fixed right-4 bottom-4 z-[66] grid size-16 place-items-center rounded-full bg-gold-500 text-white shadow-[0_16px_40px_-10px_rgba(218,97,22,.8)] transition-[transform,bottom] duration-300 hover:scale-105 sm:right-5 sm:bottom-5"
+        className="chat-fab fixed right-4 bottom-[5.25rem] z-[66] grid size-16 place-items-center rounded-full bg-gold-500 text-white shadow-[0_16px_40px_-10px_rgba(218,97,22,.8)] transition-[transform,bottom] duration-300 hover:scale-105 sm:right-5 sm:bottom-5"
       >
         {aberto ? <X className="size-7" /> : <img src="/divino-assistente-laranja.png" alt="" width="44" height="44" className="size-11 rounded-full bg-white object-contain p-0.5" />}
       </button>

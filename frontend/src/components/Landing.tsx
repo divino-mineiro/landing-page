@@ -1,6 +1,8 @@
 // Landing 2.2 — estilo da referência "Forcha": gradiente forte, ondas, formas redondas
 // e a dupla Divino Mineiro ERP como personagens. Telas do sistema em miniatura nos cards.
-import { Check, MessageCircle, Plus, X } from 'lucide-react'
+import {
+  Bell, Check, ClipboardCheck, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
+} from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { brand, comparaPlanos, faq, planos } from '../content'
 import { ProvaSocial } from './ProvaSocial'
@@ -8,7 +10,8 @@ import { HeroCarrossel } from './HeroCarrossel'
 import { ContatoForm } from './ContatoForm'
 import { setIntent, type Intent } from '../lib/intent'
 import { linkCheckout } from '../lib/checkout'
-import { AssistentePainel } from './screens2'
+import { DashboardScreen, screens } from './screens'
+import { AssistentePainel, BoletoModal, CmvMobile, DespesasFixas, FornecedorProdutos, MensagemMobile, PixModal, SolicitacaoMobile, SolicitacoesMobile } from './screens2'
 
 
 const GRAD = 'bg-[linear-gradient(135deg,#f7a531_0%,#e8701c_35%,#b8500f_62%,#0e1f3a_100%)]'
@@ -63,6 +66,139 @@ function Blob({ className = '', d = 0 }: { className?: string; d?: 0 | 1 }) {
       </defs>
       <path d={path} fill={`url(#b${d})`} />
     </svg>
+  )
+}
+
+/* ---------------- 2. Faça mais ---------------- */
+function FacaMais() {
+  return (
+    <section className="overflow-hidden bg-white py-16 sm:py-24">
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 md:grid-cols-2">
+        <div className="relative mx-auto grid aspect-square w-full max-w-[480px] place-items-center">
+          <Blob className="absolute inset-[6%] size-[88%]" />
+          <img src="/dispositivos-divino.webp" alt="ERP Divino no tablet, no notebook e no celular" width="1671" height="941" className="relative block h-auto w-[112%] max-w-none drop-shadow-[0_30px_40px_rgba(14,31,58,.35)]" loading="lazy" />
+        </div>
+        <div>
+          <Heading center={false} title="Faça mais com a sua equipe, com menos correria" text={`O ${brand.name} nasceu dentro de um restaurante em operação. Ele assume a parte repetitiva da gerência para você cuidar do que importa: o cliente, o produto e o crescimento.`} />
+          <ul className="mt-6 space-y-3">
+            {['A rotina acontece mesmo quando você não está lá', 'Nada fica no "eu fiz": tudo tem foto e registro', 'Você fica sabendo dos problemas antes que cresçam'].map((t) => (
+              <li key={t} className="flex gap-3 text-ink-800"><span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold-500 text-white"><Check className="size-3" strokeWidth={3} /></span>{t}</li>
+            ))}
+          </ul>
+          <Pill intent="demo" variant="outline" className="mt-8">Quero conhecer</Pill>
+        </div>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- 4. O que ele faz (cards com miniatura da tela) ---------------- */
+type Card = { screen: keyof typeof screens; icon: LucideIcon; t: string; d: string }
+const cards: Card[] = [
+  { screen: 'ponto', icon: ScanFace, t: 'Controla o ponto', d: 'Ponto pelo rosto no tablet da entrada. Faltas, atrasos e saldo calculados sozinhos.' },
+  { screen: 'tarefas', icon: ClipboardCheck, t: 'Cobra a rotina', d: 'Tarefas com foto obrigatória, aprovação do gestor e ranking de pontos da equipe.' },
+  { screen: 'cmv', icon: TrendingUp, t: 'Vigia os preços', d: 'Foto da nota fiscal mostra na hora o que o fornecedor aumentou.' },
+  { screen: 'financeiro', icon: Wallet, t: 'Cuida das contas', d: 'Boleto lido pela câmera, QR Code de PIX, extrato conciliado e DRE do mês.' },
+  { screen: 'motoboys', icon: Bell, t: 'Fecha a semana', d: 'Diárias, fretes e pagamentos de motoboys e diaristas, com aviso de pendência.' },
+]
+
+function Mini({ screen }: { screen: keyof typeof screens }) {
+  const S = screens[screen]
+  return (
+    <div className="relative h-60 overflow-hidden bg-[linear-gradient(160deg,#fff3e8,#ffe2c9)]">
+      <div className="pointer-events-none absolute top-4 left-4 w-[170%] origin-top-left scale-[0.58] select-none" aria-hidden>
+        <S />
+      </div>
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 h-12 bg-gradient-to-t from-white to-transparent" />
+    </div>
+  )
+}
+
+function OQueFaz() {
+  return (
+    <section className="bg-white py-20 sm:py-24">
+      <Heading over="O que ele faz" title="Cada tarefa de um bom gerente, todos os dias" text="Estas são telas do próprio sistema, com dados de exemplo." />
+      <div className="mx-auto mt-12 grid max-w-6xl gap-6 px-5 sm:grid-cols-2 lg:grid-cols-3">
+        {cards.map((c) => (
+          <article key={c.t} className="flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_22px_50px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]">
+            <Mini screen={c.screen} />
+            <div className="flex flex-1 flex-col p-6">
+              <h3 className="lp-h flex items-center gap-2 text-lg text-ink-900"><c.icon className="size-5 text-gold-500" />{c.t}</h3>
+              <p className="mt-2 flex-1 leading-relaxed text-ink-700">{c.d}</p>
+            </div>
+          </article>
+        ))}
+        <article className={`flex flex-col justify-center rounded-3xl ${GRAD} p-8 text-white`}>
+          <h3 className="lp-h text-2xl">E mais de 30 telas</h3>
+          <p className="mt-3 leading-relaxed text-white/90">Estoque e inventário, solicitações de compra, agenda, mural de avisos, calendário de escala, relatórios, permissões e auditoria.</p>
+          <Pill href="/demonstracao" variant="white" className="mt-6 self-start">Ver todas as telas</Pill>
+        </article>
+      </div>
+    </section>
+  )
+}
+
+/* ---------------- 4b. Do pedido ao pagamento ---------------- */
+function Compras() {
+  const passos = [
+    { t: 'Crie a solicitação', d: 'Escolha o fornecedor, marque os produtos e a quantidade.', el: <SolicitacaoMobile /> },
+    { t: 'Ela fica pronta na lista', d: 'Cada solicitação com o fornecedor, a data e o número.', el: <SolicitacoesMobile /> },
+    { t: 'Envie pelo WhatsApp', d: 'No botão do WhatsApp, a mensagem já sai escrita para o fornecedor.', el: <MensagemMobile /> },
+  ]
+  return (
+    <section className="overflow-hidden bg-[#fff8f2] py-20 sm:py-24">
+      <Heading over="Compras" title="Do pedido ao fornecedor em três toques" text="Crie a solicitação, veja ela pronta e clique no WhatsApp: a mensagem personalizada para o seu fornecedor já vai escrita." />
+      <ol data-arrastar className="mx-auto mt-12 flex max-w-6xl snap-x snap-mandatory gap-8 overflow-x-auto px-5 pb-6 lg:justify-center">
+        {passos.map((p, i) => (
+          <li key={p.t} className="flex w-[270px] shrink-0 snap-center flex-col items-center text-center">
+            {p.el}
+            <span className="mt-6 grid size-9 place-items-center rounded-full bg-gold-500 font-bold text-white">{i + 1}</span>
+            <p className="lp-h mt-3 text-lg text-ink-900">{p.t}</p>
+            <p className="mt-1 text-ink-700">{p.d}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
+  )
+}
+
+/* ---------------- 4c. Fornecedores e pagamentos ---------------- */
+function Pagamentos() {
+  return (
+    <section className="overflow-hidden bg-white py-20 sm:py-24">
+      <Heading over="Fornecedores e pagamentos" title="Fornecedores, PIX e boletos sem perder nada" text="Produtos e preços de cada fornecedor, PIX com QR Code pronto para pagar, boletos com código de barras e as despesas fixas do mês." />
+      <div className="mx-auto mt-12 grid max-w-6xl gap-6 px-5 lg:grid-cols-2">
+        <div className="space-y-6"><FornecedorProdutos /><DespesasFixas /></div>
+        <div className="relative space-y-6 lg:pt-10">
+          <div aria-hidden className="absolute -top-6 -right-10 size-72 rounded-full bg-orange-100" />
+          <div className="relative flex justify-center"><PixModal /></div>
+          <div className="relative flex justify-center"><BoletoModal /></div>
+        </div>
+      </div>
+      <p className="mt-6 text-center text-xs text-ink-500">Telas do sistema com dados fictícios</p>
+    </section>
+  )
+}
+
+/* ---------------- 5. Visão geral ---------------- */
+function VisaoGeral() {
+  return (
+    <section className={`relative overflow-hidden ${GRAD} text-white`}>
+      <Wave fill="#fff" className="rotate-180" />
+      <div className="mx-auto grid max-w-6xl items-center gap-12 px-5 py-12 lg:grid-cols-[.9fr_1.1fr]">
+        <div>
+          <Heading center={false} light over="Visão geral" title="Você acompanha tudo de onde estiver" text="Pagamentos, boletos, PIX, tarefas e agendas numa tela só, no celular ou no computador. Cada pessoa vê só o que pode ver." />
+          <Pill intent="demo" variant="white" className="mt-8">Agendar demonstração</Pill>
+        </div>
+        <div className="relative pb-0 lg:pb-10">
+          <div className="relative h-[300px] overflow-hidden rounded-3xl bg-white/10 p-4 ring-1 ring-white/20 sm:h-[380px]">
+            <div className="pointer-events-none w-[200%] origin-top-left scale-50 select-none sm:w-[160%] sm:scale-[0.62]" aria-hidden><DashboardScreen /></div>
+          </div>
+          <div className="absolute -bottom-6 -left-10 hidden origin-bottom-left scale-[0.72] lg:block"><CmvMobile /></div>
+        </div>
+      </div>
+      <Wave fill="#fff" />
+    </section>
   )
 }
 
@@ -310,7 +446,15 @@ function Contato() {
 export function Landing() {
   return (
     <div className="lp">
-      <HeroCarrossel />
+      <HeroCarrossel
+        slides={[
+          { id: 'equipe', aba: 'Sua equipe', conteudo: <FacaMais /> },
+          { id: 'recursos', aba: 'O que ele faz', conteudo: <OQueFaz /> },
+          { id: 'compras', aba: 'Compras', conteudo: <Compras /> },
+          { id: 'pagamentos', aba: 'Pagamentos', conteudo: <Pagamentos /> },
+          { id: 'visao-geral', aba: 'Visão geral', conteudo: <VisaoGeral /> },
+        ]}
+      />
       <Assistente />
       <ParaQuem />
       <ProvaSocial />
