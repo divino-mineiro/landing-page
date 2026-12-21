@@ -196,7 +196,7 @@ body {
 .hc { position: relative; overflow-x: clip; background: #fff; }
 .hc-vp { overflow: hidden; touch-action: pan-y; transition: height .6s cubic-bezier(.65,0,.35,1); }
 .hc-trk { display: flex; align-items: flex-start; transition: transform .9s cubic-bezier(.65,0,.35,1); }
-.hc-pag { flex: 0 0 100%; min-width: 0; opacity: .35; transition: opacity .9s cubic-bezier(.65,0,.35,1); }
+.hc-pag { flex: 0 0 100%; min-width: 0; overflow: hidden; opacity: .35; transition: opacity .9s cubic-bezier(.65,0,.35,1); }
 .hc-pag.on { opacity: 1; }
 .hc-sl { position: relative; color: #fff; min-height: clamp(560px, calc(100svh - 76px), 760px); display: flex; isolation: isolate;
   background: radial-gradient(60% 70% at 78% 112%, rgba(232,112,28,.42) 0%, rgba(232,112,28,0) 70%), radial-gradient(40% 50% at 0% 0%, rgba(243,148,22,.12) 0%, rgba(243,148,22,0) 70%), linear-gradient(160deg, #0b1d36 0%, #0e2748 60%, #10315c 100%); }
@@ -215,10 +215,11 @@ body {
 /* Slide com foto: a foto fica à direita, só do tamanho que não cobre o texto (os selos da foto não
    passam por baixo do título); a borda esquerda some num degradê. */
 .hc-sl.foto { background: #070f1a; }
-.hc-sl.foto .hc-bgi { left: auto; right: 0; width: auto; max-width: 91%; object-position: 50% center; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16%); mask-image: linear-gradient(90deg, transparent 0, #000 16%); }
+.hc-sl.foto .hc-bgi { inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: right bottom; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%); mask-image: linear-gradient(90deg, transparent 0, #000 14%); }
 .hc-sl.foto .hc-sh { background: linear-gradient(90deg, rgba(7,15,26,.92) 0%, rgba(7,15,26,.5) 30%, rgba(7,15,26,0) 46%), linear-gradient(0deg, rgba(7,15,26,.65) 0%, rgba(7,15,26,0) 26%); }
 .hc-sl.foto .hc-in { max-width: none; padding-left: clamp(24px, 6vw, 120px); padding-right: clamp(24px, 6vw, 120px); }
-.hc-sl.foto .hc-cp { max-width: 520px; }
+.hc-sl.foto .hc-cp { max-width: 470px; }
+.hc-sl.foto .hc-tt { font-size: clamp(34px, 3.9vw, 56px); }
 .hc-vis .hc-an { transform: translateY(24px) scale(.97); }
 .hc-pag.on .hc-vis .hc-an { transform: none; }
 .hc-bt { display: inline-flex; align-items: center; gap: 10px; min-height: 50px; padding: 0 28px; border-radius: 999px; font-weight: 700; font-size: 16px;
@@ -256,7 +257,7 @@ body {
   .hc-ctl { padding: 12px 0 14px; }
   .hc-ctl-in { padding: 0 16px; }
   .hc-vis { min-height: 0; max-width: 420px; }
-  .hc-bgi, .hc-sl.foto .hc-bgi { left: 0; width: 100%; max-width: none; object-position: 80% center; -webkit-mask-image: none; mask-image: none; }
+  .hc-bgi, .hc-sl.foto .hc-bgi { inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; object-position: 80% center; -webkit-mask-image: none; mask-image: none; }
   .hc-sl.foto .hc-sh { background: linear-gradient(180deg, rgba(6,14,26,.35) 0%, rgba(6,14,26,.82) 55%, rgba(6,14,26,.95) 100%); }
   .hc-sh { background: linear-gradient(180deg, rgba(6,14,26,.55) 0%, rgba(6,14,26,.86) 55%, rgba(6,14,26,.95) 100%); }
   .hc-arr { display: none; }
