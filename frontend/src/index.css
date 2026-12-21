@@ -84,7 +84,6 @@ body {
 
 @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
 .marquee { animation: marquee 30s linear infinite; }
-.marquee:hover { animation-play-state: paused; }
 
 @keyframes blob { 0%,100% { transform: translate(0,0) scale(1); } 33% { transform: translate(30px,-40px) scale(1.08); } 66% { transform: translate(-25px,20px) scale(.95); } }
 .blob { animation: blob 16s ease-in-out infinite; }
@@ -114,7 +113,6 @@ body {
 /* Exceção à regra "sem animações" lá de cima: a faixa de logos foi pedida rodando (17/12).
    O !important com classe vence o "* { animation: none !important }". */
 .lp-marquee-trilho { animation: lp-marquee 28s linear infinite !important; will-change: transform; }
-.lp-marquee:hover .lp-marquee-trilho, .lp-marquee:active .lp-marquee-trilho { animation-play-state: paused !important; }
 @keyframes lp-marquee { to { transform: translateX(-50%); } }
 @media (max-width: 640px) { .lp-marquee-trilho { animation-duration: 20s !important; } }
 @media (prefers-reduced-motion: reduce) { .lp-marquee-trilho { animation-duration: 45s !important; } }

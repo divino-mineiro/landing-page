@@ -66,7 +66,6 @@ function Carrossel({ itens }: { itens: Depoimento[] }) {
   // Uma bolinha por página, e cada bolinha leva de fato àquela página.
   const [porTela, setPorTela] = useState(1)
   const [atual, setAtual] = useState(0)
-  const [pausado, setPausado] = useState(false)
   const ultimoToque = useRef(0)
   const paginas = Math.max(1, Math.ceil(itens.length / porTela))
   useEffect(() => {
@@ -90,12 +89,12 @@ function Carrossel({ itens }: { itens: Depoimento[] }) {
     setAtual(alvo)
   }, [paginas, porTela])
   useEffect(() => { setAtual((a) => Math.min(a, paginas - 1)) }, [paginas])
-  // Avança sozinho a cada 6 s; para com o mouse em cima.
+  // Avança sozinho a cada 6 s, mesmo com o mouse em cima (só espera um pouco depois de um arrasto/rolagem manual).
   useEffect(() => {
-    if (pausado || paginas < 2) return
+    if (paginas < 2) return
     const t = window.setInterval(() => { if (Date.now() - ultimoToque.current > 8000) ir(atual + 1) }, 6000)
     return () => window.clearInterval(t)
-  }, [atual, pausado, ir, paginas])
+  }, [atual, ir, paginas])
   // Arrastar com o dedo: a bolinha acompanha a página visível.
   const aoRolar = () => {
     const el = trilho.current
@@ -106,7 +105,6 @@ function Carrossel({ itens }: { itens: Depoimento[] }) {
   }
   return (
     <div className="mx-auto mt-14 max-w-6xl px-5"
-      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setPausado(true) }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setPausado(false) }}
       onTouchStart={() => { ultimoToque.current = Date.now() }} onWheel={() => { ultimoToque.current = Date.now() }}
       role="region" aria-roledescription="carrossel" aria-label="Comentários e avaliações de clientes">
       <div ref={trilho} onScroll={aoRolar} className="lp-carrossel -mx-5 -my-8 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto scroll-smooth px-5 py-8">
