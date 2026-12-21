@@ -12,20 +12,23 @@ import { EscalaScreen } from '../components/screens3'
 import { abrirPreferencias, evento } from '../lib/consentimento'
 import { ABRIR_LEGAL, TextoLegal, abrirLegal, type Legal } from './TextoLegal'
 import { blocos, comparacao, dores, duvidas, hero, oferta, passos, tudo, type Bloco } from './pro'
+import { linkCheckout } from '../lib/checkout'
 
 const LARANJA = 'bg-[#ec6a12]'
 const LARANJA_GRAD = 'bg-[radial-gradient(120%_90%_at_15%_0%,#ffa53a_0%,#f27a14_40%,#dc5a0c_100%)]'
 const MARINHO = 'bg-[#0e1f3a]'
 const ORIGEM = '/pro'
-// Link de pagamento do gateway (Railway: VITE_CHECKOUT_PRO_URL). Sem ele, os botões descem para o formulário.
-const CHECKOUT = (import.meta.env.VITE_CHECKOUT_PRO_URL ?? '').trim()
+// Link de pagamento do gateway: o do Profissional na API do ERP (R$ 47 no 1º mês, depois R$ 197).
+// VITE_CHECKOUT_PRO_URL, se preenchida no Railway, tem prioridade.
+const CHECKOUT = (import.meta.env.VITE_CHECKOUT_PRO_URL ?? '').trim() || linkCheckout('profissional')!
 // Botão de compra nunca leva ao formulário: vai ao gateway; até ele existir, ao WhatsApp com a mensagem pronta.
 const WHATS = brand.whatsapp
   ? `https://wa.me/${brand.whatsapp}?text=${encodeURIComponent(`Olá! Quero assinar o ERP Divino por R$ ${oferta.promo} no 1º mês.`)}`
   : ''
 const COMPRAR = CHECKOUT || WHATS || '#comprar'
 const EXTERNO = COMPRAR.startsWith('http')
-const alvo = EXTERNO ? { target: '_blank', rel: 'noopener' } : {}
+// O pagamento abre na mesma aba (no celular, nova aba confunde e perde a volta para o site).
+const alvo = EXTERNO && !CHECKOUT ? { target: '_blank', rel: 'noopener' } : {}
 const aoComprar = () => evento(CHECKOUT ? 'begin_checkout' : 'generate_lead', { currency: 'BRL', value: Number(oferta.promo) })
 
 const telas: Record<Bloco['tela'], ComponentType> = {

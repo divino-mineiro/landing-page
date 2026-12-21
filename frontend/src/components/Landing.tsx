@@ -9,6 +9,7 @@ import { DashboardScreen, screens } from './screens'
 import { ProvaSocial } from './ProvaSocial'
 import { ContatoForm } from './ContatoForm'
 import { setIntent, type Intent } from '../lib/intent'
+import { linkCheckout } from '../lib/checkout'
 import { AssistentePainel, BoletoModal, CmvMobile, DespesasFixas, FornecedorProdutos, MensagemMobile, PixModal, SolicitacaoMobile, SolicitacoesMobile } from './screens2'
 
 
@@ -356,7 +357,10 @@ function Planos() {
             </div>
             <p className={`mt-4 text-sm font-bold ${p.destaque ? 'text-white' : 'text-ink-900'}`}>{p.usuarios}</p>
             <p className={`text-xs ${p.destaque ? 'text-white/80' : 'text-ink-500'}`}>{p.extra ?? 'Preço montado para a sua empresa'}</p>
-            <Pill intent={p.id === 'customer' ? 'Plano Customer (personalizado)' : (`Plano ${p.nome}` as Intent)} variant={p.destaque ? 'white' : 'solid'} className="mt-6 w-full">{p.cta}</Pill>
+            {/* Básico, Profissional e Max vão direto ao pagamento do Asaas; o Customer é montado com a equipe (formulário). */}
+            {linkCheckout(p.id)
+              ? <Pill href={linkCheckout(p.id)!} variant={p.destaque ? 'white' : 'solid'} className="mt-6 w-full">{p.cta}</Pill>
+              : <Pill intent="Plano Customer (personalizado)" variant={p.destaque ? 'white' : 'solid'} className="mt-6 w-full">{p.cta}</Pill>}
             <div className={`mt-7 border-t pt-6 ${p.destaque ? 'border-white/25' : 'border-[#f1e6db]'}`}>
               {p.personalizado && (
                 <div className="rounded-2xl bg-orange-50 p-5 text-sm leading-relaxed text-ink-800">

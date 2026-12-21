@@ -13,4 +13,6 @@ O envio tem limite de 5 por IP e 60 no total por hora, e um campo escondido cont
 
 A página /demonstracao mostra todas as telas do sistema com dados fictícios.
 
+Compra: os botões "Contratar o Básico/Profissional/Max" e a página /pro levam direto à página de pagamento do Asaas, por https://api.divinoerp.com.br/api/publico/contratar/{BASICO|PROFISSIONAL|MAX} (a API do ERP cria o link e, depois do pagamento, manda o e-mail para criar a conta). "Contratar agora", sem plano, abre /contratar com os planos. Demonstração, "Quero conhecer" e Customer continuam no formulário. VITE_API_URL muda o endereço da API; VITE_CHECKOUT_PRO_URL, se preenchida, tem prioridade na /pro.
+
 Para desenvolvimento entre em frontend, use Node 24, execute npm ci e npm run dev. Para validar use npm run lint e npm run build.
