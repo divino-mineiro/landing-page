@@ -4,6 +4,7 @@ import { Header } from './components/Header'
 import { Landing } from './components/Landing'
 import { Demonstracao } from './components/Demonstracao'
 import { VendaPro } from './vendas/VendaPro'
+import { VendaMax } from './vendas/VendaMax'
 import { VendaBasico } from './vendas/VendaBasico'
 import { Contratar } from './components/Contratar'
 import { AvisoCookies } from './components/AvisoCookies'
@@ -31,6 +32,7 @@ function Pagina() {
   if (path === '/contratar') return <Contratar />
   // Landings de venda: página fechada, sem o menu do site institucional.
   if (path === '/pro' || path === '/profissional') return <VendaPro />
+  if (path === '/max') return <VendaMax />
   if (path === '/basico') return <VendaBasico />
   return (
     <>
