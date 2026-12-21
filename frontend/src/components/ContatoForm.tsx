@@ -23,7 +23,8 @@ type Props = {
 }
 
 export function ContatoForm({ titulo = 'Ficou com alguma dúvida?', subtitulo = 'Preencha e a nossa equipe responde no seu e-mail.', botao = 'Enviar', assuntoFixo, origem }: Props = {}) {
-  const [assunto, setAssunto] = useState<Assunto>(assuntoFixo ?? 'Quero uma demonstração')
+  // Vindo de outra página com ?assunto=customer (ex.: Customer em /contratar), o formulário já abre com o assunto marcado.
+  const [assunto, setAssunto] = useState<Assunto>(() => assuntoFixo ?? (new URLSearchParams(window.location.search).get('assunto') === 'customer' ? 'Plano Customer (personalizado)' : 'Quero uma demonstração'))
   const [ramo, setRamo] = useState('')
   const [estado, setEstado] = useState<Estado>({ t: 'livre' })
 
