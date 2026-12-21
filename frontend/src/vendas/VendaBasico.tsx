@@ -53,14 +53,49 @@ function Wave({ fill = '#fff', className = '' }: { fill?: string; className?: st
   )
 }
 
+/** Botão principal da versão anterior: maiúsculo, com o preço dentro. */
+function Contratar({ tom = 'marinho', className = '' }: { tom?: 'marinho' | 'laranja' | 'branco'; className?: string }) {
+  const cor = {
+    marinho: 'bg-ink-900 text-white hover:bg-[#1b3050] shadow-[0_16px_30px_-12px_rgba(14,31,58,.7)]',
+    laranja: 'bg-gold-500 text-white hover:bg-[#c55713] shadow-[0_16px_30px_-12px_rgba(218,97,22,.8)]',
+    branco: 'bg-white text-gold-600 hover:bg-orange-50 shadow-[0_16px_30px_-12px_rgba(0,0,0,.45)]',
+  }[tom]
+  return (
+    <a href={COMPRAR} onClick={aoComprar}
+      className={`group inline-flex min-h-14 items-center justify-center gap-2 whitespace-nowrap rounded-full px-7 text-sm font-extrabold uppercase tracking-wide transition-[background-color,transform] active:scale-[0.97] sm:text-base ${cor} ${className}`}>
+      Contratar o Básico
+      <span className={`rounded-full px-2.5 py-1 leading-none ${tom === 'branco' ? 'bg-gold-500 text-white' : 'bg-white text-gold-600'}`}>R$ {oferta.preco}</span>
+      <ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" />
+    </a>
+  )
+}
+
+/** Selo redondo azul da versão anterior. */
+function Selo({ className = '' }: { className?: string }) {
+  return (
+    <div className={`grid size-32 rotate-[-10deg] place-items-center rounded-full bg-ink-900 text-center text-white shadow-[0_20px_40px_-15px_rgba(0,0,0,.6)] ring-8 ring-white/25 sm:size-40 ${className}`}>
+      <div>
+        <p className="text-[10px] font-extrabold uppercase tracking-widest text-orange-300 sm:text-xs">Básico</p>
+        <p className="lp-h leading-none"><span className="align-top text-base">R$</span><span className="text-5xl sm:text-6xl">{oferta.preco}</span></p>
+        <p className="mt-1 text-[10px] text-white/75 sm:text-[11px]">por mês · até {oferta.usuarios} pessoas</p>
+      </div>
+    </div>
+  )
+}
+
 const Ok = () => <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-gold-500 text-white"><Check className="size-3" strokeWidth={3} /></span>
 
 function Topo() {
   return (
     <header className="fixed inset-x-0 top-0 z-50 bg-white/95 shadow-[0_1px_0_rgba(15,27,45,0.08)] backdrop-blur-md">
+      <div className="bg-ink-900 py-1.5 text-center text-xs font-bold tracking-wide text-white sm:text-sm">
+        Plano Básico: <span className="text-orange-300">R$ {oferta.preco}/mês, sem fidelidade</span>
+      </div>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
         <Logo href={null} />
-        <Pill className="min-h-10! px-5!">Contratar · R$ {oferta.preco}</Pill>
+        <a href={COMPRAR} onClick={aoComprar} className="inline-flex min-h-10 items-center gap-1.5 whitespace-nowrap rounded-full bg-gold-500 pl-4 pr-1.5 text-sm font-extrabold text-white hover:bg-[#c55713]">
+          Contratar <span className="rounded-full bg-white px-2 py-1 leading-none text-gold-600">R$ {oferta.preco}</span><ArrowRight className="mr-1 size-4" />
+        </a>
       </div>
     </header>
   )
@@ -69,16 +104,16 @@ function Topo() {
 /* 1. Topo (hero), igual ao da página inicial. */
 function Abertura() {
   return (
-    <section className={`relative overflow-hidden ${GRAD} pt-24 text-white`}>
+    <section className={`relative overflow-hidden ${GRAD} pt-32 text-white`}>
       <div aria-hidden className="pointer-events-none absolute -top-40 -left-40 size-[34rem] rounded-full bg-white/10" />
       <div aria-hidden className="pointer-events-none absolute top-24 right-[-12rem] size-[30rem] rounded-full bg-white/[0.07]" />
       <div className="relative mx-auto grid max-w-6xl items-end gap-2 px-5 lg:grid-cols-[1fr_1.05fr] lg:gap-6">
         <div className="pt-6 pb-2 lg:pt-10 lg:pb-28">
-          <p className="inline-flex rounded-full bg-white/15 px-4 py-1.5 text-sm font-bold ring-1 ring-white/30">{hero.selo}</p>
-          <h1 className="lp-h mt-5 text-[clamp(2.4rem,5.4vw,4rem)] leading-[1.08] text-balance">{hero.titulo}</h1>
+          <p className="inline-flex rounded-full bg-ink-900 px-4 py-1.5 text-xs font-extrabold uppercase tracking-[.14em]">{hero.selo}</p>
+          <h1 className="lp-h mt-5 text-[clamp(2.4rem,5.4vw,4rem)] leading-[1.08] text-balance">O financeiro da sua empresa <span className="whitespace-nowrap text-ink-900">fora do caderno.</span></h1>
           <p className="mt-5 max-w-lg text-lg leading-relaxed text-white/90">{hero.texto}</p>
           <div className="mt-6 flex flex-wrap gap-3 lg:mt-8">
-            <Pill variant="white">Contratar o Básico</Pill>
+            <Contratar />
             <Pill href="#preco" variant="outlineLight">Ver o que vem</Pill>
           </div>
           <p className="mt-4 text-sm text-white/85">Pix, boleto ou cartão · sem fidelidade</p>
@@ -89,15 +124,10 @@ function Abertura() {
             className="relative block h-auto w-full [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" />
           <img src="/mockup-pagamentos.webp" alt="Telas de boletos e Pix no notebook e no celular"
             className="bob absolute bottom-[2%] -left-[4%] w-[44%] drop-shadow-[0_18px_30px_rgba(0,0,0,.35)] sm:-left-[8%] lg:-left-[2%] xl:-left-[8%]" />
-          <div className="bob absolute -right-[1%] bottom-[4%] grid size-28 rotate-[-8deg] place-items-center rounded-full bg-white text-center text-ink-900 shadow-[0_18px_30px_-10px_rgba(0,0,0,.45)] [animation-delay:-2.5s] sm:size-32 sm:-right-[6%]">
-            <div>
-              <p className="lp-h leading-none text-gold-500"><span className="align-top text-sm">R$</span><span className="text-5xl">{oferta.preco}</span></p>
-              <p className="mt-1 text-[11px] font-bold text-ink-700">por mês</p>
-            </div>
-          </div>
+          <Selo className="absolute -right-[1%] bottom-[2%] sm:-right-[6%]" />
         </div>
       </div>
-      <Wave className="-mt-px" />
+      <Wave fill="#0e1f3a" className="-mt-px" />
     </section>
   )
 }
@@ -105,17 +135,21 @@ function Abertura() {
 /* 2. Dores, com a resposta do Básico. */
 function Dores() {
   return (
-    <section className="bg-white py-16 sm:py-24">
-      <Heading over="Isso acontece aí?" title="Boleto virando juros, Pix sem anotação, pedido perdido no WhatsApp" text="Se isso acontece aí, o Básico resolve." />
+    <section className="bg-ink-900 pb-20 pt-6 sm:pb-24">
+      <div className="mx-auto max-w-2xl px-5 text-center">
+        <p className="text-sm font-bold text-orange-300">Isso acontece aí?</p>
+        <h2 className="lp-h mt-2 text-3xl leading-tight text-balance text-white sm:text-[2.6rem]">Boleto virando juros, Pix sem anotação, <span className="grad-text">pedido perdido no WhatsApp</span></h2>
+        <p className="mt-4 text-lg text-white/80">Se isso acontece aí, o Básico resolve.</p>
+      </div>
       <ul className="mx-auto mt-12 grid max-w-5xl gap-4 px-5 sm:grid-cols-2">
         {dores.map((d) => (
-          <li key={d.dor} className="rounded-3xl bg-[#fff8f2] p-6">
-            <p className="flex items-center gap-3 font-bold text-ink-900"><span className="grid size-6 shrink-0 place-items-center rounded-full bg-red-100 text-red-500"><X className="size-3.5" strokeWidth={3} /></span>{d.dor}</p>
-            <p className="mt-3 flex gap-3 leading-relaxed text-ink-700"><Ok />{d.resolve}</p>
+          <li key={d.dor} className="rounded-3xl bg-white/[.06] p-6 ring-1 ring-white/10">
+            <p className="flex items-center gap-3 font-bold text-white"><span className="grid size-7 shrink-0 place-items-center rounded-full bg-red-500/20 text-red-400"><X className="size-4" strokeWidth={3} /></span>{d.dor}</p>
+            <p className="mt-3 flex gap-3 leading-relaxed text-white/80"><span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-gold-500 text-white"><Check className="size-4" strokeWidth={3} /></span>{d.resolve}</p>
           </li>
         ))}
       </ul>
-      <div className="mt-10 text-center"><Pill>Contratar o Básico</Pill></div>
+      <div className="mt-12 text-center"><Contratar tom="laranja" /></div>
     </section>
   )
 }
@@ -195,7 +229,7 @@ function PrecoBloco() {
               <p className="mt-3 text-white/90">{oferta.usuarios} usuários inclusos · usuário extra R$ {oferta.extra}/mês</p>
               <p className="mt-1 text-white/90">Pix, boleto ou cartão · sem fidelidade</p>
             </div>
-            <Pill variant="white" className="w-full sm:w-auto">Contratar o Básico</Pill>
+            <Contratar tom="marinho" className="w-full sm:w-auto" />
           </div>
           <div className="p-7 sm:p-9">
             <p className="font-bold text-ink-900">As {abas.length} abas liberadas no Básico</p>
@@ -213,14 +247,14 @@ function PrecoBloco() {
 /* 6. Como começar. */
 function Passos() {
   return (
-    <section className={`relative overflow-hidden ${GRAD} py-16 text-white sm:py-24`}>
-      <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 size-[30rem] rounded-full bg-white/10" />
+    <section className="relative overflow-hidden bg-ink-900 py-16 text-white sm:py-24">
+      <div aria-hidden className="pointer-events-none absolute -top-40 -right-40 size-[30rem] rounded-full bg-gold-500/10" />
       <div className="relative">
         <Heading light over="Como começar" title="Cinco passos e a conta está pronta" text="A compra é direta: pagou, recebe o acesso." />
         <ol className="mx-auto mt-12 grid max-w-6xl gap-4 px-5 sm:grid-cols-2 lg:grid-cols-5">
           {passos.map((p, i) => (
-            <li key={p.titulo} className="rounded-3xl bg-white/10 p-6 ring-1 ring-white/20 backdrop-blur-sm">
-              <span className="lp-h grid size-11 place-items-center rounded-full bg-white text-lg text-gold-500">{i + 1}</span>
+            <li key={p.titulo} className="rounded-3xl bg-white/[.06] p-6 ring-1 ring-white/10">
+              <span className="lp-h grid size-11 place-items-center rounded-full bg-gold-500 text-lg text-white">{i + 1}</span>
               <p className="lp-h mt-4 text-lg">{p.titulo}</p>
               <p className="mt-2 text-[15px] leading-relaxed text-white/85">{p.texto}</p>
             </li>
@@ -302,7 +336,7 @@ function Fecho() {
         <h2 className="lp-h text-[2.2rem] leading-[1.08] text-balance sm:text-5xl">Comece hoje, a conta fica pronta em minutos.</h2>
         <p className="lp-h mt-6 leading-none"><span className="align-top text-2xl">R$</span><span className="text-7xl">{oferta.preco}</span><span className="text-xl text-white/80">/mês</span></p>
         <p className="mt-3 text-white/90">{oferta.usuarios} usuários · Pix, boleto ou cartão · sem fidelidade</p>
-        <Pill variant="white" className="mt-8">Contratar o Básico</Pill>
+        <Contratar tom="marinho" className="mt-8" />
       </div>
     </section>
   )
@@ -320,8 +354,8 @@ function BarraCelular() {
   }, [])
   if (!mostra) return null
   return (
-    <div className="fixed inset-x-0 bottom-0 z-40 bg-white/95 px-4 py-3 shadow-[0_-8px_24px_-12px_rgba(14,31,58,.4)] backdrop-blur-md md:hidden">
-      <Pill className="w-full">Contratar por R$ {oferta.preco}/mês <ArrowRight className="size-4" /></Pill>
+    <div className="fixed inset-x-0 bottom-0 z-40 bg-ink-900 px-4 py-3 md:hidden">
+      <a href={COMPRAR} onClick={aoComprar} className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-gold-500 text-sm font-extrabold uppercase tracking-wide text-white">Contratar por R$ {oferta.preco}/mês <ArrowRight className="size-4" /></a>
     </div>
   )
 }
