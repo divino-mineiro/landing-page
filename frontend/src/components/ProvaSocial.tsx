@@ -62,38 +62,52 @@ function Estrelas({ nota = 5 }: { nota?: number }) {
 
 function Carrossel({ itens }: { itens: Depoimento[] }) {
   const trilho = useRef<HTMLDivElement>(null)
+  // Navega por PÁGINA (o que cabe na tela): 3 cards no computador, 2 no tablet, 1 no celular.
+  // Uma bolinha por página, e cada bolinha leva de fato àquela página.
+  const [porTela, setPorTela] = useState(1)
   const [atual, setAtual] = useState(0)
   const [pausado, setPausado] = useState(false)
-  // Toque/arrasto no celular: pausa só por 8 s e volta a rodar sozinho.
   const ultimoToque = useRef(0)
-  const ir = useCallback((i: number) => {
+  const paginas = Math.max(1, Math.ceil(itens.length / porTela))
+  useEffect(() => {
+    const medir = () => {
+      const el = trilho.current
+      const card = el?.children[0] as HTMLElement | undefined
+      if (!el || !card) return
+      setPorTela(Math.max(1, Math.round((el.clientWidth - 40) / (card.clientWidth + 20))))
+    }
+    medir()
+    window.addEventListener('resize', medir)
+    return () => window.removeEventListener('resize', medir)
+  }, [itens.length])
+  const ir = useCallback((pg: number) => {
     const el = trilho.current
     if (!el) return
-    const alvo = (i + itens.length) % itens.length
-    const card = el.children[alvo] as HTMLElement | undefined
-    if (card) el.scrollTo({ left: card.offsetLeft - el.offsetLeft, behavior: 'smooth' })
+    const alvo = (pg + paginas) % paginas
+    const card = el.children[alvo * porTela] as HTMLElement | undefined
+    const max = el.scrollWidth - el.clientWidth
+    el.scrollTo({ left: alvo === paginas - 1 ? max : Math.min(max, (card?.offsetLeft ?? 0) - el.offsetLeft - 20), behavior: 'smooth' })
     setAtual(alvo)
-  }, [itens.length])
-  // Avança sozinho a cada 6 s (também no celular); para com o mouse em cima ou com o foco dentro.
+  }, [paginas, porTela])
+  useEffect(() => { setAtual((a) => Math.min(a, paginas - 1)) }, [paginas])
+  // Avança sozinho a cada 6 s; para com o mouse em cima.
   useEffect(() => {
-    if (pausado || itens.length < 2) return
+    if (pausado || paginas < 2) return
     const t = window.setInterval(() => { if (Date.now() - ultimoToque.current > 8000) ir(atual + 1) }, 6000)
     return () => window.clearInterval(t)
-  }, [atual, pausado, ir, itens.length])
-  // Arrastar com o dedo: atualiza o ponto ativo pelo card mais próximo.
+  }, [atual, pausado, ir, paginas])
+  // Arrastar com o dedo: a bolinha acompanha a página visível.
   const aoRolar = () => {
     const el = trilho.current
-    if (!el) return
-    const cards = Array.from(el.children) as HTMLElement[]
-    const meio = el.scrollLeft + el.clientWidth / 2
-    let melhor = 0
-    cards.forEach((c, i) => { if (Math.abs(c.offsetLeft - el.offsetLeft + c.clientWidth / 2 - meio) < Math.abs(cards[melhor].offsetLeft - el.offsetLeft + cards[melhor].clientWidth / 2 - meio)) melhor = i })
-    if (melhor !== atual) setAtual(melhor)
+    if (!el || paginas < 2) return
+    const max = el.scrollWidth - el.clientWidth
+    const pg = max <= 0 ? 0 : Math.round((el.scrollLeft / max) * (paginas - 1))
+    if (pg !== atual && Date.now() - ultimoToque.current < 1500) setAtual(pg)
   }
   return (
     <div className="mx-auto mt-14 max-w-6xl px-5"
       onPointerEnter={(e) => { if (e.pointerType === 'mouse') setPausado(true) }} onPointerLeave={(e) => { if (e.pointerType === 'mouse') setPausado(false) }}
-      onTouchStart={() => { ultimoToque.current = Date.now() }}
+      onTouchStart={() => { ultimoToque.current = Date.now() }} onWheel={() => { ultimoToque.current = Date.now() }}
       role="region" aria-roledescription="carrossel" aria-label="Comentários e avaliações de clientes">
       <div ref={trilho} onScroll={aoRolar} className="lp-carrossel -mx-5 -my-8 flex snap-x snap-mandatory scroll-px-5 gap-5 overflow-x-auto scroll-smooth px-5 py-8">
         {itens.map((d, i) => (
@@ -112,16 +126,16 @@ function Carrossel({ itens }: { itens: Depoimento[] }) {
           </figure>
         ))}
       </div>
-      {itens.length > 1 && (
+      {paginas > 1 && (
         <div className="mt-6 flex items-center justify-center gap-4">
-          <button type="button" onClick={() => ir(atual - 1)} aria-label="Comentário anterior" className="grid size-11 place-items-center rounded-full border-2 border-gold-500 text-gold-600 transition-colors hover:bg-orange-50"><ChevronLeft className="size-5" /></button>
+          <button type="button" onClick={() => ir(atual - 1)} aria-label="Comentários anteriores" className="grid size-11 place-items-center rounded-full border-2 border-gold-500 text-gold-600 transition-colors hover:bg-orange-50"><ChevronLeft className="size-5" /></button>
           <div className="flex gap-2">
-            {itens.map((_, i) => (
-              <button key={i} type="button" onClick={() => ir(i)} aria-label={`Ir para o comentário ${i + 1}`} aria-current={i === atual || undefined}
+            {Array.from({ length: paginas }, (_, i) => (
+              <button key={i} type="button" onClick={() => ir(i)} aria-label={`Ir para a página ${i + 1} de comentários`} aria-current={i === atual || undefined}
                 className={`h-2.5 rounded-full transition-all ${i === atual ? 'w-7 bg-gold-500' : 'w-2.5 bg-ink-300/60 hover:bg-ink-300'}`} />
             ))}
           </div>
-          <button type="button" onClick={() => ir(atual + 1)} aria-label="Próximo comentário" className="grid size-11 place-items-center rounded-full border-2 border-gold-500 text-gold-600 transition-colors hover:bg-orange-50"><ChevronRight className="size-5" /></button>
+          <button type="button" onClick={() => ir(atual + 1)} aria-label="Próximos comentários" className="grid size-11 place-items-center rounded-full border-2 border-gold-500 text-gold-600 transition-colors hover:bg-orange-50"><ChevronRight className="size-5" /></button>
         </div>
       )}
     </div>

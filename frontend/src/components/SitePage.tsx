@@ -4,7 +4,7 @@ import { brand } from '../content'
 import { Footer } from './Footer'
 import { Logo } from './Header'
 
-const pages = {
+export const pages = {
   '/sugestoes': {
     title: 'Sugestões',
     intro: 'Conte o que podemos melhorar no ERP Divino.',
