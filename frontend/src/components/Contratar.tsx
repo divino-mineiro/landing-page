@@ -8,7 +8,7 @@ const ERP_LOGIN = 'https://admin.divinoerp.com.br/login'
 
 /** Detalhe curto de cada plano na linha (usuários e ponto). */
 function detalhe(id: string, usuarios: string) {
-  const ponto: Record<string, string> = { profissional: '50 funcionários no ponto', max: 'ponto sem limite de funcionários' }
+  const ponto: Record<string, string> = { max: 'ponto sem limite de funcionários' }
   return [usuarios.replace(/^Até/, 'até'), ponto[id]].filter(Boolean).join(' · ')
 }
 
