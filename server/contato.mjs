@@ -4,13 +4,17 @@
 //
 // Variáveis (no serviço da landing no Railway):
 //   RESEND_API_KEY  chave do Resend (obrigatória para enviar)
-//   CONTACT_TO      quem recebe (padrão: contato@divinoerp.com.br)
+//   CONTACT_TO        quem recebe o que não tem destino próprio (padrão: contato@divinoerp.com.br)
+//   CONTACT_TO_VENDAS quem recebe demonstração, planos e o formulário das páginas de venda (/pro).
+//                     Sem ela, vai para CONTACT_TO. Pode ter mais de um, separados por vírgula.
 //   CONTACT_FROM    remetente num domínio verificado no Resend (padrão: ERP Divino <site@divinoerp.com.br>)
 import { createServer } from 'node:http'
 
 const PORT = Number(process.env.CONTACT_PORT || 3001)
 const KEY = (process.env.RESEND_API_KEY || '').trim()
-const TO = (process.env.CONTACT_TO || 'contato@divinoerp.com.br').trim()
+const lista = (v) => String(v || '').split(',').map((e) => e.trim()).filter(Boolean)
+const TO = lista(process.env.CONTACT_TO).length ? lista(process.env.CONTACT_TO) : ['contato@divinoerp.com.br']
+const TO_VENDAS = lista(process.env.CONTACT_TO_VENDAS).length ? lista(process.env.CONTACT_TO_VENDAS) : TO
 const FROM = (process.env.CONTACT_FROM || 'ERP Divino <site@divinoerp.com.br>').trim()
 
 const LIMITE_IP = 5 // envios por IP a cada hora
@@ -27,6 +31,13 @@ const ASSUNTOS = new Set([
   'Plano Customer (personalizado)',
   'Outro assunto',
 ])
+
+const VENDAS = new Set(['Quero uma demonstração', 'Plano Básico', 'Plano Profissional', 'Plano Max', 'Plano Customer (personalizado)'])
+
+/** Para quem vai cada formulário: página de venda e assuntos comerciais → vendas; o resto → contato. */
+export function destino(d) {
+  return d.origem || VENDAS.has(d.assunto) ? TO_VENDAS : TO
+}
 
 const limpa = (v, max) => String(v ?? '').replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim().slice(0, max)
 const umaLinha = (v, max) => limpa(v, max).replace(/[\r\n]+/g, ' ')
@@ -88,7 +99,7 @@ async function envia(d) {
     headers: { Authorization: `Bearer ${KEY}`, 'Content-Type': 'application/json' },
     body: JSON.stringify({
       from: FROM,
-      to: [TO],
+      to: destino(d),
       reply_to: d.email,
       subject: `[${d.origem ? `Venda ${d.origem}` : 'Site'}] ${d.assunto} — ${d.nome}${d.empresa ? ` (${d.empresa})` : ''}`,
       text: texto,
@@ -99,7 +110,7 @@ async function envia(d) {
   if (!r.ok) throw new Error(`Resend ${r.status}: ${(await r.text()).slice(0, 300)}`)
 }
 
-createServer(async (req, res) => {
+if (process.env.CONTACT_NO_LISTEN !== '1') createServer(async (req, res) => {
   if (req.url !== '/api/contato') return responde(res, 404, { ok: false })
   if (req.method !== 'POST') return responde(res, 405, { ok: false })
   if (!String(req.headers['content-type'] || '').includes('application/json')) return responde(res, 415, { ok: false })
