@@ -103,7 +103,7 @@ export function Chatbot() {
   useEffect(() => { lista.current?.scrollTo({ top: lista.current.scrollHeight, behavior: 'smooth' }) }, [msgs, digitando])
   useEffect(() => { if (aberto) window.setTimeout(() => campo.current?.focus(), 250) }, [aberto])
   useEffect(() => {
-    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setAberto(false) }
+    const esc = (e: KeyboardEvent) => { if (e.key !== 'Escape') return; setGrande((g) => { if (!g) setAberto(false); return false }) }
     window.addEventListener('keydown', esc)
     return () => window.removeEventListener('keydown', esc)
   }, [])
@@ -127,11 +127,10 @@ export function Chatbot() {
 
   return (
     <>
+      <div className={`chat-fundo ${aberto && grande ? 'aberto' : ''}`} aria-hidden onClick={() => setGrande(false)} />
       <div
-        role="dialog" aria-label="Assistente do ERP Divino" aria-hidden={!aberto}
-        className={`chat-janela fixed right-3 bottom-40 sm:bottom-24 z-[65] flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_30px_80px_-20px_rgba(6,20,40,.55)] ring-1 ring-ink-900/10 transition-[opacity,transform] duration-300 [transition-timing-function:cubic-bezier(.16,1,.3,1)] sm:right-5 ${
-          grande ? 'h-[min(760px,calc(100svh-8rem))] w-[min(640px,calc(100vw-1.5rem))]' : 'h-[min(560px,calc(100svh-8rem))] w-[min(400px,calc(100vw-1.5rem))]'
-        } ${aberto ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-4 opacity-0'}`}
+        role="dialog" aria-modal={grande || undefined} aria-label="Assistente do ERP Divino" aria-hidden={!aberto}
+        className={`chat-janela ${grande ? 'grande' : ''} flex flex-col overflow-hidden rounded-3xl bg-white shadow-[0_30px_80px_-20px_rgba(6,20,40,.55)] ring-1 ring-ink-900/10 ${aberto ? 'aberta' : 'pointer-events-none'}`}
       >
         <div className="flex items-center gap-3 bg-[linear-gradient(120deg,#0b2240,#13396d)] px-4 py-3.5 text-white">
           <span className="relative">
@@ -139,7 +138,7 @@ export function Chatbot() {
             <span className="absolute right-0 bottom-0 size-2.5 rounded-full bg-emerald-400 ring-2 ring-[#0b2240]" />
           </span>
           <div className="flex-1"><p className="font-bold leading-tight">Converse agora</p><p className="text-xs text-white/70">Assistente do ERP Divino</p></div>
-          <button type="button" onClick={() => setGrande((v) => !v)} className="hidden size-9 place-items-center rounded-full hover:bg-white/10 sm:grid" aria-label={grande ? 'Diminuir' : 'Aumentar'}>{grande ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}</button>
+          <button type="button" onClick={() => setGrande((v) => !v)} className="hidden size-9 place-items-center rounded-full hover:bg-white/10 sm:grid" aria-label={grande ? 'Diminuir' : 'Tela cheia'} title={grande ? 'Diminuir' : 'Tela cheia'}>{grande ? <Minimize2 className="size-4" /> : <Maximize2 className="size-4" />}</button>
           <button type="button" onClick={() => setAberto(false)} className="grid size-9 place-items-center rounded-full hover:bg-white/10" aria-label="Fechar"><X className="size-5" /></button>
         </div>
 
@@ -194,7 +193,7 @@ export function Chatbot() {
       </div>
 
       {balao && !aberto && (
-        <div className="chat-balao fixed right-5 bottom-40 sm:bottom-24 z-[64] w-60 rounded-2xl bg-white p-3.5 pr-8 text-[14px] text-ink-900 shadow-[0_18px_45px_-15px_rgba(14,31,58,.5)] ring-1 ring-ink-900/10 rise">
+        <div className="chat-balao fixed right-5 z-[64] w-60 rounded-2xl bg-white p-3.5 pr-8 text-[14px] text-ink-900 shadow-[0_18px_45px_-15px_rgba(14,31,58,.5)] ring-1 ring-ink-900/10 rise">
           <button type="button" onClick={() => setBalao(false)} className="absolute top-2 right-2 text-ink-500 hover:text-ink-900" aria-label="Fechar aviso"><X className="size-4" /></button>
           <button type="button" className="text-left" onClick={() => { setAberto(true); setBalao(false) }}>Ficou com dúvida? <b className="text-gold-600">Fale com o assistente.</b></button>
         </div>
@@ -202,7 +201,7 @@ export function Chatbot() {
 
       <button
         type="button" onClick={() => { setAberto((v) => !v); setBalao(false) }} aria-label={aberto ? 'Fechar o assistente' : 'Abrir o assistente'} aria-expanded={aberto}
-        className="chat-fab fixed right-4 bottom-[5.25rem] z-[66] grid size-16 place-items-center rounded-full bg-gold-500 text-white shadow-[0_16px_40px_-10px_rgba(218,97,22,.8)] transition-[transform,bottom] duration-300 hover:scale-105 sm:right-5 sm:bottom-5"
+        className={`chat-fab ${aberto && grande ? 'escondido' : ''} fixed right-4 bottom-[5.25rem] z-[66] grid size-16 place-items-center rounded-full bg-gold-500 text-white shadow-[0_16px_40px_-10px_rgba(218,97,22,.8)] transition-[transform,bottom] duration-300 hover:scale-105 sm:right-5 sm:bottom-5`}
       >
         {aberto ? <X className="size-7" /> : <img src="/divino-assistente-laranja.png" alt="" width="44" height="44" className="size-11 rounded-full bg-white object-contain p-0.5" />}
       </button>
