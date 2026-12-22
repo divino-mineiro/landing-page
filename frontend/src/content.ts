@@ -344,8 +344,16 @@ export const comparaGrupos: GrupoCompara[] = [
       { item: '1º mês com desconto', v: [false, 'R$ 47', false, false] },
       { item: 'Plano anual (paga 10 meses, usa 12)', v: ['R$ 970', 'R$ 1.970', 'R$ 2.970', 'Só mensal'] },
       { item: 'Teste grátis', v: [false, false, '7 dias', false] },
-      { item: 'Usuários inclusos', v: ['5', '15', '25', `${USUARIOS_GRATIS} grátis`] },
-      { item: 'Mais usuários', v: ['R$ 30/mês cada', 'R$ 25/mês cada', 'R$ 20/mês cada', 'Pacote até 25 (R$ 79) ou até 50 (R$ 149)'] },
+    ],
+  },
+  {
+    titulo: 'Usuários',
+    linhas: [
+      { item: 'Usuários inclusos no plano', v: ['5', '15', '25', `${USUARIOS_GRATIS} grátis`] },
+      { item: 'Usuário extra', v: ['R$ 30/mês cada', 'R$ 25/mês cada', 'R$ 20/mês cada', false] },
+      { item: 'Pacote de usuários', v: [false, false, false, 'Até 25 (+R$ 79/mês) ou até 50 (+R$ 149/mês)'] },
+      { item: 'Cadastro de usuários e convites por e-mail', v: [true, true, true, 'Incluso'] },
+      aba('Grupos e perfis (quem vê e edita o quê)', 'GRUPOS', true, true, true),
     ],
   },
   {
@@ -403,7 +411,6 @@ export const comparaGrupos: GrupoCompara[] = [
   {
     titulo: 'Gestão do sistema',
     linhas: [
-      aba('Grupos e perfis (quem vê e edita o quê)', 'GRUPOS', true, true, true),
       aba('Configurações', 'CONFIGURACOES', true, true, true),
       aba('Assistente virtual', 'ASSISTENTE', false, true, true),
       aba('Auditoria (quem fez o quê e quando)', 'AUDITORIA', false, false, true),
