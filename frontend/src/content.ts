@@ -316,7 +316,7 @@ export const planos: Plano[] = [
     cta: 'Contratar o Max',
   },
   {
-    id: 'customer', nome: 'Customer', preco: null, usuarios: 'Usuários sob medida', extra: null,
+    id: 'customer', nome: 'Customer', preco: null, usuarios: '5 usuários grátis', extra: 'Pacotes de 25 ou 50 usuários',
     descricao: 'Personalizado para o seu negócio.',
     personalizado: 'Todas as funções são editáveis: o seu plano pode ter menos ou mais do que os outros. Você escolhe só o que a sua empresa usa, e o preço acompanha.',
     inclui: [],

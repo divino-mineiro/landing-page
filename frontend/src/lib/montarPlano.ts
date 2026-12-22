@@ -58,7 +58,8 @@ export const grupos: Grupo[] = [
     titulo: 'Gestão do sistema',
     funcoes: [
       { codigo: 'RELATORIOS', nome: 'Relatórios', texto: 'Relatórios das áreas que você usa', preco: 7 },
-      { codigo: 'USUARIOS', nome: 'Usuários', texto: 'Quem entra no sistema', preco: 3 },
+      { codigo: 'USUARIOS_25', nome: 'Até 25 usuários', texto: 'Mais 20 usuários além dos 5 grátis', preco: 79 },
+      { codigo: 'USUARIOS_50', nome: 'Até 50 usuários', texto: 'Mais 45 usuários além dos 5 grátis', preco: 149 },
       { codigo: 'GRUPOS', nome: 'Grupos e perfis', texto: 'O que cada pessoa pode ver e editar', preco: 4 },
       { codigo: 'AUDITORIA', nome: 'Auditoria', texto: 'Histórico de quem fez o quê', preco: 22 },
       { codigo: 'CONFIGURACOES', nome: 'Configurações', texto: 'Dados e ajustes da empresa', preco: 3 },
@@ -80,11 +81,18 @@ export const exclusivos: Funcao[] = [
 
 export const funcoes = grupos.flatMap((g) => g.funcoes)
 
-/** Valor fixo do Customer por mês (acesso, segurança e backup). */
+/** Todo Customer já vem com 5 usuários grátis e a aba Usuários. Pacotes (escolhe um): até 25 ou até 50 usuários. */
+export const USUARIOS_GRATIS = 5
+export const PACOTES_USUARIOS = ['USUARIOS_25', 'USUARIOS_50']
+export const ehPacote = (codigo: string) => PACOTES_USUARIOS.includes(codigo)
+/** Funções do sistema (sem os pacotes de usuários): é o que conta em "N funções" e em "Marcar todas". */
+export const funcoesSistema = funcoes.filter((f) => !ehPacote(f.codigo))
+
+/** Valor fixo do Customer por mês (acesso, segurança, backup e 5 usuários). */
 export const BASE_MENSAL = 35
 
-export type Peso = 'Leve' | 'Médio' | 'Pesado' | 'Exclusivo'
-export const pesoDe = (f: Funcao): Peso => (f.codigo.startsWith('VIP_') ? 'Exclusivo' : f.preco <= 5 ? 'Leve' : f.preco <= 15 ? 'Médio' : 'Pesado')
+export type Peso = 'Leve' | 'Médio' | 'Pesado' | 'Exclusivo' | 'Usuários'
+export const pesoDe = (f: Funcao): Peso => (ehPacote(f.codigo) ? 'Usuários' : f.codigo.startsWith('VIP_') ? 'Exclusivo' : f.preco <= 5 ? 'Leve' : f.preco <= 15 ? 'Médio' : 'Pesado')
 
 /** Totais do plano montado: por mês (base + funções + exclusivos mensais) e uma vez só. */
 export function totais(escolhidas: Funcao[]) {
@@ -106,9 +114,10 @@ export function lerPlano(): string[] | null {
   try {
     const v: unknown = JSON.parse(localStorage.getItem(CHAVE) ?? 'null')
     if (!Array.isArray(v)) return null
-    const funcoesSalvas = TODAS.filter((c) => v.includes(c))
+    const funcoesSalvas = TODAS.filter((c) => v.includes(c) && !ehPacote(c))
     if (!funcoesSalvas.length) return null
-    return [...funcoesSalvas, ...exclusivos.map((e) => e.codigo).filter((c) => v.includes(c))]
+    const pacote = PACOTES_USUARIOS.find((c) => v.includes(c))
+    return [...funcoesSalvas, ...(pacote ? [pacote] : []), ...exclusivos.map((e) => e.codigo).filter((c) => v.includes(c))]
   } catch {
     return null
   }

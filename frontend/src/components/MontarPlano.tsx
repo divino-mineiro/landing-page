@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, CheckCircle2, Crown, CreditCard, Pencil, Save, Send } from 'lucide-react'
-import { BASE_MENSAL, etiquetaPreco, exclusivos, funcoes, grupos, lerPlano, pesoDe, reais, salvarPlano, totais, type Funcao } from '../lib/montarPlano'
+import { Check, CheckCircle2, Crown, CreditCard, Pencil, Save, Send, Users } from 'lucide-react'
+import { BASE_MENSAL, ehPacote, etiquetaPreco, exclusivos, funcoes, funcoesSistema, grupos, lerPlano, pesoDe, reais, salvarPlano, totais, USUARIOS_GRATIS, type Funcao } from '../lib/montarPlano'
 import { ContatoForm } from './ContatoForm'
 
 const ERP_LOGIN = 'https://admin.divinoerp.com.br/login'
@@ -12,8 +12,8 @@ const contagem = (n: number) => (n === 1 ? '1 função' : `${n} funções`)
 /** Selo do peso da função: Leve, Médio, Pesado ou Exclusivo (barrinhas como sinal de celular). */
 function Peso({ f }: { f: Funcao }) {
   const peso = pesoDe(f)
-  const n = { Leve: 1, Médio: 2, Pesado: 3, Exclusivo: 3 }[peso]
-  const cor = peso === 'Exclusivo' ? 'bg-[#f2c94c]' : peso === 'Pesado' ? 'bg-[#ff7a18]' : peso === 'Médio' ? 'bg-[#ffb366]' : 'bg-[#7ee2a8]'
+  const n = { Leve: 1, Médio: 2, Pesado: 3, Exclusivo: 3, Usuários: 2 }[peso]
+  const cor = peso === 'Usuários' ? 'bg-[#7cb8ff]' : peso === 'Exclusivo' ? 'bg-[#f2c94c]' : peso === 'Pesado' ? 'bg-[#ff7a18]' : peso === 'Médio' ? 'bg-[#ffb366]' : 'bg-[#7ee2a8]'
   return (
     <span className="flex items-center gap-1.5 text-[11px] font-semibold text-[#a9b8d1]" title={`Peso: ${peso}`}>
       <span aria-hidden className="flex items-end gap-[2px]">
@@ -61,17 +61,19 @@ export function MontarPlano() {
   const resumo = useRef<HTMLElement>(null)
   const formulario = useRef<HTMLDivElement>(null)
 
-  const lista = funcoes.filter((f) => marcadas.includes(f.codigo))
+  const lista = funcoesSistema.filter((f) => marcadas.includes(f.codigo))
+  const pacote = funcoes.find((f) => ehPacote(f.codigo) && marcadas.includes(f.codigo))
   const extras = exclusivos.filter((f) => marcadas.includes(f.codigo))
   const total = lista.length
-  const conta = totais([...lista, ...extras])
+  const conta = totais([...lista, ...extras, ...(pacote ? [pacote] : [])])
   // Marca ou limpa só as funções: os exclusivos escolhidos continuam.
-  const todas = total === funcoes.length
-  const marcarTodas = () => setMarcadas([...(todas ? [] : funcoes.map((f) => f.codigo)), ...extras.map((f) => f.codigo)])
-  const trocar = (codigo: string) => setMarcadas((m) => (m.includes(codigo) ? m.filter((c) => c !== codigo) : [...m, codigo]))
+  const todas = total === funcoesSistema.length
+  const marcarTodas = () => setMarcadas([...(todas ? [] : funcoesSistema.map((f) => f.codigo)), ...extras.map((f) => f.codigo), ...(pacote ? [pacote.codigo] : [])])
+  // Pacotes de usuários: escolhe um (marcar o de 50 desmarca o de 25 e vice-versa).
+  const trocar = (codigo: string) => setMarcadas((m) => (m.includes(codigo) ? m.filter((c) => c !== codigo) : [...m.filter((c) => !(ehPacote(codigo) && ehPacote(c))), codigo]))
 
   function salvar() {
-    const codigos = [...lista, ...extras].map((f) => f.codigo)
+    const codigos = [...lista, ...(pacote ? [pacote] : []), ...extras].map((f) => f.codigo)
     setGuardado(salvarPlano(codigos))
     setSalvo(codigos)
     setEditando(false)
@@ -100,6 +102,7 @@ export function MontarPlano() {
         <div className="mx-auto mt-8 max-w-2xl text-center">
           <h1 className="text-[clamp(1.9rem,4.6vw,2.9rem)] font-extrabold leading-tight tracking-tight">Monte o plano do <span className="whitespace-nowrap text-[#ff7a18]">seu jeito</span></h1>
           <p className="mt-3 text-[#a9b8d1]">Marque o que a sua empresa usa e desmarque o que não precisa. Depois é só salvar, e dá para alterar quando quiser.</p>
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-semibold text-[#cfe3ff]"><Users className="size-4 text-[#7cb8ff]" /> Todo plano Customer já vem com {USUARIOS_GRATIS} usuários grátis</p>
         </div>
 
         <div className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-[1fr_340px] lg:items-start">
@@ -122,8 +125,22 @@ export function MontarPlano() {
               {grupos.map((g) => (
                 <fieldset key={g.titulo}>
                   <legend className="text-lg font-extrabold">{g.titulo}</legend>
+                  {g.funcoes.some((f) => ehPacote(f.codigo)) && <p className="mt-1 text-sm text-[#a9b8d1]">A aba Usuários e {USUARIOS_GRATIS} usuários já vêm grátis. Precisa de mais gente? Escolha um pacote de 25 ou de 50.</p>}
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                    {g.funcoes.map((f) => <Caixa key={f.codigo} f={f} marcada={marcadas.includes(f.codigo)} travada={!editando} onChange={() => trocar(f.codigo)} />)}
+                    {g.funcoes.map((f) => {
+                      // Pacotes de usuários no lugar da antiga "Usuários": 25 em cima, 50 logo abaixo, ocupando duas linhas
+                      // (assim "Grupos e perfis" sobe para o lado do 50 e não fica buraco).
+                      if (f.codigo === 'USUARIOS_50') return null
+                      if (f.codigo === 'USUARIOS_25') {
+                        const pacotes = g.funcoes.filter((x) => ehPacote(x.codigo))
+                        return (
+                          <div key="pacotes" className="grid gap-3 sm:row-span-2">
+                            {pacotes.map((x) => <Caixa key={x.codigo} f={x} marcada={marcadas.includes(x.codigo)} travada={!editando} onChange={() => trocar(x.codigo)} />)}
+                          </div>
+                        )
+                      }
+                      return <Caixa key={f.codigo} f={f} marcada={marcadas.includes(f.codigo)} travada={!editando} onChange={() => trocar(f.codigo)} />
+                    })}
                   </div>
                 </fieldset>
               ))}
@@ -136,7 +153,7 @@ export function MontarPlano() {
             <div className="relative rounded-[26px] border border-white/15 bg-[#0a2440] p-6">
               {!editando && <p role="status" className="mb-3 flex items-center gap-2 text-sm font-bold text-[#7ee2a8]"><CheckCircle2 className="size-5" /> Plano salvo</p>}
               <h2 className="text-2xl font-extrabold tracking-tight">Seu plano</h2>
-              <p className="mt-1 text-[15px] text-[#a9b8d1]">{total ? `${contagem(total)} de ${funcoes.length}` : 'Marque pelo menos uma função do sistema.'}</p>
+              <p className="mt-1 text-[15px] text-[#a9b8d1]">{total ? `${contagem(total)} de ${funcoesSistema.length}` : 'Marque pelo menos uma função do sistema.'}</p>
               {extras.length > 0 && (
                 <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
                   {extras.map((f) => (
@@ -152,8 +169,14 @@ export function MontarPlano() {
                 </ul>
               )}
               {total > 0 && (
+                <p className="mt-4 flex gap-2.5 border-t border-white/10 pt-4 text-[14.5px] leading-snug text-[#cfe3ff]">
+                  <Users className="mt-0.5 size-4 flex-none text-[#7cb8ff]" /> <span className="flex-1">{pacote ? pacote.nome : `${USUARIOS_GRATIS} usuários`}</span>
+                  <span className="whitespace-nowrap text-[13px]">{pacote ? `R$ ${pacote.preco}` : 'grátis'}</span>
+                </p>
+              )}
+              {total > 0 && (
                 <div className="mt-5 border-t border-white/10 pt-4">
-                  <p className="flex justify-between gap-3 text-[13px] text-[#a9b8d1]"><span>Base (acesso, segurança e backup)</span><span className="whitespace-nowrap">R$ {BASE_MENSAL}/mês</span></p>
+                  <p className="flex justify-between gap-3 text-[13px] text-[#a9b8d1]"><span>Base (acesso, segurança, backup e {USUARIOS_GRATIS} usuários)</span><span className="whitespace-nowrap">R$ {BASE_MENSAL}/mês</span></p>
                   <p className="mt-3 text-[13px] font-bold uppercase tracking-wide text-[#a9b8d1]">Total por mês</p>
                   <p className="font-extrabold leading-none tracking-tight"><span className="align-top text-lg">R$ </span><span className="text-[2.4rem]">{reais(conta.mensal)}</span></p>
                   {conta.unico > 0 && <p className="mt-2 text-[14px] font-semibold text-[#f2c94c]">+ R$ {reais(conta.unico)} uma vez (implantação)</p>}
@@ -169,7 +192,7 @@ export function MontarPlano() {
                   </>
                 ) : (
                   <>
-                    <a href={`/checkout?plano=customer&funcoes=${[...lista, ...extras].map((f) => f.codigo).join(',')}`} className={`${BOTAO} ${LARANJA}`}>
+                    <a href={`/checkout?plano=customer&funcoes=${[...lista, ...(pacote ? [pacote] : []), ...extras].map((f) => f.codigo).join(',')}`} className={`${BOTAO} ${LARANJA}`}>
                       <CreditCard className="size-4" /> Contratar por R$ {reais(conta.mensal)}/mês
                     </a>
                     {!enviar && <button type="button" onClick={abrirEnvio} className={`${BOTAO} ${DISCRETO}`}><Send className="size-4" /> Tirar dúvidas com a equipe</button>}
@@ -190,7 +213,7 @@ export function MontarPlano() {
               botao="Enviar meu plano"
               assuntoFixo="Plano Customer (personalizado)"
               origem="/montar-plano"
-              anexo={`Plano montado no site (${contagem(total)}):\n${lista.map((f) => `- ${f.nome} (R$ ${f.preco}/mês)`).join('\n')}${extras.length ? `\n\nExclusivos do Customer:\n${extras.map((f) => `- ${f.nome} (${etiquetaPreco(f)})`).join('\n')}` : ''}\n\nBase: R$ ${BASE_MENSAL}/mês\nTotal por mês: R$ ${reais(conta.mensal)}${conta.unico ? `\nUma vez: R$ ${reais(conta.unico)}` : ''}${conta.consulta ? '\nFunção sob medida: orçamento à parte' : ''}`}
+              anexo={`Plano montado no site (${contagem(total)}):\n${lista.map((f) => `- ${f.nome} (R$ ${f.preco}/mês)`).join('\n')}${extras.length ? `\n\nExclusivos do Customer:\n${extras.map((f) => `- ${f.nome} (${etiquetaPreco(f)})`).join('\n')}` : ''}\n\nUsuários: ${pacote ? `${pacote.nome} (R$ ${pacote.preco}/mês)` : `${USUARIOS_GRATIS} grátis`}\nBase: R$ ${BASE_MENSAL}/mês\nTotal por mês: R$ ${reais(conta.mensal)}${conta.unico ? `\nUma vez: R$ ${reais(conta.unico)}` : ''}${conta.consulta ? '\nFunção sob medida: orçamento à parte' : ''}`}
             />
           </div>
         )}
