@@ -22,7 +22,7 @@ const BOTAO: Record<string, string> = {
 /**
  * /contratar: para os botões "Contratar" que não dizem o plano.
  * Cards lado a lado (inspirado na página de planos do Mimo). Cada plano leva direto ao pagamento do Asaas;
- * o Max também tem os 7 dias grátis (/max/teste); o Customer é montado com a equipe (formulário).
+ * no Max o botão principal é o teste grátis de 7 dias (/max/teste); o Customer é montado com a equipe (formulário).
  */
 export function Contratar() {
   useEffect(() => { document.title = 'Contratar — ERP Divino' }, [])
@@ -41,7 +41,7 @@ export function Contratar() {
           <h1 className="text-[clamp(1.9rem,4.6vw,2.9rem)] font-extrabold leading-tight tracking-tight">Escolha o plano da sua <span className="text-[#ff7a18]">empresa</span></h1>
           <p className="mt-3 text-[#a9b8d1]">Pague com Pix, boleto ou cartão na página segura do Asaas. Depois do pagamento, chega um e-mail para você criar o acesso.</p>
           <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-semibold text-[#ffd9b8]">
-            <Sparkles className="size-4 text-[#f2c94c]" /> Profissional por R$ 47 no 1º mês
+            <Sparkles className="size-4 text-[#f2c94c]" /> Profissional por R$ 47 no 1º mês · Max com 7 dias grátis
           </p>
         </div>
 
@@ -82,15 +82,17 @@ export function Contratar() {
                   <p className="text-[13px] text-[#c9d5e8]">{p.promo ? `${minusculaInicial(p.usuarios)} · ` : ''}{p.extra && minusculaInicial(p.extra)}</p>
                 </div>
 
+                {/* No Max o botão principal é o teste grátis de 7 dias; contratar direto fica no link de baixo. */}
                 <a
-                  href={link}
-                  onClick={() => evento('begin_checkout', { currency: 'BRL', value: Number(valor), items: [{ item_name: p.nome }] })}
+                  href={p.id === 'max' ? '/max/teste' : link}
+                  onClick={() => p.id !== 'max' && evento('begin_checkout', { currency: 'BRL', value: Number(valor), items: [{ item_name: p.nome }] })}
                   className={`mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-2xl px-4 py-3 text-[15px] font-extrabold transition-transform active:scale-[0.98] ${BOTAO[p.id] ?? BOTAO.max}`}
                 >
-                  {p.promo ? `Começar por R$ ${p.promo}` : `Contratar o ${p.nome}`} <ArrowRight className="size-4" />
+                  {p.id === 'max' ? 'Começar teste grátis de 7 dias' : p.promo ? `Começar por R$ ${p.promo}` : `Contratar o ${p.nome}`} <ArrowRight className="size-4" />
                 </a>
                 {p.id === 'max' && (
-                  <a href="/max/teste" className="mt-2 text-center text-[13px] font-bold text-[#ff9b2f] hover:underline">ou teste 7 dias grátis</a>
+                  <a href={link} onClick={() => evento('begin_checkout', { currency: 'BRL', value: Number(valor), items: [{ item_name: p.nome }] })}
+                    className="mt-2 text-center text-[13px] font-bold text-[#ff9b2f] hover:underline">ou contratar direto, sem teste</a>
                 )}
 
                 <div className="mt-6 border-t border-white/10 pt-5">
