@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowRight, Check, Lock, Sparkles, Users } from 'lucide-react'
 import { planos } from '../content'
 import { linkCheckout } from '../lib/checkout'
@@ -9,6 +9,13 @@ const ERP_LOGIN = 'https://admin.divinoerp.com.br/login'
 /** Número de usuários do plano, para o selo no canto do card ("Até 15 usuários" → "15"). */
 /** "Até 5 usuários" → "até 5 usuários" (sem mexer no R$). */
 const minusculaInicial = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
+
+/**
+ * TESTE do plano anual: total por ano = 10 mensalidades (2 meses grátis). Customer não tem.
+ * Ainda não há cobrança anual na API/Asaas: no modo Anual o botão leva para o formulário de contato.
+ */
+const ANUAL: Record<string, number> = { basico: 970, profissional: 1970, max: 2970 }
+const reais = (v: number) => v.toLocaleString('pt-BR', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 })
 
 const numeroUsuarios = (u: string) => u.match(/\d+/)?.[0] ?? ''
 
@@ -28,6 +35,8 @@ export function Contratar() {
   useEffect(() => { document.title = 'Contratar — ERP Divino' }, [])
   const pagaveis = planos.filter((p) => linkCheckout(p.id))
   const customer = planos.find((p) => p.id === 'customer')
+  const [ciclo, setCiclo] = useState<'mensal' | 'anual'>('mensal')
+  const anual = ciclo === 'anual'
 
   return (
     <div className="min-h-svh overflow-x-hidden bg-[#00182b] bg-[radial-gradient(900px_520px_at_15%_-5%,rgba(255,122,24,.18),transparent_60%),radial-gradient(900px_600px_at_95%_10%,rgba(59,91,219,.22),transparent_60%)] text-[#f7f9fc]">
@@ -41,8 +50,17 @@ export function Contratar() {
           <h1 className="text-[clamp(1.9rem,4.6vw,2.9rem)] font-extrabold leading-tight tracking-tight">Escolha o plano da sua <span className="text-[#ff7a18]">empresa</span></h1>
           <p className="mt-3 text-[#a9b8d1]">Pague com Pix, boleto ou cartão na página segura do Asaas. Depois do pagamento, chega um e-mail para você criar o acesso.</p>
           <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-semibold text-[#ffd9b8]">
-            <Sparkles className="size-4 text-[#f2c94c]" /> Profissional por R$ 47 no 1º mês · Max com 7 dias grátis
+            <Sparkles className="size-4 text-[#f2c94c]" /> {anual ? 'No anual você paga 10 meses e leva 12' : 'Profissional por R$ 47 no 1º mês · Max com 7 dias grátis'}
           </p>
+          <div className="mx-auto mt-6 flex w-fit rounded-full border border-white/15 bg-white/[0.04] p-1.5" role="tablist" aria-label="Forma de cobrança">
+            {(['mensal', 'anual'] as const).map((c) => (
+              <button key={c} type="button" role="tab" aria-selected={ciclo === c} onClick={() => setCiclo(c)}
+                className={`flex items-center gap-2 rounded-full px-7 py-2.5 text-[15px] font-bold transition-colors ${ciclo === c ? 'bg-[linear-gradient(90deg,#ff7a18,#ff9b2f)] text-white shadow-[0_8px_20px_-10px_rgba(255,122,24,.9)]' : 'text-[#c9d5e8] hover:text-white'}`}>
+                {c === 'mensal' ? 'Mensal' : 'Anual'}
+                {c === 'anual' && <span className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${ciclo === c ? 'bg-white/25 text-white' : 'bg-[#f2c94c] text-[#2b1f00]'}`}>2 meses grátis</span>}
+              </button>
+            ))}
+          </div>
         </div>
 
         <div className="relative mt-24 grid gap-6 md:mt-28 md:grid-cols-3 md:items-stretch">
@@ -55,6 +73,7 @@ export function Contratar() {
           {pagaveis.map((p) => {
             const link = linkCheckout(p.id)!
             const valor = p.promo ?? p.preco
+            const totalAno = ANUAL[p.id]
             const destaque = p.destaque
             return (
               <article
@@ -76,19 +95,27 @@ export function Contratar() {
                 </div>
                 <p className="mt-2 min-h-[3rem] text-[15px] leading-relaxed text-[#a9b8d1]">{p.descricao}</p>
 
+                {anual ? (
+                <div className="mt-5">
+                  <p className="font-extrabold leading-none tracking-tight"><span className="align-top text-lg">R$ </span><span className="text-[2.6rem]">{reais(totalAno / 12)}</span><span className="ml-1 text-base font-semibold text-[#a9b8d1]">/mês</span></p>
+                  <p className="mt-1.5 text-[13px] text-[#c9d5e8]"><b>R$ {reais(totalAno)} por ano</b> · <s className="opacity-70">R$ {reais(Number(p.preco) * 12)}</s></p>
+                  <p className="text-[13px] text-[#c9d5e8]">{minusculaInicial(p.usuarios)}{p.extra && ` · ${minusculaInicial(p.extra)}`}</p>
+                </div>
+                ) : (
                 <div className="mt-5">
                   <p className="font-extrabold leading-none tracking-tight"><span className="align-top text-lg">R$ </span><span className="text-[2.6rem]">{valor}</span>{!p.promo && <span className="ml-1 text-base font-semibold text-[#a9b8d1]">/mês</span>}</p>
                   <p className="mt-1.5 text-[13px] text-[#c9d5e8]">{p.promo ? <>no 1º mês · depois <b>R$ {p.preco}/mês</b></> : minusculaInicial(p.usuarios)}</p>
                   <p className="text-[13px] text-[#c9d5e8]">{p.promo ? `${minusculaInicial(p.usuarios)} · ` : ''}{p.extra && minusculaInicial(p.extra)}</p>
                 </div>
+                )}
 
                 {/* No Max o botão é o teste grátis de 7 dias (/max/teste). */}
                 <a
-                  href={p.id === 'max' ? '/max/teste' : link}
-                  onClick={() => p.id !== 'max' && evento('begin_checkout', { currency: 'BRL', value: Number(valor), items: [{ item_name: p.nome }] })}
+                  href={anual ? '/#contato' : p.id === 'max' ? '/max/teste' : link}
+                  onClick={() => !anual && p.id !== 'max' && evento('begin_checkout', { currency: 'BRL', value: Number(valor), items: [{ item_name: p.nome }] })}
                   className={`mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-2xl px-4 py-3 text-[15px] font-extrabold transition-transform active:scale-[0.98] ${BOTAO[p.id] ?? BOTAO.max}`}
                 >
-                  {p.id === 'max' ? 'Começar teste grátis de 7 dias' : p.promo ? `Começar por R$ ${p.promo}` : `Contratar o ${p.nome}`} <ArrowRight className="size-4" />
+                  {anual ? `Assinar o ${p.nome} anual` : p.id === 'max' ? 'Começar teste grátis de 7 dias' : p.promo ? `Começar por R$ ${p.promo}` : `Contratar o ${p.nome}`} <ArrowRight className="size-4" />
                 </a>
 
                 <div className="mt-6 border-t border-white/10 pt-5">
