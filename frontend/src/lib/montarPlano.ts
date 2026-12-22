@@ -13,9 +13,9 @@ export const grupos: Grupo[] = [
   {
     titulo: 'Dia a dia da empresa',
     funcoes: [
-      { codigo: 'DASHBOARD', nome: 'Visão geral', texto: 'Painel inicial com gráficos', preco: 6 },
+      { codigo: 'DASHBOARD', nome: 'Visão geral', texto: 'Painel inicial com gráficos', preco: 5 },
       { codigo: 'MURAL', nome: 'Mural', texto: 'Recados para a equipe', preco: 3 },
-      { codigo: 'TAREFAS', nome: 'Tarefas', texto: 'Tickets do pendente ao finalizado', preco: 15 },
+      { codigo: 'TAREFAS', nome: 'Tarefas', texto: 'Tickets do pendente ao finalizado', preco: 14 },
       { codigo: 'AGENDA', nome: 'Agenda', texto: 'Tarefas que se repetem sozinhas', preco: 8 },
       { codigo: 'ZONA_TAREFAS', nome: 'Zona de tarefas', texto: 'Tarefas abertas para a equipe aceitar', preco: 8 },
       { codigo: 'RANKING', nome: 'Ranking', texto: 'Pontos da equipe pelas tarefas', preco: 6 },
@@ -24,7 +24,7 @@ export const grupos: Grupo[] = [
   {
     titulo: 'Equipe',
     funcoes: [
-      { codigo: 'PONTO', nome: 'Ponto', texto: 'Registro de ponto com o rosto', preco: 40 },
+      { codigo: 'PONTO', nome: 'Ponto', texto: 'Registro de ponto com o rosto', preco: 38 },
       { codigo: 'COLABORADORES', nome: 'Colaboradores', texto: 'A equipe e as tarefas de cada um', preco: 8 },
       { codigo: 'CALENDARIO_ESCALA', nome: 'Calendário de escala', texto: 'Folgas, feriados e banco de horas', preco: 10 },
       { codigo: 'MOTOBOYS', nome: 'Motoboys', texto: 'Jornadas e fechamento da semana', preco: 12 },
@@ -34,12 +34,12 @@ export const grupos: Grupo[] = [
   {
     titulo: 'Compras e estoque',
     funcoes: [
-      { codigo: 'FORNECEDORES', nome: 'Fornecedores', texto: 'Fornecedores e seus produtos', preco: 8 },
+      { codigo: 'FORNECEDORES', nome: 'Fornecedores', texto: 'Fornecedores e seus produtos', preco: 7 },
       { codigo: 'PRESTADORES_SERVICOS', nome: 'Prestadores de serviços', texto: 'Cadastro de prestadores', preco: 3 },
-      { codigo: 'SOLICITACOES', nome: 'Solicitações e compras', texto: 'Pedidos com aprovação', preco: 8 },
-      { codigo: 'CMV', nome: 'CMV', texto: 'Custo e preço das mercadorias', preco: 15 },
+      { codigo: 'SOLICITACOES', nome: 'Solicitações e compras', texto: 'Pedidos com aprovação', preco: 7 },
+      { codigo: 'CMV', nome: 'CMV', texto: 'Custo e preço das mercadorias', preco: 12 },
       { codigo: 'MARCAS', nome: 'Marcas', texto: 'Marcas dos produtos', preco: 3 },
-      { codigo: 'ESTOQUE', nome: 'Estoque', texto: 'Saldo dos produtos', preco: 12 },
+      { codigo: 'ESTOQUE', nome: 'Estoque', texto: 'Saldo dos produtos', preco: 11 },
       { codigo: 'INVENTARIO', nome: 'Inventário', texto: 'Contagens de estoque', preco: 10 },
       { codigo: 'FICHA_TECNICA', nome: 'Ficha técnica', texto: 'Fichas de preparo com anexos', preco: 10 },
     ],
@@ -47,22 +47,22 @@ export const grupos: Grupo[] = [
   {
     titulo: 'Contas e financeiro',
     funcoes: [
-      { codigo: 'CONTAS', nome: 'Boletos', texto: 'Contas a pagar, com leitura por foto', preco: 12 },
+      { codigo: 'CONTAS', nome: 'Boletos', texto: 'Contas a pagar, com leitura por foto', preco: 10 },
       { codigo: 'PIX', nome: 'PIX', texto: 'Controle dos pagamentos via PIX', preco: 6 },
       { codigo: 'DESPESAS_FIXAS', nome: 'Despesas fixas', texto: 'Contas que se repetem', preco: 3 },
-      { codigo: 'FINANCEIRO', nome: 'Financeiro e DRE', texto: 'Extratos e resultado do mês', preco: 35 },
+      { codigo: 'FINANCEIRO', nome: 'Financeiro e DRE', texto: 'Extratos e resultado do mês', preco: 32 },
       { codigo: 'USO_PESSOAL', nome: 'Uso pessoal', texto: 'Receitas e despesas pessoais', preco: 6 },
     ],
   },
   {
     titulo: 'Gestão do sistema',
     funcoes: [
-      { codigo: 'RELATORIOS', nome: 'Relatórios', texto: 'Relatórios das áreas que você usa', preco: 8 },
+      { codigo: 'RELATORIOS', nome: 'Relatórios', texto: 'Relatórios das áreas que você usa', preco: 7 },
       { codigo: 'USUARIOS', nome: 'Usuários', texto: 'Quem entra no sistema', preco: 3 },
       { codigo: 'GRUPOS', nome: 'Grupos e perfis', texto: 'O que cada pessoa pode ver e editar', preco: 4 },
-      { codigo: 'AUDITORIA', nome: 'Auditoria', texto: 'Histórico de quem fez o quê', preco: 25 },
+      { codigo: 'AUDITORIA', nome: 'Auditoria', texto: 'Histórico de quem fez o quê', preco: 22 },
       { codigo: 'CONFIGURACOES', nome: 'Configurações', texto: 'Dados e ajustes da empresa', preco: 3 },
-      { codigo: 'ASSISTENTE', nome: 'Chatbot (assistente)', texto: 'Ajuda guiada dentro do sistema', preco: 12 },
+      { codigo: 'ASSISTENTE', nome: 'Chatbot (assistente)', texto: 'Ajuda guiada dentro do sistema', preco: 10 },
     ],
   },
 ]
@@ -81,7 +81,7 @@ export const exclusivos: Funcao[] = [
 export const funcoes = grupos.flatMap((g) => g.funcoes)
 
 /** TESTE: valor fixo do Customer por mês (acesso, segurança, backup e até 5 usuários). */
-export const BASE_MENSAL = 39
+export const BASE_MENSAL = 35
 
 export type Peso = 'Leve' | 'Médio' | 'Pesado' | 'Exclusivo'
 export const pesoDe = (f: Funcao): Peso => (f.codigo.startsWith('VIP_') ? 'Exclusivo' : f.preco <= 5 ? 'Leve' : f.preco <= 15 ? 'Médio' : 'Pesado')
