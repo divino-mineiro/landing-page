@@ -1,3 +1,4 @@
+import { TesteMax } from './vendas/TesteMax'
 import { SitePage, isSitePage } from './components/SitePage'
 import { Footer } from './components/Footer'
 import { Header } from './components/Header'
@@ -33,6 +34,7 @@ function Pagina() {
   if (path === '/contratar') return <Contratar />
   // Landings de venda: página fechada, sem o menu do site institucional.
   if (path === '/pro' || path === '/profissional') return <VendaPro />
+  if (path === '/max/teste') return <TesteMax />
   if (path === '/max') return <VendaMax />
   if (path === '/basico') return <VendaBasico />
   return (

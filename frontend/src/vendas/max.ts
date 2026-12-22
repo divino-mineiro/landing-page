@@ -122,12 +122,13 @@ export const comparacao = {
 }
 
 export const passos = [
-  { titulo: 'Clique em comprar', texto: `Pague R$ ${oferta.preco} do 1º mês no ambiente seguro de pagamento. Leva poucos minutos.` },
-  { titulo: 'Receba o seu acesso', texto: 'Assim que o pagamento é confirmado, o acesso ao sistema chega no seu e-mail.' },
+  { titulo: 'Comece o teste grátis', texto: `Cadastre a empresa e o cartão. Nada é cobrado nos 7 primeiros dias; a mensalidade de R$ ${oferta.preco} cai no 8º dia.` },
+  { titulo: 'Receba o seu acesso', texto: 'O convite para criar a sua conta chega no seu e-mail na hora, com o Max completo liberado.' },
   { titulo: 'Implantação com a gente', texto: 'A nossa equipe acompanha a implantação: cadastros, tablets do ponto e a equipe usando.' },
 ]
 
 export const duvidas = [
+  { q: 'Como funciona o teste grátis?', a: `São 7 dias com tudo do Max liberado. O cartão é validado no cadastro e a primeira mensalidade de R$ ${oferta.preco} só é cobrada no 8º dia. Para cancelar antes disso, fale com a gente e nada é cobrado. É um teste por empresa (CPF/CNPJ) e por e-mail.` },
   { q: 'Quanto custa?', a: `R$ ${oferta.preco} por mês, com ${max.usuarios.toLowerCase()}. Cada usuário a mais custa R$ 20 por mês.` },
   { q: 'Quantos tablets de ponto posso usar?', a: 'Até 5 tablets com o terminal de ponto facial, e sem limite de funcionários no ponto.' },
   { q: 'O que é o DRE?', a: 'É o resumo do mês: quanto entrou, quanto foi gasto em compras e despesas e qual foi o resultado. Ele é gerencial, feito com o que você lança no sistema, e não substitui a contabilidade oficial.' },
