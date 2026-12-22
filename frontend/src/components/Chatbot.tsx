@@ -62,7 +62,7 @@ const respostas: Resposta[] = [
     titulo: 'Quanto custa?',
     chaves: ['custa', 'preco', 'valor', 'plano', 'mensalidade', 'pagar', 'quanto', 'promocao', 'barato', 'caro', 'basico', 'profissional', 'max', 'customer', 'tabela'],
     texto: `Os planos são mensais, sem fidelidade:\n${precos}\nNo plano anual você paga 10 mensalidades e usa 12 meses.`,
-    links: [{ rotulo: 'Comparar os planos', href: '#planos' }, { rotulo: 'Contratar agora', href: '/contratar' }],
+    links: [{ rotulo: 'Comparar os planos', href: '#planos' }, { rotulo: 'Contratar agora', href: '/contratar' }, { rotulo: 'Montar o meu plano', href: '/montar-plano' }],
   },
   {
     titulo: 'Tem plano anual?',
@@ -100,13 +100,13 @@ const respostas: Resposta[] = [
     titulo: 'Quantos usuários posso ter?',
     chaves: ['usuario', 'usuarios', 'pessoas', 'login', 'acessos', 'gente', 'extra', 'adicional', 'limite', 'quantos'],
     texto: `Cada plano já vem com usuários inclusos e você pode comprar mais dentro do sistema, na tela de Usuários:\n${extras}\nO Customer tem usuários sob medida.`,
-    links: [{ rotulo: 'Comparar os planos', href: '#planos' }],
+    links: [{ rotulo: 'Comparar os planos', href: '#planos' }, { rotulo: 'Montar o meu plano', href: '/montar-plano' }],
   },
   {
     titulo: 'Posso mudar de plano depois?',
     chaves: ['mudar', 'trocar', 'upgrade', 'subir', 'aumentar', 'migrar', 'outro plano', 'diminuir', 'downgrade'],
-    texto: 'Pode. Para subir de plano, é só pedir dentro do próprio sistema: o novo plano é cobrado no valor dele e as funções são liberadas assim que o pagamento confirma. Para descer de plano ou montar um Customer, fale com a equipe.',
-    links: [{ rotulo: 'Falar com a equipe', href: '#contato' }],
+    texto: 'Pode. Para subir de plano, é só pedir dentro do próprio sistema: o novo plano é cobrado no valor dele e as funções são liberadas assim que o pagamento confirma. Para descer de plano, fale com a equipe. Para ter só as funções que você usa, monte um plano Customer.',
+    links: [{ rotulo: 'Montar o meu plano', href: '/montar-plano' }, { rotulo: 'Falar com a equipe', href: '#contato' }],
   },
   {
     titulo: 'Meus dados ficam seguros?',
