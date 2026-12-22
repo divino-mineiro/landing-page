@@ -160,11 +160,11 @@ export function Checkout() {
           </a>
           <p className="mt-8 text-[15px] font-semibold text-white/70">Assinar ERP Divino {conteudo.nome}</p>
           <p className="mt-1 flex items-end gap-2">
-            <span className="lp-h text-[2.6rem] leading-none">{reais(hoje)}</span>
-            <span className="pb-1 text-sm leading-tight text-white/70">{ehCustomer ? (unicoCustomer > 0 ? <>no<br />1º mês</> : <>por<br />mês</>) : ciclo === 'anual' ? <>por<br />ano</> : temPromo ? <>no<br />1º mês</> : <>por<br />mês</>}</span>
+            <span className="lp-h text-[2.6rem] leading-none">{!ehCustomer && ciclo === 'anual' ? reais(anual / 12) : reais(hoje)}</span>
+            <span className="pb-1 text-sm leading-tight text-white/70">{ehCustomer ? (unicoCustomer > 0 ? <>no<br />1º mês</> : <>por<br />mês</>) : ciclo === 'anual' ? <>por<br />mês</> : temPromo ? <>no<br />1º mês</> : <>por<br />mês</>}</span>
           </p>
           <p className="mt-1.5 text-sm text-white/70">
-            {ehCustomer ? (unicoCustomer > 0 ? `depois ${reais(mensalCustomer)} por mês` : 'cobrado todo mês, sem fidelidade') : ciclo === 'anual' ? `${reais(anual / 12)} / mês cobrado anualmente` : temPromo ? `depois ${reais(mensal)} por mês` : 'cobrado todo mês, sem fidelidade'}
+            {ehCustomer ? (unicoCustomer > 0 ? `depois ${reais(mensalCustomer)} por mês` : 'cobrado todo mês, sem fidelidade') : ciclo === 'anual' ? <><b className="text-white">{reais(anual)} por ano</b>, cobrado de uma vez</> : temPromo ? `depois ${reais(mensal)} por mês` : 'cobrado todo mês, sem fidelidade'}
           </p>
 
           {!travado && !ehCustomer && (
