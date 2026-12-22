@@ -5,6 +5,8 @@
  */
 export const empresa = {
   razaoSocial: 'ZINID TECNOLOGIA DA INFORMACAO UNIPESSOAL LTDA',
+  /** Como aparece no rodapé (sem o "UNIPESSOAL"). Nos termos, na privacidade e no Jurídico vale a razão social completa. */
+  nomeRodape: 'ZINID TECNOLOGIA DA INFORMACAO LTDA',
   cnpj: '57.784.934/0001-89',
   endereco: 'Alameda Rio Negro, 503, Sala 2020',
   bairro: 'Alphaville Centro Industrial e Empresarial',
