@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { Check, CheckCircle2, Crown, CreditCard, Pencil, Save, Send, Users } from 'lucide-react'
 import { BASE_MENSAL, ehPacote, etiquetaPreco, exclusivos, funcoes, funcoesSistema, grupos, lerPlano, pesoDe, reais, salvarPlano, totais, USUARIOS_GRATIS, type Funcao } from '../lib/montarPlano'
 import { ContatoForm } from './ContatoForm'
+import { Footer } from './Footer'
 
 const ERP_LOGIN = 'https://admin.divinoerp.com.br/login'
 const LARANJA = 'bg-[linear-gradient(90deg,#ff7a18,#ff9b2f)] text-white shadow-[0_10px_24px_-10px_rgba(255,122,24,.8)] hover:brightness-105'
@@ -219,6 +220,8 @@ export function MontarPlano() {
         )}
 
       </div>
+
+      <div className={editando ? 'pb-[72px] lg:pb-0' : ''}><Footer /></div>
 
       {/* Celular: o botão de salvar acompanha a tela enquanto a pessoa marca. */}
       {editando && (

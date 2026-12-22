@@ -4,6 +4,7 @@ import { planos } from '../content'
 import { linkCheckout, linkCheckoutAnual } from '../lib/checkout'
 import { evento } from '../lib/consentimento'
 import { PlanoCustomer } from './PlanoCustomer'
+import { Footer } from './Footer'
 
 const ERP_LOGIN = 'https://admin.divinoerp.com.br/login'
 
@@ -137,29 +138,19 @@ export function Contratar() {
           })}
         </div>}
 
-        {!sobMedida && customer && (
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[26px] border border-white/15 bg-white/[0.03] p-6 md:p-7">
-            <div className="max-w-2xl">
-              <h2 className="text-xl font-extrabold">{customer.nome} <span className="ml-1 text-base font-semibold text-[#a9b8d1]">· sob consulta</span></h2>
-              <p className="mt-1 text-[15px] text-[#a9b8d1]">{customer.personalizado}</p>
-            </div>
-            <a href="/montar-plano" className="inline-flex items-center gap-1.5 rounded-2xl bg-white/10 px-5 py-3 text-[15px] font-extrabold text-white ring-1 ring-white/15 hover:bg-white/15">
-              {customer.cta} <ArrowRight className="size-4" />
-            </a>
-          </div>
-        )}
 
         <div className="mt-10 grid gap-4 text-[13px] leading-relaxed text-[#a9b8d1] md:grid-cols-3">
-          {(sobMedida ? ['Você marca as funções e os serviços exclusivos que quer.',
-            'Salva o seu plano e envia para a equipe com o seu nome e e-mail.',
-            'A equipe analisa o que você marcou e responde no seu e-mail.'] : ['Você escolhe o plano e vai direto para a página segura de pagamento do Asaas.',
+          {(sobMedida ? ['Você marca as funções, os usuários e os serviços exclusivos que quer.',
+            'Contrata o plano montado e paga com Pix, boleto ou cartão.',
+            'Chega um e-mail com o botão Criar minha conta: você cria a senha e já entra no sistema.'] : ['Você escolhe o plano e vai direto para a página segura de pagamento do Asaas.',
             'Preenche seus dados e paga com Pix, boleto ou cartão.',
             'Chega um e-mail com o botão Criar minha conta: você cria a senha e já entra no sistema.']).map((t, i) => (
             <p key={t} className="flex gap-3"><span className="grid size-7 flex-none place-items-center rounded-full bg-[#ff7a18]/15 text-sm font-extrabold text-[#ff9b2f]">{i + 1}</span>{t}</p>
           ))}
         </div>
-        {!sobMedida && <p className="mt-6 flex items-center justify-center gap-1.5 text-xs text-[#a9b8d1]"><Lock className="size-3.5" /> Pagamento processado pelo Asaas. Não guardamos dados de cartão.</p>}
+        <p className="mt-6 flex items-center justify-center gap-1.5 text-xs text-[#a9b8d1]"><Lock className="size-3.5" /> Pagamento processado pelo Asaas. Não guardamos dados de cartão.</p>
       </div>
+      <Footer />
     </div>
   )
 }
