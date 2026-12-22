@@ -126,14 +126,15 @@ export function MontarPlano() {
                 <fieldset key={g.titulo}>
                   <legend className="text-lg font-extrabold">{g.titulo}</legend>
                   {g.funcoes.some((f) => ehPacote(f.codigo)) && <p className="mt-1 text-sm text-[#a9b8d1]">A aba Usuários e {USUARIOS_GRATIS} usuários já vêm grátis. Precisa de mais gente? Escolha um pacote de 25 ou de 50.</p>}
-                  <div className="mt-3 grid items-start gap-3 sm:grid-cols-2">
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     {g.funcoes.map((f) => {
-                      // Pacotes de usuários no lugar da antiga "Usuários": 25 em cima, 50 logo abaixo, no mesmo espaço.
+                      // Pacotes de usuários no lugar da antiga "Usuários": 25 em cima, 50 logo abaixo, ocupando duas linhas
+                      // (assim "Grupos e perfis" sobe para o lado do 50 e não fica buraco).
                       if (f.codigo === 'USUARIOS_50') return null
                       if (f.codigo === 'USUARIOS_25') {
                         const pacotes = g.funcoes.filter((x) => ehPacote(x.codigo))
                         return (
-                          <div key="pacotes" className="grid gap-3">
+                          <div key="pacotes" className="grid gap-3 sm:row-span-2">
                             {pacotes.map((x) => <Caixa key={x.codigo} f={x} marcada={marcadas.includes(x.codigo)} travada={!editando} onChange={() => trocar(x.codigo)} />)}
                           </div>
                         )
