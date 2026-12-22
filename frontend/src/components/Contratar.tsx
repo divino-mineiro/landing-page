@@ -1,76 +1,133 @@
 import { useEffect } from 'react'
-import { ArrowRight, Lock } from 'lucide-react'
+import { ArrowRight, Check, Lock, Sparkles, Users } from 'lucide-react'
 import { planos } from '../content'
 import { linkCheckout } from '../lib/checkout'
 import { evento } from '../lib/consentimento'
 
 const ERP_LOGIN = 'https://admin.divinoerp.com.br/login'
 
-/** Detalhe curto de cada plano na linha (usuários e ponto). */
-function detalhe(id: string, usuarios: string) {
-  const ponto: Record<string, string> = { max: 'ponto sem limite de funcionários' }
-  return [usuarios.replace(/^Até/, 'até'), ponto[id]].filter(Boolean).join(' · ')
+/** Número de usuários do plano, para o selo no canto do card ("Até 15 usuários" → "15"). */
+/** "Até 5 usuários" → "até 5 usuários" (sem mexer no R$). */
+const minusculaInicial = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
+
+const numeroUsuarios = (u: string) => u.match(/\d+/)?.[0] ?? ''
+
+/** Visual do botão de cada plano: Básico discreto, Profissional (destaque) amarelo, Max laranja. */
+const BOTAO: Record<string, string> = {
+  basico: 'bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/15',
+  profissional: 'bg-[#f2c94c] text-[#2b1f00] shadow-[0_10px_24px_-10px_rgba(242,201,76,.8)] hover:bg-[#f5d466]',
+  max: 'bg-[linear-gradient(90deg,#ff7a18,#ff9b2f)] text-white shadow-[0_10px_24px_-10px_rgba(255,122,24,.8)] hover:brightness-105',
 }
 
 /**
  * /contratar: para os botões "Contratar" que não dizem o plano.
- * Cada plano leva direto ao pagamento do Asaas; o Customer é montado com a equipe (formulário).
+ * Cards lado a lado (inspirado na página de planos do Mimo). Cada plano leva direto ao pagamento do Asaas;
+ * o Max também tem os 7 dias grátis (/max/teste); o Customer é montado com a equipe (formulário).
  */
 export function Contratar() {
   useEffect(() => { document.title = 'Contratar — ERP Divino' }, [])
   const pagaveis = planos.filter((p) => linkCheckout(p.id))
+  const customer = planos.find((p) => p.id === 'customer')
 
   return (
-    <div className="min-h-svh bg-[radial-gradient(1200px_600px_at_80%_-10%,rgba(255,122,24,.16),transparent_60%)] bg-[#00182b] text-[#f7f9fc]">
-      <div className="mx-auto max-w-5xl px-5 pb-16 pt-8">
+    <div className="min-h-svh overflow-x-hidden bg-[#00182b] bg-[radial-gradient(900px_520px_at_15%_-5%,rgba(255,122,24,.18),transparent_60%),radial-gradient(900px_600px_at_95%_10%,rgba(59,91,219,.22),transparent_60%)] text-[#f7f9fc]">
+      <div className="mx-auto max-w-6xl px-5 pb-16 pt-8">
         <header className="flex items-center justify-between">
           <a href="/" className="text-xl font-extrabold tracking-tight text-white">ERP <span className="text-[#ff7a18]">Divino</span></a>
           <p className="text-sm text-[#a9b8d1]">Já é cliente? <a href={ERP_LOGIN} className="font-bold text-[#ff9b2f] hover:underline">Entrar</a></p>
         </header>
 
-        <h1 className="mt-7 text-[clamp(1.9rem,4.4vw,2.6rem)] font-extrabold leading-tight tracking-tight">Contrate o <span className="text-[#ff7a18]">ERP Divino</span></h1>
-        <p className="mt-2 max-w-3xl text-[#a9b8d1]">Escolha o plano e pague com Pix, boleto ou cartão na página segura do Asaas. Depois do pagamento você recebe um e-mail para criar o acesso.</p>
+        <div className="mx-auto mt-8 max-w-2xl text-center">
+          <h1 className="text-[clamp(1.9rem,4.6vw,2.9rem)] font-extrabold leading-tight tracking-tight">Escolha o plano da sua <span className="text-[#ff7a18]">empresa</span></h1>
+          <p className="mt-3 text-[#a9b8d1]">Pague com Pix, boleto ou cartão na página segura do Asaas. Depois do pagamento, chega um e-mail para você criar o acesso.</p>
+          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-semibold text-[#ffd9b8]">
+            <Sparkles className="size-4 text-[#f2c94c]" /> Profissional por R$ 47 no 1º mês
+          </p>
+        </div>
 
-        <div className="mt-6 grid max-w-2xl gap-3">
+        <div className="relative mt-24 grid gap-6 md:mt-28 md:grid-cols-3 md:items-stretch">
+          {/* A dupla do ERP Divino espiando por cima do primeiro card */}
+          <img
+            src="/dupla-divino.webp" alt="" aria-hidden width={1200} height={800}
+            className="pointer-events-none absolute -top-[92px] left-3 z-0 w-[190px] select-none [mask-image:linear-gradient(to_bottom,#000_72%,transparent)] md:-top-[118px] md:left-4 md:w-[240px]"
+          />
+
           {pagaveis.map((p) => {
             const link = linkCheckout(p.id)!
             const valor = p.promo ?? p.preco
+            const destaque = p.destaque
             return (
-              <div
+              <article
                 key={p.id}
-                className={`flex flex-wrap items-center gap-x-4 gap-y-3 rounded-2xl p-4 transition-colors sm:flex-nowrap ${
-                  p.destaque
-                    ? 'border-2 border-[#f2c94c] bg-[linear-gradient(135deg,rgba(242,201,76,.14),rgba(255,122,24,.10))] py-5 shadow-[0_0_0_4px_rgba(242,201,76,.12),0_18px_40px_-12px_rgba(242,201,76,.45)] sm:-mx-2 sm:px-6'
-                    : 'border border-white/10 bg-white/[0.03] hover:border-[#ff7a18]/50'
+                className={`relative z-10 flex flex-col rounded-[26px] p-6 md:p-7 ${
+                  destaque
+                    ? 'border-[3px] border-[#f2c94c] bg-[linear-gradient(160deg,#16304f,#0b2238_60%,#1d2a3a)] shadow-[0_24px_60px_-20px_rgba(242,201,76,.45)]'
+                    : 'border border-white/15 bg-[#0a2440]/90 backdrop-blur'
                 }`}
               >
-                <div className="min-w-0 flex-1">
-                  <p className="text-[17px] font-extrabold">{p.nome}{p.destaque && <span className="ml-2 inline-block whitespace-nowrap rounded-full bg-[#f2c94c] px-2.5 py-0.5 align-middle text-[11px] font-extrabold text-[#3a2a00]">★ Mais escolhido</span>}</p>
-                  <p className="mt-0.5 text-[13px] text-[#a9b8d1]">{detalhe(p.id, p.usuarios)}</p>
+                {destaque && (
+                  <span className="absolute -top-3.5 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-[#f2c94c] px-3 py-1 text-xs font-extrabold text-[#2b1f00]">★ Mais escolhido</span>
+                )}
+                <div className="flex items-start justify-between gap-3">
+                  <h2 className={`text-2xl font-extrabold tracking-tight ${p.id === 'max' ? 'text-[#ff9b2f]' : destaque ? 'text-[#f2c94c]' : 'text-white'}`}>{p.nome}</h2>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-white/15 px-2 py-0.5 text-xs font-bold text-[#c9d5e8]" title={p.usuarios}>
+                    <Users className="size-3.5" /> {numeroUsuarios(p.usuarios)}
+                  </span>
                 </div>
-                <div className="ml-auto text-right">
-                  <p className={`font-extrabold ${p.destaque ? 'text-2xl text-[#f2c94c]' : 'text-xl'}`}>R$ {valor},00</p>
-                  <p className="text-xs text-[#a9b8d1]">{p.promo ? `no 1º mês, depois R$ ${p.preco},00/mês` : 'por mês'}</p>
+                <p className="mt-2 min-h-[3rem] text-[15px] leading-relaxed text-[#a9b8d1]">{p.descricao}</p>
+
+                <div className="mt-5">
+                  <p className="font-extrabold leading-none tracking-tight"><span className="align-top text-lg">R$ </span><span className="text-[2.6rem]">{valor}</span>{!p.promo && <span className="ml-1 text-base font-semibold text-[#a9b8d1]">/mês</span>}</p>
+                  <p className="mt-1.5 text-[13px] text-[#c9d5e8]">{p.promo ? <>no 1º mês · depois <b>R$ {p.preco}/mês</b></> : minusculaInicial(p.usuarios)}</p>
+                  <p className="text-[13px] text-[#c9d5e8]">{p.promo ? `${minusculaInicial(p.usuarios)} · ` : ''}{p.extra && minusculaInicial(p.extra)}</p>
                 </div>
+
                 <a
                   href={link}
                   onClick={() => evento('begin_checkout', { currency: 'BRL', value: Number(valor), items: [{ item_name: p.nome }] })}
-                  className="inline-flex w-full items-center justify-center gap-1 whitespace-nowrap rounded-xl bg-[linear-gradient(90deg,#ff7a18,#ff9b2f)] px-4 py-2.5 text-sm font-extrabold text-white transition-transform active:scale-[0.97] sm:w-auto"
+                  className={`mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-2xl px-4 py-3 text-[15px] font-extrabold transition-transform active:scale-[0.98] ${BOTAO[p.id] ?? BOTAO.max}`}
                 >
-                  Contratar <ArrowRight className="size-4" />
+                  {p.promo ? `Começar por R$ ${p.promo}` : `Contratar o ${p.nome}`} <ArrowRight className="size-4" />
                 </a>
-              </div>
+                {p.id === 'max' && (
+                  <a href="/max/teste" className="mt-2 text-center text-[13px] font-bold text-[#ff9b2f] hover:underline">ou teste 7 dias grátis</a>
+                )}
+
+                <div className="mt-6 border-t border-white/10 pt-5">
+                  <p className="text-[15px] font-bold text-white">{p.base ? p.base.replace(/,? mais:$/, ', e mais:') : 'O que vem:'}</p>
+                  <ul className="mt-3 space-y-2.5">
+                    {p.inclui.map((i) => (
+                      <li key={i} className="flex gap-2.5 text-[14.5px] leading-snug text-[#dbe4f2]">
+                        <Check className={`mt-0.5 size-4 flex-none ${destaque ? 'text-[#f2c94c]' : 'text-[#ff9b2f]'}`} strokeWidth={3} /> {i}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
             )
           })}
         </div>
 
-        <p className="mt-5 text-sm text-[#a9b8d1]">Precisa de algo sob medida? O plano <b className="text-white">Customer</b> é montado com a gente: <a href="/?assunto=customer#contato" className="text-[#ff9b2f] underline">fale conosco</a>.</p>
-        <ol className="mt-3 max-w-2xl list-decimal space-y-1 pl-5 text-[13px] leading-relaxed text-[#a9b8d1]">
-          <li>Você escolhe o plano e vai direto para a página segura de pagamento do Asaas.</li>
-          <li>Preenche seus dados e paga com Pix, boleto ou cartão.</li>
-          <li>Chega um e-mail com o botão <b className="text-white">Criar minha conta</b>: você cria a senha e já entra no sistema.</li>
-        </ol>
-        <p className="mt-3 flex items-center gap-1.5 text-xs text-[#a9b8d1]"><Lock className="size-3.5" /> Pagamento processado pelo Asaas. Não guardamos dados de cartão.</p>
+        {customer && (
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[26px] border border-white/15 bg-white/[0.03] p-6 md:p-7">
+            <div className="max-w-2xl">
+              <h2 className="text-xl font-extrabold">{customer.nome} <span className="ml-1 text-base font-semibold text-[#a9b8d1]">· sob consulta</span></h2>
+              <p className="mt-1 text-[15px] text-[#a9b8d1]">{customer.personalizado}</p>
+            </div>
+            <a href="/?assunto=customer#contato" className="inline-flex items-center gap-1.5 rounded-2xl bg-white/10 px-5 py-3 text-[15px] font-extrabold text-white ring-1 ring-white/15 hover:bg-white/15">
+              {customer.cta} <ArrowRight className="size-4" />
+            </a>
+          </div>
+        )}
+
+        <div className="mt-10 grid gap-4 text-[13px] leading-relaxed text-[#a9b8d1] md:grid-cols-3">
+          {['Você escolhe o plano e vai direto para a página segura de pagamento do Asaas.',
+            'Preenche seus dados e paga com Pix, boleto ou cartão.',
+            'Chega um e-mail com o botão Criar minha conta: você cria a senha e já entra no sistema.'].map((t, i) => (
+            <p key={t} className="flex gap-3"><span className="grid size-7 flex-none place-items-center rounded-full bg-[#ff7a18]/15 text-sm font-extrabold text-[#ff9b2f]">{i + 1}</span>{t}</p>
+          ))}
+        </div>
+        <p className="mt-6 flex items-center justify-center gap-1.5 text-xs text-[#a9b8d1]"><Lock className="size-3.5" /> Pagamento processado pelo Asaas. Não guardamos dados de cartão.</p>
       </div>
     </div>
   )
