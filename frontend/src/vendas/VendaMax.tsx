@@ -28,12 +28,15 @@ const EXTERNO = COMPRAR.startsWith('http')
 // O pagamento abre na mesma aba (no celular, nova aba confunde e perde a volta para o site).
 const alvo = EXTERNO && !CHECKOUT ? { target: '_blank', rel: 'noopener' } : {}
 const aoComprar = () => evento(CHECKOUT ? 'begin_checkout' : 'generate_lead', { currency: 'BRL', value: Number(oferta.preco) })
+// Botão principal: 7 dias grátis (cartão validado agora, 1ª mensalidade no 8º dia). Comprar direto fica como opção.
+const TESTE = '/max/teste'
+const aoTestar = () => evento('begin_checkout', { currency: 'BRL', value: 0, coupon: 'teste_7_dias' })
 
 const telas: Record<Bloco['tela'], ComponentType> = {
   cmv: EvolucaoPrecosScreen, dre: DreScreen, ponto: TabletsScreen, auditoria: AuditoriaScreen, implantacao: ImplantacaoScreen,
 }
 
-/** Botão de compra: sempre desce para o formulário desta página. */
+/** Botão principal: leva ao teste grátis de 7 dias. */
 function Comprar({ children, tom = 'marinho', className = '' }: { children: ReactNode; tom?: 'marinho' | 'branco' | 'laranja'; className?: string }) {
   const cor = {
     marinho: 'bg-[#0e1f3a] text-white hover:bg-[#1b3050] shadow-[0_16px_30px_-12px_rgba(14,31,58,.7)]',
@@ -41,10 +44,10 @@ function Comprar({ children, tom = 'marinho', className = '' }: { children: Reac
     laranja: 'bg-[#ec6a12] text-white hover:bg-[#d65c0c] shadow-[0_16px_30px_-12px_rgba(236,106,18,.8)]',
   }[tom]
   return (
-    <a href={COMPRAR} {...alvo} onClick={aoComprar}
+    <a href={TESTE} onClick={aoTestar}
       className={`group inline-flex min-h-14 items-center justify-center gap-2 rounded-2xl px-8 py-4 text-base font-extrabold uppercase tracking-wide transition-[background-color,transform] active:scale-[0.97] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${cor} ${className}`}>
       {children}
-      <span className={`rounded-lg px-2.5 py-1 text-lg leading-none ${tom === 'branco' ? 'bg-[#ec6a12] text-white' : 'bg-white text-[#dc5a0c]'}`}>R$ {oferta.preco}</span>
+      <span className={`rounded-lg px-2.5 py-1 text-sm leading-none ${tom === 'branco' ? 'bg-[#ec6a12] text-white' : 'bg-white text-[#dc5a0c]'}`}>R$ 0 hoje</span>
       <ArrowRight className="size-5 transition-transform group-hover:translate-x-0.5" />
     </a>
   )
@@ -79,13 +82,13 @@ function Topo() {
   return (
     <header className="fixed inset-x-0 top-0 z-50">
       <div className={`${MARINHO} py-1.5 text-center text-xs font-bold tracking-wide text-white sm:text-sm`}>
-        ERP Divino Max: <span className="text-[#ffb366]">R$ {oferta.preco}/mês, até 25 usuários</span>
+        ERP Divino Max: <span className="text-[#ffb366]">7 dias grátis, depois R$ {oferta.preco}/mês</span>
       </div>
       <div className={`${LARANJA} shadow-[0_8px_24px_-12px_rgba(0,0,0,.4)]`}>
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 px-5">
           <Logo light href={null} />
-          <a href={COMPRAR} {...alvo} onClick={aoComprar} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-extrabold text-[#dc5a0c] hover:bg-orange-50">
-            Comprar <span className="rounded-md bg-[#ec6a12] px-1.5 py-0.5 text-white">R$ {oferta.preco}</span><ArrowRight className="size-4" />
+          <a href={TESTE} onClick={aoTestar} className="inline-flex min-h-10 items-center gap-1.5 rounded-xl bg-white px-4 text-sm font-extrabold text-[#dc5a0c] hover:bg-orange-50">
+            Testar grátis <span className="rounded-md bg-[#ec6a12] px-1.5 py-0.5 text-white">7 dias</span><ArrowRight className="size-4" />
           </a>
         </div>
       </div>
@@ -106,11 +109,14 @@ function Abertura() {
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-white/95">{hero.texto}</p>
           <div className="mt-9 flex flex-col items-start gap-4 sm:flex-row sm:items-center">
-            <Comprar>Comprar agora</Comprar>
+            <Comprar>Testar 7 dias grátis</Comprar>
             <a href="#o-que-vem" className="inline-flex items-center gap-1 text-sm font-bold text-white underline-offset-4 hover:underline">Ver tudo que vem <ChevronDown className="size-4" /></a>
           </div>
           <p className="mt-3 text-sm font-semibold text-white">
-            <b className="text-base">R$ {oferta.preco}/mês</b> · até 25 usuários · usuário extra R$ 20
+            <b className="text-base">7 dias grátis</b>, depois R$ {oferta.preco}/mês · até 25 usuários · usuário extra R$ 20
+          </p>
+          <p className="mt-1 text-sm text-white/85">
+            Prefere assinar direto? <a href={COMPRAR} {...alvo} onClick={aoComprar} className="font-bold underline underline-offset-4">Comprar agora por R$ {oferta.preco}</a>
           </p>
           <ul className="mt-9 flex flex-wrap gap-x-6 gap-y-2 text-sm font-semibold text-white">
             <li className="flex items-center gap-2"><Smartphone className="size-4" /> Celular, tablet e computador</li>
@@ -146,7 +152,7 @@ function Dor() {
           <p className="mt-2 font-semibold text-white/90">Por R$ {oferta.preco} por mês.</p>
         </li>
       </ul>
-      <div className="mt-12 text-center"><Comprar tom="laranja">Comprar agora</Comprar></div>
+      <div className="mt-12 text-center"><Comprar tom="laranja">Testar 7 dias grátis</Comprar></div>
     </section>
   )
 }
@@ -216,7 +222,7 @@ function OQueVem() {
               <p className="lp-h leading-none"><span className="align-top text-2xl">R$</span><span className="text-7xl">{oferta.preco}</span></p>
               <p className="mt-2 text-sm text-white/80">Até 25 usuários (cerca de R$ {oferta.porPessoa} por pessoa) · usuário extra R$ 20/mês</p>
             </div>
-            <Comprar tom="laranja" className="w-full sm:w-auto">Comprar agora</Comprar>
+            <Comprar tom="laranja" className="w-full sm:w-auto">Testar 7 dias grátis</Comprar>
           </div>
         </div>
       </div>
@@ -268,7 +274,7 @@ function Passos() {
           </li>
         ))}
       </ol>
-      <div className="mt-12 text-center"><Comprar tom="laranja">Comprar agora</Comprar></div>
+      <div className="mt-12 text-center"><Comprar tom="laranja">Testar 7 dias grátis</Comprar></div>
     </section>
   )
 }
@@ -301,8 +307,9 @@ function Fechamento() {
       <div className="relative mx-auto grid max-w-6xl items-center gap-10 px-5 md:grid-cols-[.9fr_1.1fr]">
         <div>
           <h2 className="lp-h text-[2.2rem] leading-[1.08] text-balance sm:text-5xl">Comece agora com o <span className="whitespace-nowrap">ERP Divino Max</span></h2>
-          <p className="mt-4 max-w-lg text-lg text-white/95"><b>R$ {oferta.preco}/mês</b>, com até 25 usuários e implantação acompanhada.</p>
-          <Comprar className="mt-8 w-full sm:w-auto">Comprar agora</Comprar>
+          <p className="mt-4 max-w-lg text-lg text-white/95"><b>7 dias grátis</b>, depois R$ {oferta.preco}/mês, com até 25 usuários e implantação acompanhada.</p>
+          <Comprar className="mt-8 w-full sm:w-auto">Testar 7 dias grátis</Comprar>
+          <p className="mt-3 text-sm text-white/85">ou <a href={COMPRAR} {...alvo} onClick={aoComprar} className="font-bold underline underline-offset-4">assine direto por R$ {oferta.preco}/mês</a></p>
           <Selo className="mt-10 hidden md:grid" />
         </div>
         <ContatoForm
@@ -333,8 +340,8 @@ function BarraCelular() {
   if (!mostra) return null
   return (
     <div className={`fixed inset-x-0 bottom-0 z-40 ${MARINHO} px-4 py-3 md:hidden`}>
-      <a href={COMPRAR} {...alvo} onClick={aoComprar} className={`flex min-h-12 items-center justify-center gap-2 rounded-xl ${LARANJA} text-sm font-extrabold uppercase tracking-wide text-white`}>
-        Comprar agora · R$ {oferta.preco} <span className="font-semibold normal-case opacity-90">/mês</span> <ArrowRight className="size-4" />
+      <a href={TESTE} onClick={aoTestar} className={`flex min-h-12 items-center justify-center gap-2 rounded-xl ${LARANJA} text-sm font-extrabold uppercase tracking-wide text-white`}>
+        Testar 7 dias grátis <ArrowRight className="size-4" />
       </a>
     </div>
   )

@@ -10,3 +10,6 @@ export function linkCheckout(planoId: string): string | null {
   const codigo = CODIGO[planoId]
   return codigo ? `${API}/publico/contratar/${codigo}` : null
 }
+
+/** Endereço público da API (para o teste grátis do Max, que manda o pedido direto). */
+export const apiPublica = () => API
