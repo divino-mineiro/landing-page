@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowRight, Check, Lock, Sparkles, Users } from 'lucide-react'
 import { planos } from '../content'
-import { linkCheckout } from '../lib/checkout'
+import { linkCheckout, linkCheckoutAnual } from '../lib/checkout'
 import { evento } from '../lib/consentimento'
 
 const ERP_LOGIN = 'https://admin.divinoerp.com.br/login'
@@ -11,8 +11,8 @@ const ERP_LOGIN = 'https://admin.divinoerp.com.br/login'
 const minusculaInicial = (t: string) => t.charAt(0).toLowerCase() + t.slice(1)
 
 /**
- * TESTE do plano anual: total por ano = 10 mensalidades (2 meses grátis). Customer não tem.
- * Ainda não há cobrança anual na API/Asaas: no modo Anual o botão leva para o formulário de contato.
+ * Plano anual: total por ano = 10 mensalidades (2 meses grátis). Customer não tem.
+ * Os mesmos valores estão na API (planos.preco_anual, V72), que cria o link anual no Asaas.
  */
 const ANUAL: Record<string, number> = { basico: 970, profissional: 1970, max: 2970 }
 const reais = (v: number) => v.toLocaleString('pt-BR', { minimumFractionDigits: Number.isInteger(v) ? 0 : 2, maximumFractionDigits: 2 })
@@ -111,8 +111,8 @@ export function Contratar() {
 
                 {/* No Max o botão é o teste grátis de 7 dias (/max/teste). */}
                 <a
-                  href={anual ? '/#contato' : p.id === 'max' ? '/max/teste' : link}
-                  onClick={() => !anual && p.id !== 'max' && evento('begin_checkout', { currency: 'BRL', value: Number(valor), items: [{ item_name: p.nome }] })}
+                  href={anual ? linkCheckoutAnual(p.id)! : p.id === 'max' ? '/max/teste' : link}
+                  onClick={() => (anual || p.id !== 'max') && evento('begin_checkout', { currency: 'BRL', value: anual ? totalAno : Number(valor), items: [{ item_name: anual ? `${p.nome} anual` : p.nome }] })}
                   className={`mt-6 inline-flex w-full items-center justify-center gap-1.5 rounded-2xl px-4 py-3 text-[15px] font-extrabold transition-transform active:scale-[0.98] ${BOTAO[p.id] ?? BOTAO.max}`}
                 >
                   {anual ? `Assinar o ${p.nome} anual` : p.id === 'max' ? 'Começar teste grátis de 7 dias' : p.promo ? `Começar por R$ ${p.promo}` : `Contratar o ${p.nome}`} <ArrowRight className="size-4" />
