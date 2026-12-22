@@ -73,7 +73,7 @@ export function Header() {
           {menu.map((g) => (
             <div key={g.id} className={g.id === aberto ? 'mm-in' : 'hidden'}>
               <a href={g.card.href} className="mm-card" onClick={(e) => { setAberto(null); if (g.card.href === '#chat') { e.preventDefault(); abrirChat() } }}>
-                <div className="mm-card-img"><img src={g.card.img} alt="" loading="lazy" style={g.card.contain ? { objectFit: 'contain', padding: 12 } : undefined} /></div>
+                <div className="mm-card-img"><img src={g.card.img} alt="" loading="lazy" style={g.card.contain ? { objectFit: 'contain', objectPosition: 'center bottom', padding: '12px 12px 0' } : undefined} /></div>
                 <p className="mm-card-t">{g.card.titulo}</p>
                 <p className="mm-card-d">{g.card.texto}</p>
                 <span className="mm-cta">{g.card.cta} <ArrowRight className="size-4" /></span>
