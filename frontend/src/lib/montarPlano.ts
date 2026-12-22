@@ -60,9 +60,7 @@ export const grupos: Grupo[] = [
       { codigo: 'RELATORIOS', nome: 'Relatórios', texto: 'Relatórios das áreas que você usa', preco: 7 },
       { codigo: 'USUARIOS_25', nome: 'Até 25 usuários', texto: 'Mais 20 usuários além dos 5 grátis', preco: 79 },
       { codigo: 'USUARIOS_50', nome: 'Até 50 usuários', texto: 'Mais 45 usuários além dos 5 grátis', preco: 149 },
-      { codigo: 'GRUPOS', nome: 'Grupos e perfis', texto: 'O que cada pessoa pode ver e editar', preco: 4 },
       { codigo: 'AUDITORIA', nome: 'Auditoria', texto: 'Histórico de quem fez o quê', preco: 22 },
-      { codigo: 'CONFIGURACOES', nome: 'Configurações', texto: 'Dados e ajustes da empresa', preco: 3 },
       { codigo: 'ASSISTENTE', nome: 'Chatbot (assistente)', texto: 'Ajuda guiada dentro do sistema', preco: 10 },
     ],
   },
@@ -81,7 +79,7 @@ export const exclusivos: Funcao[] = [
 
 export const funcoes = grupos.flatMap((g) => g.funcoes)
 
-/** Todo Customer já vem com 5 usuários grátis e a aba Usuários. Pacotes (escolhe um): até 25 ou até 50 usuários. */
+/** Todo Customer já vem com 5 usuários grátis e as abas Usuários, Grupos e perfis e Configurações (inclusas em todos os planos). Pacotes (escolhe um): até 25 ou até 50 usuários. */
 export const USUARIOS_GRATIS = 5
 export const PACOTES_USUARIOS = ['USUARIOS_25', 'USUARIOS_50']
 export const ehPacote = (codigo: string) => PACOTES_USUARIOS.includes(codigo)
