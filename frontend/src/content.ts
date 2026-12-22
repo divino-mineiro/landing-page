@@ -1,6 +1,5 @@
 // Todo o texto da landing fica aqui — edite sem mexer nos componentes.
 // Os recursos descritos foram levantados do código do sistema (divino-mineiro-erp, v2.1.19).
-import { BASE_MENSAL, USUARIOS_GRATIS, funcoes } from './lib/montarPlano'
 const phone = (import.meta.env.VITE_WHATSAPP ?? '').replace(/[^0-9]/g, '')
 const email = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim() || 'contato@divinoerp.com.br'
 const validPhone = /^[1-9]\d{9,14}$/.test(phone) && phone !== '5500000000000'
@@ -324,104 +323,98 @@ export const planos: Plano[] = [
 
 // Tabela "Compare os planos": as mesmas abas e limites da API (tabela planos: modulos, usuarios_inclusos,
 // funcionarios_ponto, tablets_ponto, preco_anual, teste_dias). Se um plano ganhar ou perder uma aba, mude aqui.
-// v = [Básico, Profissional, Max, Customer]: true = vem no plano, false = não vem, texto = detalhe.
-// No Customer, a linha com `cod` mostra quanto a aba soma por mês (preço de lib/montarPlano, o mesmo da API).
+// v = [Básico, Profissional, Max]: true = vem no plano, false = não vem, texto = detalhe.
+// O Customer não entra na comparação: ele é montado função por função.
 type ValorCompara = boolean | string
-export type LinhaCompara = { item: string; v: [ValorCompara, ValorCompara, ValorCompara, ValorCompara] }
+export type LinhaCompara = { item: string; v: [ValorCompara, ValorCompara, ValorCompara] }
 export type GrupoCompara = { titulo: string; linhas: LinhaCompara[] }
 
-const custo = (cod: string): string => {
-  const f = funcoes.find((x) => x.codigo === cod)
-  return f ? `+R$ ${f.preco}/mês` : 'Opcional'
-}
-const aba = (item: string, cod: string, b: boolean, p: boolean, m: boolean): LinhaCompara => ({ item, v: [b, p, m, custo(cod)] })
+const aba = (item: string, b: boolean, p: boolean, m: boolean): LinhaCompara => ({ item, v: [b, p, m] })
 
 export const comparaGrupos: GrupoCompara[] = [
   {
     titulo: 'Preço e contratação',
     linhas: [
-      { item: 'Mensalidade', v: ['R$ 97', 'R$ 197', 'R$ 297', `A partir de R$ ${BASE_MENSAL}`] },
-      { item: '1º mês com desconto', v: [false, 'R$ 47', false, false] },
-      { item: 'Plano anual (paga 10 meses, usa 12)', v: ['R$ 970', 'R$ 1.970', 'R$ 2.970', 'Só mensal'] },
-      { item: 'Teste grátis', v: [false, false, '7 dias', false] },
+      { item: 'Mensalidade', v: ['R$ 97', 'R$ 197', 'R$ 297'] },
+      { item: '1º mês com desconto', v: [false, 'R$ 47', false] },
+      { item: 'Plano anual (paga 10 meses, usa 12)', v: ['R$ 970', 'R$ 1.970', 'R$ 2.970'] },
+      { item: 'Teste grátis', v: [false, false, '7 dias'] },
     ],
   },
   {
     titulo: 'Usuários',
     linhas: [
-      { item: 'Usuários inclusos no plano', v: ['5', '15', '25', `${USUARIOS_GRATIS} grátis`] },
-      { item: 'Usuário extra', v: ['R$ 30/mês cada', 'R$ 25/mês cada', 'R$ 20/mês cada', false] },
-      { item: 'Pacote de usuários', v: [false, false, false, 'Até 25 (+R$ 79/mês) ou até 50 (+R$ 149/mês)'] },
-      { item: 'Cadastro de usuários e convites por e-mail', v: [true, true, true, 'Incluso'] },
-      aba('Grupos e perfis (quem vê e edita o quê)', 'GRUPOS', true, true, true),
+      { item: 'Usuários inclusos no plano', v: ['5', '15', '25'] },
+      { item: 'Usuário extra', v: ['R$ 30/mês cada', 'R$ 25/mês cada', 'R$ 20/mês cada'] },
+      { item: 'Cadastro de usuários e convites por e-mail', v: [true, true, true] },
+      aba('Grupos e perfis (quem vê e edita o quê)', true, true, true),
     ],
   },
   {
     titulo: 'Ponto',
     linhas: [
-      aba('Ponto com o rosto + apuração (atrasos, faltas, saldo)', 'PONTO', false, true, true),
-      { item: 'Funcionários no ponto', v: [false, 'Até 15', 'Ilimitado', 'Com a aba Ponto'] },
-      { item: 'Tablets na entrada', v: [false, '1', 'Até 5', 'Com a aba Ponto'] },
+      aba('Ponto com o rosto + apuração (atrasos, faltas, saldo)', false, true, true),
+      { item: 'Funcionários no ponto', v: [false, 'Até 15', 'Ilimitado'] },
+      { item: 'Tablets na entrada', v: [false, '1', 'Até 5'] },
     ],
   },
   {
     titulo: 'Dia a dia da empresa',
     linhas: [
-      aba('Visão geral com gráficos', 'DASHBOARD', true, true, true),
-      aba('Mural de recados', 'MURAL', true, true, true),
-      aba('Tarefas', 'TAREFAS', false, true, true),
-      aba('Agenda (tarefas que se repetem)', 'AGENDA', false, true, true),
-      aba('Zona de tarefas', 'ZONA_TAREFAS', false, true, true),
-      aba('Ranking da equipe', 'RANKING', false, true, true),
+      aba('Visão geral com gráficos', true, true, true),
+      aba('Mural de recados', true, true, true),
+      aba('Tarefas', false, true, true),
+      aba('Agenda (tarefas que se repetem)', false, true, true),
+      aba('Zona de tarefas', false, true, true),
+      aba('Ranking da equipe', false, true, true),
     ],
   },
   {
     titulo: 'Equipe',
     linhas: [
-      aba('Colaboradores e freelancers', 'COLABORADORES', false, true, true),
-      aba('Calendário de escala (folgas e banco de horas)', 'CALENDARIO_ESCALA', false, true, true),
-      aba('Motoboys', 'MOTOBOYS', false, true, true),
-      aba('Diaristas', 'DIARISTAS', false, true, true),
+      aba('Colaboradores e freelancers', false, true, true),
+      aba('Calendário de escala (folgas e banco de horas)', false, true, true),
+      aba('Motoboys', false, true, true),
+      aba('Diaristas', false, true, true),
     ],
   },
   {
     titulo: 'Compras e estoque',
     linhas: [
-      aba('Fornecedores e seus produtos', 'FORNECEDORES', true, true, true),
-      aba('Prestadores de serviços', 'PRESTADORES_SERVICOS', true, true, true),
-      aba('Solicitações e compras (com aprovação)', 'SOLICITACOES', true, true, true),
-      aba('Marcas', 'MARCAS', true, true, true),
-      aba('CMV: custo e preço das mercadorias', 'CMV', true, true, true),
-      aba('Estoque', 'ESTOQUE', false, true, true),
-      aba('Inventário', 'INVENTARIO', false, true, true),
-      aba('Ficha técnica', 'FICHA_TECNICA', false, true, true),
+      aba('Fornecedores e seus produtos', true, true, true),
+      aba('Prestadores de serviços', true, true, true),
+      aba('Solicitações e compras (com aprovação)', true, true, true),
+      aba('Marcas', true, true, true),
+      aba('CMV: custo e preço das mercadorias', true, true, true),
+      aba('Estoque', false, true, true),
+      aba('Inventário', false, true, true),
+      aba('Ficha técnica', false, true, true),
     ],
   },
   {
     titulo: 'Contas e financeiro',
     linhas: [
-      aba('Boletos (leitura por foto e PDF, aviso de vencimento)', 'CONTAS', true, true, true),
-      aba('PIX', 'PIX', true, true, true),
-      aba('Despesas fixas', 'DESPESAS_FIXAS', true, true, true),
-      aba('Financeiro e DRE (extratos e resultado do mês)', 'FINANCEIRO', false, true, true),
-      aba('Uso pessoal', 'USO_PESSOAL', false, true, true),
-      aba('Relatórios em Excel e PDF', 'RELATORIOS', true, true, true),
+      aba('Boletos (leitura por foto e PDF, aviso de vencimento)', true, true, true),
+      aba('PIX', true, true, true),
+      aba('Despesas fixas', true, true, true),
+      aba('Financeiro e DRE (extratos e resultado do mês)', false, true, true),
+      aba('Uso pessoal', false, true, true),
+      aba('Relatórios em Excel e PDF', true, true, true),
     ],
   },
   {
     titulo: 'Gestão do sistema',
     linhas: [
-      aba('Configurações', 'CONFIGURACOES', true, true, true),
-      aba('Assistente virtual', 'ASSISTENTE', false, true, true),
-      aba('Auditoria (quem fez o quê e quando)', 'AUDITORIA', false, false, true),
+      aba('Configurações', true, true, true),
+      aba('Assistente virtual', false, true, true),
+      aba('Auditoria (quem fez o quê e quando)', false, false, true),
     ],
   },
   {
     titulo: 'Atendimento',
     linhas: [
-      { item: 'Suporte', v: ['E-mail', 'E-mail e WhatsApp', 'Prioritário', 'Suporte VIP: R$ 149/mês'] },
-      { item: 'Implantação', v: [false, false, 'Acompanhada', 'Cadastro feito por nós: R$ 349 uma vez'] },
-      { item: 'Treinamento da equipe', v: [false, false, false, 'R$ 249 uma vez'] },
+      { item: 'Suporte', v: ['E-mail', 'E-mail e WhatsApp', 'Prioritário'] },
+      { item: 'Implantação', v: [false, false, 'Acompanhada'] },
     ],
   },
 ]
