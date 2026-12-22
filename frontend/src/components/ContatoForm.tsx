@@ -20,9 +20,11 @@ type Props = {
   assuntoFixo?: Assunto
   /** De qual página veio o contato (aparece no e-mail). */
   origem?: string
+  /** Texto que vai no começo da mensagem (ex.: as funções escolhidas em /montar-plano). */
+  anexo?: string
 }
 
-export function ContatoForm({ titulo = 'Ficou com alguma dúvida?', subtitulo = 'Preencha e a nossa equipe responde no seu e-mail.', botao = 'Enviar', assuntoFixo, origem }: Props = {}) {
+export function ContatoForm({ titulo = 'Ficou com alguma dúvida?', subtitulo = 'Preencha e a nossa equipe responde no seu e-mail.', botao = 'Enviar', assuntoFixo, origem, anexo }: Props = {}) {
   // Vindo de outra página com ?assunto=customer (ex.: Customer em /contratar), o formulário já abre com o assunto marcado.
   const [assunto, setAssunto] = useState<Assunto>(() => assuntoFixo ?? (new URLSearchParams(window.location.search).get('assunto') === 'customer' ? 'Plano Customer (personalizado)' : 'Quero uma demonstração'))
   const [ramo, setRamo] = useState('')
@@ -34,6 +36,7 @@ export function ContatoForm({ titulo = 'Ficou com alguma dúvida?', subtitulo = 
     e.preventDefault()
     const f = new FormData(e.currentTarget)
     const dados = Object.fromEntries([...f.entries()].map(([k, v]) => [k, String(v)]))
+    if (anexo) dados.mensagem = `${anexo}\n\n${dados.mensagem ?? ''}`.trim()
     setEstado({ t: 'enviando' })
     try {
       const r = await fetch('/api/contato', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
@@ -95,7 +98,7 @@ export function ContatoForm({ titulo = 'Ficou com alguma dúvida?', subtitulo = 
         {origem && <input type="hidden" name="origem" value={origem} />}
         <label className="sm:col-span-2">
           <span className={rotulo}>Conte um pouco da sua rotina</span>
-          <textarea name="mensagem" rows={4} maxLength={3000} className={`${campo} resize-y`} placeholder="Quantas pessoas na equipe, o que mais dá trabalho hoje..." />
+          <textarea name="mensagem" rows={4} maxLength={anexo ? 3000 - anexo.length - 2 : 3000} className={`${campo} resize-y`} placeholder="Quantas pessoas na equipe, o que mais dá trabalho hoje..." />
         </label>
         {/* Só robôs preenchem este campo. */}
         <label className="absolute -left-[9999px] size-px overflow-hidden" aria-hidden>
