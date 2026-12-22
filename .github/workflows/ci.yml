@@ -24,9 +24,16 @@ jobs:
           url=http://127.0.0.1:9090
           curl -fsS --retry 15 --retry-all-errors --retry-delay 1 --max-time 3 "$url/" -o /tmp/landing.html
           grep -F 'ERP Divino' /tmp/landing.html
-          for page in sugestoes termos-de-uso privacidade demonstracao pro profissional contratar montar-plano; do
+          for page in sugestoes demonstracao pro profissional contratar montar-plano; do
             curl -fsS "$url/$page" -o "/tmp/$page.html"
             cmp /tmp/landing.html "/tmp/$page.html"
+          done
+          # Termos e Privacidade são PDFs: a rota antiga redireciona (301) e o PDF é servido igual ao do repositório.
+          test "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$url/termos-de-uso")" = "301 $url/docs/termos-de-uso.pdf"
+          test "$(curl -s -o /dev/null -w '%{http_code} %{redirect_url}' "$url/privacidade")" = "301 $url/docs/politica-de-privacidade.pdf"
+          for doc in termos-de-uso politica-de-privacidade; do
+            curl -fsS "$url/docs/$doc.pdf" -o "/tmp/$doc.pdf"
+            cmp "frontend/public/docs/$doc.pdf" "/tmp/$doc.pdf"
           done
           curl -fsS "$url/divino-assistente-azul.png" -o /tmp/bot.png
           cmp frontend/public/divino-assistente-azul.png /tmp/bot.png
