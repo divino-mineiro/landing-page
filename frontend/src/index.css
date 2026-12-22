@@ -248,6 +248,8 @@ body {
 .hc.parado .hc-tab.on .hc-fill { animation-play-state: paused; }
 .hc.sem-auto .hc-tab.on .hc-fill { animation: none; transform: scaleX(1); }
 @keyframes hc-fill { to { transform: scaleX(1); } }
+.hc-tab-ico { display: none; }
+
 .hc-arr { display: flex; gap: 10px; }
 .hc-arr button { width: 42px; height: 42px; border-radius: 999px; display: grid; place-items: center; color: #fff; background: rgba(255,255,255,.1);
   border: 1px solid rgba(255,255,255,.18); backdrop-filter: blur(6px); cursor: pointer; transition: background .2s, border-color .2s, transform .2s; }
@@ -294,4 +296,17 @@ body:has([aria-label="Cookies"]) .chat-janela, body:has([aria-label="Cookies"]) 
 body:has([aria-label="Cookies"]) .chat-fab { bottom: 9.5rem; }
 @media (max-width: 639px) {
   body:has([aria-label="Cookies"]) .chat-fab { bottom: 12.5rem; }
+}
+
+/* Celular: a barra de baixo vira ícones (um por slide), todos cabendo na tela. */
+@media (max-width: 639px) {
+  .hc .hc-tabs { gap: 6px; overflow: visible; }
+  .hc .hc-tab { flex: 1 1 0; min-width: 0; align-items: center; gap: 7px; padding: 2px 0; }
+  .hc .hc-tab-txt { display: none; }
+  .hc .hc-tab-ico { display: grid; place-items: center; width: 40px; height: 34px; border-radius: 12px; transition: background-color .3s, color .3s; }
+  .hc-tab-ico svg { width: 20px; height: 20px; }
+  .hc-tab.on .hc-tab-ico { background: rgba(243,148,22,.18); color: var(--color-gold-400); }
+  .hc-tab .hc-bar { width: 100%; height: 2.5px; }
+  .hc .hc-ctl { padding: 8px 0 10px; }
+  .hc .hc-ctl-in { padding: 0 12px; }
 }
