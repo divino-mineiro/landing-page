@@ -63,17 +63,19 @@ export const grupos: Grupo[] = [
   },
 ]
 
+// Serviços que só o Customer tem. Não são abas do sistema (não existem na API): quem entrega é a equipe.
+// Não repita aqui o que o Max já inclui (suporte prioritário e implantação acompanhada).
+export const exclusivos: Funcao[] = [
+  { codigo: 'VIP_SUPORTE', nome: 'Suporte VIP', texto: 'Uma pessoa da equipe dedicada à sua empresa' },
+  { codigo: 'VIP_TREINAMENTO', nome: 'Treinamento da equipe', texto: 'Aula ao vivo para quem vai usar o sistema' },
+  { codigo: 'VIP_CADASTRO', nome: 'Cadastro inicial feito por nós', texto: 'Você manda as listas e a gente cadastra' },
+  { codigo: 'VIP_REUNIAO', nome: 'Reunião mensal', texto: 'Uma conversa por mês para rever o uso do sistema' },
+  { codigo: 'VIP_FUNCAO', nome: 'Função sob medida', texto: 'Algo feito só para a sua empresa, após análise' },
+  { codigo: 'VIP_RELATORIO', nome: 'Relatório personalizado', texto: 'Um relatório com os números que você escolher' },
+]
+
 export const funcoes = grupos.flatMap((g) => g.funcoes)
 const TODAS = funcoes.map((f) => f.codigo)
-
-// Pontos de partida: as mesmas abas de cada plano na API (planos.modulos).
-const BASICO = ['DASHBOARD', 'MURAL', 'FORNECEDORES', 'PRESTADORES_SERVICOS', 'SOLICITACOES', 'CONTAS', 'PIX', 'DESPESAS_FIXAS', 'CMV', 'MARCAS', 'RELATORIOS', 'USUARIOS', 'GRUPOS', 'CONFIGURACOES']
-export const modelos: { nome: string; codigos: string[] }[] = [
-  { nome: 'Básico', codigos: BASICO },
-  { nome: 'Profissional', codigos: TODAS.filter((c) => c !== 'AUDITORIA') },
-  { nome: 'Max', codigos: TODAS },
-  { nome: 'Do zero', codigos: [] },
-]
 
 const CHAVE = 'divino-meu-plano-v1'
 
@@ -82,8 +84,9 @@ export function lerPlano(): string[] | null {
   try {
     const v: unknown = JSON.parse(localStorage.getItem(CHAVE) ?? 'null')
     if (!Array.isArray(v)) return null
-    const validos = TODAS.filter((c) => v.includes(c))
-    return validos.length ? validos : null
+    const funcoesSalvas = TODAS.filter((c) => v.includes(c))
+    if (!funcoesSalvas.length) return null
+    return [...funcoesSalvas, ...exclusivos.map((e) => e.codigo).filter((c) => v.includes(c))]
   } catch {
     return null
   }

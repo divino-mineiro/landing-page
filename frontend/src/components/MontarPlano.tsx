@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, Check, CheckCircle2, Pencil, Save, Send } from 'lucide-react'
-import { funcoes, grupos, lerPlano, modelos, salvarPlano, type Funcao } from '../lib/montarPlano'
+import { Check, CheckCircle2, Crown, Pencil, Save, Send } from 'lucide-react'
+import { exclusivos, funcoes, grupos, lerPlano, salvarPlano, type Funcao } from '../lib/montarPlano'
 import { ContatoForm } from './ContatoForm'
 
 const ERP_LOGIN = 'https://admin.divinoerp.com.br/login'
@@ -9,13 +9,15 @@ const DISCRETO = 'bg-white/10 text-white ring-1 ring-white/15 hover:bg-white/15'
 const BOTAO = 'inline-flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-3 text-[15px] font-extrabold transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9b2f] disabled:cursor-not-allowed disabled:opacity-50'
 const contagem = (n: number) => (n === 1 ? '1 função' : `${n} funções`)
 
-function Caixa({ f, marcada, travada, onChange }: { f: Funcao; marcada: boolean; travada: boolean; onChange: () => void }) {
+function Caixa({ f, marcada, travada, vip = false, onChange }: { f: Funcao; marcada: boolean; travada: boolean; vip?: boolean; onChange: () => void }) {
+  const ligada = vip ? 'border-[#f2c94c]/80 bg-[#f2c94c]/12' : 'border-[#ff7a18]/70 bg-[#ff7a18]/12'
+  const hover = vip ? 'hover:bg-[#f2c94c]/20' : 'hover:bg-[#ff7a18]/20'
   return (
     <label className={`relative flex items-center gap-3.5 rounded-2xl border p-3.5 transition-colors has-focus-visible:outline-2 has-focus-visible:outline-offset-2 has-focus-visible:outline-[#ff9b2f] ${
-      marcada ? 'border-[#ff7a18]/70 bg-[#ff7a18]/12' : 'border-white/12 bg-white/[0.03]'
-    } ${travada ? (marcada ? '' : 'opacity-45') : `cursor-pointer ${marcada ? 'hover:bg-[#ff7a18]/20' : 'hover:border-white/30 hover:bg-white/[0.06]'}`}`}>
+      marcada ? ligada : 'border-white/12 bg-white/[0.03]'
+    } ${travada ? (marcada ? '' : 'opacity-45') : `cursor-pointer ${marcada ? hover : 'hover:border-white/30 hover:bg-white/[0.06]'}`}`}>
       <input type="checkbox" className="sr-only" checked={marcada} disabled={travada} onChange={onChange} />
-      <span aria-hidden className={`grid size-6 flex-none place-items-center rounded-lg border-2 ${marcada ? 'border-[#ff7a18] bg-[#ff7a18] text-white' : 'border-white/30'}`}>
+      <span aria-hidden className={`grid size-6 flex-none place-items-center rounded-lg border-2 ${marcada ? (vip ? 'border-[#f2c94c] bg-[#f2c94c] text-[#2b1f00]' : 'border-[#ff7a18] bg-[#ff7a18] text-white') : 'border-white/30'}`}>
         {marcada && <Check className="size-4" strokeWidth={3.5} />}
       </span>
       <span className="min-w-0">
@@ -33,7 +35,7 @@ function Caixa({ f, marcada, travada, onChange }: { f: Funcao; marcada: boolean;
 export function MontarPlano() {
   useEffect(() => { document.title = 'Monte o seu plano — ERP Divino' }, [])
   const [salvo, setSalvo] = useState<string[] | null>(lerPlano)
-  const [marcadas, setMarcadas] = useState<string[]>(() => salvo ?? modelos[0].codigos)
+  const [marcadas, setMarcadas] = useState<string[]>(() => salvo ?? [])
   const [editando, setEditando] = useState(salvo === null)
   const [guardado, setGuardado] = useState(true)
   const [enviar, setEnviar] = useState(false)
@@ -41,12 +43,15 @@ export function MontarPlano() {
   const formulario = useRef<HTMLDivElement>(null)
 
   const lista = funcoes.filter((f) => marcadas.includes(f.codigo))
+  const extras = exclusivos.filter((f) => marcadas.includes(f.codigo))
   const total = lista.length
-  const igual = (codigos: string[]) => codigos.length === total && codigos.every((c) => marcadas.includes(c))
+  // Marca ou limpa só as funções: os exclusivos escolhidos continuam.
+  const todas = total === funcoes.length
+  const marcarTodas = () => setMarcadas([...(todas ? [] : funcoes.map((f) => f.codigo)), ...extras.map((f) => f.codigo)])
   const trocar = (codigo: string) => setMarcadas((m) => (m.includes(codigo) ? m.filter((c) => c !== codigo) : [...m, codigo]))
 
   function salvar() {
-    const codigos = lista.map((f) => f.codigo)
+    const codigos = [...lista, ...extras].map((f) => f.codigo)
     setGuardado(salvarPlano(codigos))
     setSalvo(codigos)
     setEditando(false)
@@ -79,17 +84,18 @@ export function MontarPlano() {
 
         <div className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-[1fr_340px] lg:items-start">
           <div>
+            <fieldset className="mb-9 rounded-[26px] border border-[#f2c94c]/50 bg-[linear-gradient(160deg,rgba(242,201,76,.10),rgba(242,201,76,.02))] p-4 sm:p-6">
+              <legend className="sr-only">Exclusivo do Customer</legend>
+              <p aria-hidden className="flex items-center gap-2 text-lg font-extrabold text-[#f2c94c]"><Crown className="size-5" /> Exclusivo do Customer</p>
+              <p className="mt-1 text-sm text-[#c9d5e8]">Um atendimento feito para a sua empresa. Só existe neste plano.</p>
+              <div className="mt-4 grid gap-3 sm:grid-cols-2">
+                {exclusivos.map((f) => <Caixa key={f.codigo} vip f={f} marcada={marcadas.includes(f.codigo)} travada={!editando} onChange={() => trocar(f.codigo)} />)}
+              </div>
+            </fieldset>
             {editando && (
-              <div className="mb-8">
-                <p className="text-sm font-bold text-[#c9d5e8]">Comece por um modelo e ajuste:</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {modelos.map((m) => (
-                    <button key={m.nome} type="button" aria-pressed={igual(m.codigos)} onClick={() => setMarcadas(m.codigos)}
-                      className={`rounded-full px-5 py-2.5 text-sm font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9b2f] ${igual(m.codigos) ? 'bg-[#f2c94c] text-[#2b1f00]' : 'border border-white/15 bg-white/[0.04] text-[#c9d5e8] hover:text-white'}`}>
-                      {m.nome}
-                    </button>
-                  ))}
-                </div>
+              <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+                <p className="text-sm font-bold text-[#c9d5e8]">Agora marque as funções do sistema:</p>
+                <button type="button" onClick={marcarTodas} className="rounded-full border border-white/15 bg-white/[0.04] px-5 py-2 text-sm font-bold text-[#c9d5e8] transition-colors hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9b2f]">{todas ? 'Desmarcar todas' : 'Marcar todas'}</button>
               </div>
             )}
             <div className="space-y-9">
@@ -110,9 +116,16 @@ export function MontarPlano() {
             <div className="relative rounded-[26px] border border-white/15 bg-[#0a2440] p-6">
               {!editando && <p role="status" className="mb-3 flex items-center gap-2 text-sm font-bold text-[#7ee2a8]"><CheckCircle2 className="size-5" /> Plano salvo</p>}
               <h2 className="text-2xl font-extrabold tracking-tight">Seu plano</h2>
-              <p className="mt-1 text-[15px] text-[#a9b8d1]">{total ? `${contagem(total)} de ${funcoes.length}` : 'Marque pelo menos uma função.'}</p>
+              <p className="mt-1 text-[15px] text-[#a9b8d1]">{total ? `${contagem(total)} de ${funcoes.length}` : 'Marque pelo menos uma função do sistema.'}</p>
+              {extras.length > 0 && (
+                <ul className="mt-4 space-y-2 border-t border-white/10 pt-4">
+                  {extras.map((f) => (
+                    <li key={f.codigo} className="flex gap-2.5 text-[14.5px] font-semibold leading-snug text-[#f2c94c]"><Crown className="mt-0.5 size-4 flex-none" /> {f.nome}</li>
+                  ))}
+                </ul>
+              )}
               {total > 0 && (
-                <ul className={`mt-4 space-y-2 border-t border-white/10 pt-4 lg:max-h-[min(300px,34vh)] lg:overflow-y-auto lg:[scrollbar-color:rgba(255,255,255,.35)_transparent] lg:[scrollbar-width:thin] ${total > 8 ? 'lg:pb-10 lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-48px),transparent)]' : ''}`}>
+                <ul className={`mt-4 space-y-2 border-t border-white/10 pt-4 ${extras.length > 2 ? 'lg:max-h-[min(170px,20vh)]' : 'lg:max-h-[min(300px,28vh)]'} lg:overflow-y-auto lg:[scrollbar-color:rgba(255,255,255,.35)_transparent] lg:[scrollbar-width:thin] ${total > 4 ? 'lg:pb-10 lg:[mask-image:linear-gradient(to_bottom,#000_calc(100%-48px),transparent)]' : ''}`}>
                   {lista.map((f) => (
                     <li key={f.codigo} className="flex gap-2.5 text-[14.5px] leading-snug text-[#dbe4f2]"><Check className="mt-0.5 size-4 flex-none text-[#ff9b2f]" strokeWidth={3} /> {f.nome}</li>
                   ))}
@@ -140,16 +153,15 @@ export function MontarPlano() {
           <div ref={formulario} className="mx-auto mt-14 max-w-2xl scroll-mt-6">
             <ContatoForm
               titulo="Envie o seu plano"
-              subtitulo={`A equipe recebe a lista com ${contagem(total)} e responde no seu e-mail.`}
+              subtitulo="A equipe recebe a lista do que você marcou e responde no seu e-mail."
               botao="Enviar meu plano"
               assuntoFixo="Plano Customer (personalizado)"
               origem="/montar-plano"
-              anexo={`Plano montado no site (${contagem(total)}):\n${lista.map((f) => `- ${f.nome}`).join('\n')}`}
+              anexo={`Plano montado no site (${contagem(total)}):\n${lista.map((f) => `- ${f.nome}`).join('\n')}${extras.length ? `\n\nExclusivos do Customer:\n${extras.map((f) => `- ${f.nome}`).join('\n')}` : ''}`}
             />
           </div>
         )}
 
-        <a href="/contratar" className="mt-12 inline-flex items-center gap-1.5 text-sm font-bold text-[#c9d5e8] hover:text-white"><ArrowLeft className="size-4" /> Ver os planos prontos</a>
       </div>
 
       {/* Celular: o botão de salvar acompanha a tela enquanto a pessoa marca. */}
