@@ -1,5 +1,6 @@
 // Todo o texto da landing fica aqui — edite sem mexer nos componentes.
 // Os recursos descritos foram levantados do código do sistema (divino-mineiro-erp, v2.1.19).
+import { BASE_MENSAL, USUARIOS_GRATIS, funcoes } from './lib/montarPlano'
 const phone = (import.meta.env.VITE_WHATSAPP ?? '').replace(/[^0-9]/g, '')
 const email = (import.meta.env.VITE_CONTACT_EMAIL ?? '').trim() || 'contato@divinoerp.com.br'
 const validPhone = /^[1-9]\d{9,14}$/.test(phone) && phone !== '5500000000000'
@@ -277,8 +278,8 @@ export const planos: Plano[] = [
       'Boletos e PIX com aviso de vencimento em 24 h',
       'Boleto por foto e por PDF (preenche sozinho)',
       'Contas fixas e mural',
-      'CMV: consulta dos preços',
-      'Relatórios básicos',
+      'CMV: custo e preço das mercadorias',
+      'Relatórios em Excel e PDF',
       'Suporte por e-mail',
     ],
     cta: 'Contratar o Básico',
@@ -292,8 +293,7 @@ export const planos: Plano[] = [
       'Tarefas, Zona de tarefas e Ranking',
       'Agenda e Calendário de escala',
       'Freelancers, diaristas e motoboys',
-      'Extratos e fluxo de caixa',
-      'Relatórios completos em Excel e PDF',
+      'Financeiro e DRE: extratos e resultado do mês',
       'Assistente virtual',
       'Ponto pelo celular + apuração',
       'Ponto facial em 1 tablet',
@@ -303,10 +303,8 @@ export const planos: Plano[] = [
   },
   {
     id: 'max', nome: 'Max', preco: '297', usuarios: 'Até 25 usuários', extra: 'Usuário extra: R$ 20/mês',
-    descricao: 'Para quem quer acompanhar preços, contas e o resultado do mês.', base: 'Tudo do Profissional, mais:',
+    descricao: 'Para equipes maiores: auditoria, ponto sem limite e até 5 tablets.', base: 'Tudo do Profissional, mais:',
     inclui: [
-      'CMV completo: evolução dos preços por fornecedor, produto e marca',
-      'DRE: lucro ou prejuízo do mês e comparação entre meses',
       'Ponto facial em até 5 tablets',
       'Funcionários no ponto ilimitados',
       'Auditoria: quem fez o quê e quando',
@@ -324,31 +322,108 @@ export const planos: Plano[] = [
   },
 ]
 
-// O Customer não entra na comparação: ele é montado função por função.
-export const comparaPlanos: { item: string; v: [boolean | string, boolean | string, boolean | string] }[] = [
-  { item: 'Visão geral com gráficos', v: [true, true, true] },
-  { item: 'Fornecedores, prestadores e categorias', v: [true, true, true] },
-  { item: 'Solicitações e compras', v: [true, true, true] },
-  { item: 'Boletos e PIX (aviso de 24 h)', v: [true, true, true] },
-  { item: 'Boleto por foto e por PDF', v: [true, true, true] },
-  { item: 'Contas fixas e mural', v: [true, true, true] },
-  { item: 'Ponto pelo celular + apuração', v: [false, true, true] },
-  { item: 'Lançar nota (XML, foto e PDF) e preços atualizados', v: ['Só consulta', true, true] },
-  { item: 'CMV completo: evolução dos preços por fornecedor, produto e marca', v: [false, false, true] },
-  { item: 'Estoque, inventário e ficha técnica', v: [false, true, true] },
-  { item: 'Tarefas, Zona de tarefas e Ranking', v: [false, true, true] },
-  { item: 'Agenda e Calendário de escala', v: [false, true, true] },
-  { item: 'Freelancers, diaristas e motoboys', v: [false, true, true] },
-  { item: 'Extratos e fluxo de caixa', v: [false, true, true] },
-  { item: 'DRE: lucro ou prejuízo do mês', v: [false, false, true] },
-  { item: 'Relatórios em Excel e PDF', v: ['Básicos', true, true] },
-  { item: 'Assistente virtual', v: [false, true, true] },
-  { item: 'Ponto facial (tablet)', v: [false, '1 tablet', 'Até 5'] },
-  { item: 'Auditoria', v: [false, false, true] },
-  { item: 'Usuários inclusos', v: ['5', '15', '25'] },
-  { item: 'Usuário extra', v: ['R$ 30', 'R$ 25', 'R$ 20'] },
-  { item: 'Funcionários no ponto', v: [false, 'Até 50', 'Ilimitado'] },
-  { item: 'Suporte', v: ['E-mail', 'E-mail + WhatsApp', 'Prioritário'] },
+// Tabela "Compare os planos": as mesmas abas e limites da API (tabela planos: modulos, usuarios_inclusos,
+// funcionarios_ponto, tablets_ponto, preco_anual, teste_dias). Se um plano ganhar ou perder uma aba, mude aqui.
+// v = [Básico, Profissional, Max, Customer]: true = vem no plano, false = não vem, texto = detalhe.
+// No Customer, a linha com `cod` mostra quanto a aba soma por mês (preço de lib/montarPlano, o mesmo da API).
+type ValorCompara = boolean | string
+export type LinhaCompara = { item: string; v: [ValorCompara, ValorCompara, ValorCompara, ValorCompara] }
+export type GrupoCompara = { titulo: string; linhas: LinhaCompara[] }
+
+const custo = (cod: string): string => {
+  const f = funcoes.find((x) => x.codigo === cod)
+  return f ? `+R$ ${f.preco}/mês` : 'Opcional'
+}
+const aba = (item: string, cod: string, b: boolean, p: boolean, m: boolean): LinhaCompara => ({ item, v: [b, p, m, custo(cod)] })
+
+export const comparaGrupos: GrupoCompara[] = [
+  {
+    titulo: 'Preço e contratação',
+    linhas: [
+      { item: 'Mensalidade', v: ['R$ 97', 'R$ 197', 'R$ 297', `A partir de R$ ${BASE_MENSAL}`] },
+      { item: '1º mês com desconto', v: [false, 'R$ 47', false, false] },
+      { item: 'Plano anual (paga 10 meses, usa 12)', v: ['R$ 970', 'R$ 1.970', 'R$ 2.970', 'Só mensal'] },
+      { item: 'Teste grátis', v: [false, false, '7 dias', false] },
+    ],
+  },
+  {
+    titulo: 'Usuários',
+    linhas: [
+      { item: 'Usuários inclusos no plano', v: ['5', '15', '25', `${USUARIOS_GRATIS} grátis`] },
+      { item: 'Usuário extra', v: ['R$ 30/mês cada', 'R$ 25/mês cada', 'R$ 20/mês cada', false] },
+      { item: 'Pacote de usuários', v: [false, false, false, 'Até 25 (+R$ 79/mês) ou até 50 (+R$ 149/mês)'] },
+      { item: 'Cadastro de usuários e convites por e-mail', v: [true, true, true, 'Incluso'] },
+      aba('Grupos e perfis (quem vê e edita o quê)', 'GRUPOS', true, true, true),
+    ],
+  },
+  {
+    titulo: 'Ponto',
+    linhas: [
+      aba('Ponto com o rosto + apuração (atrasos, faltas, saldo)', 'PONTO', false, true, true),
+      { item: 'Funcionários no ponto', v: [false, 'Até 15', 'Ilimitado', 'Com a aba Ponto'] },
+      { item: 'Tablets na entrada', v: [false, '1', 'Até 5', 'Com a aba Ponto'] },
+    ],
+  },
+  {
+    titulo: 'Dia a dia da empresa',
+    linhas: [
+      aba('Visão geral com gráficos', 'DASHBOARD', true, true, true),
+      aba('Mural de recados', 'MURAL', true, true, true),
+      aba('Tarefas', 'TAREFAS', false, true, true),
+      aba('Agenda (tarefas que se repetem)', 'AGENDA', false, true, true),
+      aba('Zona de tarefas', 'ZONA_TAREFAS', false, true, true),
+      aba('Ranking da equipe', 'RANKING', false, true, true),
+    ],
+  },
+  {
+    titulo: 'Equipe',
+    linhas: [
+      aba('Colaboradores e freelancers', 'COLABORADORES', false, true, true),
+      aba('Calendário de escala (folgas e banco de horas)', 'CALENDARIO_ESCALA', false, true, true),
+      aba('Motoboys', 'MOTOBOYS', false, true, true),
+      aba('Diaristas', 'DIARISTAS', false, true, true),
+    ],
+  },
+  {
+    titulo: 'Compras e estoque',
+    linhas: [
+      aba('Fornecedores e seus produtos', 'FORNECEDORES', true, true, true),
+      aba('Prestadores de serviços', 'PRESTADORES_SERVICOS', true, true, true),
+      aba('Solicitações e compras (com aprovação)', 'SOLICITACOES', true, true, true),
+      aba('Marcas', 'MARCAS', true, true, true),
+      aba('CMV: custo e preço das mercadorias', 'CMV', true, true, true),
+      aba('Estoque', 'ESTOQUE', false, true, true),
+      aba('Inventário', 'INVENTARIO', false, true, true),
+      aba('Ficha técnica', 'FICHA_TECNICA', false, true, true),
+    ],
+  },
+  {
+    titulo: 'Contas e financeiro',
+    linhas: [
+      aba('Boletos (leitura por foto e PDF, aviso de vencimento)', 'CONTAS', true, true, true),
+      aba('PIX', 'PIX', true, true, true),
+      aba('Despesas fixas', 'DESPESAS_FIXAS', true, true, true),
+      aba('Financeiro e DRE (extratos e resultado do mês)', 'FINANCEIRO', false, true, true),
+      aba('Uso pessoal', 'USO_PESSOAL', false, true, true),
+      aba('Relatórios em Excel e PDF', 'RELATORIOS', true, true, true),
+    ],
+  },
+  {
+    titulo: 'Gestão do sistema',
+    linhas: [
+      aba('Configurações', 'CONFIGURACOES', true, true, true),
+      aba('Assistente virtual', 'ASSISTENTE', false, true, true),
+      aba('Auditoria (quem fez o quê e quando)', 'AUDITORIA', false, false, true),
+    ],
+  },
+  {
+    titulo: 'Atendimento',
+    linhas: [
+      { item: 'Suporte', v: ['E-mail', 'E-mail e WhatsApp', 'Prioritário', 'Suporte VIP: R$ 149/mês'] },
+      { item: 'Implantação', v: [false, false, 'Acompanhada', 'Cadastro feito por nós: R$ 349 uma vez'] },
+      { item: 'Treinamento da equipe', v: [false, false, false, 'R$ 249 uma vez'] },
+    ],
+  },
 ]
 
 export const faq = [
