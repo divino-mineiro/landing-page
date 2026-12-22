@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, CheckCircle2, Crown, CreditCard, Pencil, Save, Send, Users } from 'lucide-react'
+import { ArrowLeft, Check, CheckCircle2, Crown, CreditCard, Pencil, Save, Send, Users } from 'lucide-react'
 import { BASE_MENSAL, ehPacote, etiquetaPreco, exclusivos, funcoes, funcoesSistema, grupos, lerPlano, pesoDe, reais, salvarPlano, totais, USUARIOS_GRATIS, type Funcao } from '../lib/montarPlano'
+import { origemDoPlano } from '../lib/voltar'
 import { ContatoForm } from './ContatoForm'
 import { Footer } from './Footer'
 
@@ -59,6 +60,7 @@ export function MontarPlano() {
   const [editando, setEditando] = useState(salvo === null)
   const [guardado, setGuardado] = useState(true)
   const [enviar, setEnviar] = useState(false)
+  const [origem] = useState(origemDoPlano)
   const resumo = useRef<HTMLElement>(null)
   const formulario = useRef<HTMLDivElement>(null)
 
@@ -95,9 +97,17 @@ export function MontarPlano() {
   return (
     <div className="min-h-svh overflow-x-clip bg-[#00182b] bg-[radial-gradient(900px_520px_at_15%_-5%,rgba(255,122,24,.18),transparent_60%),radial-gradient(900px_600px_at_95%_10%,rgba(59,91,219,.22),transparent_60%)] text-[#f7f9fc]">
       <div className={`mx-auto max-w-6xl px-5 pt-8 lg:pb-16 ${editando ? 'pb-32' : 'pb-16'}`}>
-        <header className="flex items-center justify-between">
-          <a href="/" className="text-xl font-extrabold tracking-tight text-white">ERP <span className="text-[#ff7a18]">Divino</span></a>
-          <p className="text-sm text-[#a9b8d1]">Já é cliente? <a href={ERP_LOGIN} className="font-bold text-[#ff9b2f] hover:underline">Entrar</a></p>
+        {/* No celular a barra fica presa no topo: o Voltar está sempre à mão, mesmo no meio da lista. */}
+        <header className="sticky top-0 z-30 -mx-5 -mt-8 flex items-center justify-between gap-3 border-b border-white/10 bg-[#00182b] px-5 py-3 lg:static lg:mx-0 lg:mt-0 lg:border-0 lg:bg-transparent lg:p-0">
+          <div className="flex items-center gap-4 lg:gap-6">
+            <a href={origem.href} onClick={(e) => {
+              if (!origem.direto || e.metaKey || e.ctrlKey || e.shiftKey) return
+              e.preventDefault()
+              window.history.back()
+            }} className="-my-2 -ml-2 inline-flex items-center gap-1.5 rounded-xl px-2 py-2 text-[15px] font-bold text-white hover:text-[#ffb366] focus-visible:outline-2 focus-visible:outline-[#ff9b2f]"><ArrowLeft className="size-5" /> Voltar</a>
+            <a href="/" className="text-lg font-extrabold tracking-tight text-white lg:text-xl">ERP <span className="text-[#ff7a18]">Divino</span></a>
+          </div>
+          <p className="text-sm text-[#a9b8d1]"><span className="hidden sm:inline">Já é cliente? </span><a href={ERP_LOGIN} className="font-bold text-[#ff9b2f] hover:underline">Entrar</a></p>
         </header>
 
 
@@ -209,7 +219,7 @@ export function MontarPlano() {
         </div>
 
         {enviar && !editando && (
-          <div ref={formulario} className="mx-auto mt-14 max-w-2xl scroll-mt-6">
+          <div ref={formulario} className="mx-auto mt-14 max-w-2xl scroll-mt-20 lg:scroll-mt-6">
             <ContatoForm
               titulo="Envie o seu plano"
               subtitulo="A equipe recebe a lista do que você marcou e responde no seu e-mail."

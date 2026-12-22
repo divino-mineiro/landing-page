@@ -37,7 +37,18 @@ export function Contratar() {
   useEffect(() => { document.title = 'Contratar — ERP Divino' }, [])
   const pagaveis = planos.filter((p) => linkCheckout(p.id))
   const customer = planos.find((p) => p.id === 'customer')
-  const [ciclo, setCiclo] = useState<'mensal' | 'anual' | 'customer'>('mensal')
+  const [ciclo, setCiclo] = useState<'mensal' | 'anual' | 'customer'>(() => {
+    const aba = new URLSearchParams(window.location.search).get('aba')
+    return aba === 'anual' || aba === 'customer' ? aba : 'mensal'
+  })
+  // A aba fica no endereço: quem volta da /montar-plano cai na mesma aba.
+  function abrirAba(c: 'mensal' | 'anual' | 'customer') {
+    setCiclo(c)
+    const u = new URL(window.location.href)
+    if (c === 'mensal') u.searchParams.delete('aba')
+    else u.searchParams.set('aba', c)
+    window.history.replaceState(window.history.state, '', u)
+  }
   const anual = ciclo === 'anual'
   const sobMedida = ciclo === 'customer'
 
@@ -57,7 +68,7 @@ export function Contratar() {
           </p>
           <div className="mx-auto mt-6 flex w-fit rounded-full border border-white/15 bg-white/[0.04] p-1.5" role="tablist" aria-label="Planos">
             {(['mensal', 'anual', 'customer'] as const).map((c) => (
-              <button key={c} type="button" role="tab" aria-selected={ciclo === c} onClick={() => setCiclo(c)}
+              <button key={c} type="button" role="tab" aria-selected={ciclo === c} onClick={() => abrirAba(c)}
                 className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2.5 text-sm sm:gap-2 sm:px-7 sm:text-[15px] font-bold transition-colors ${ciclo === c ? 'bg-[linear-gradient(90deg,#ff7a18,#ff9b2f)] text-white shadow-[0_8px_20px_-10px_rgba(255,122,24,.9)]' : 'text-[#c9d5e8] hover:text-white'}`}>
                 {c === 'mensal' ? 'Mensal' : c === 'anual' ? 'Anual' : 'Customer'}
                 {c === 'anual' && <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold sm:px-2 sm:text-[11px] ${ciclo === c ? 'bg-white/25 text-white' : 'bg-[#f2c94c] text-[#2b1f00]'}`}>2 meses grátis</span>}
