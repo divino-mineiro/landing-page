@@ -1,7 +1,7 @@
 // Landing 2.2 — estilo da referência "Forcha": gradiente forte, ondas, formas redondas
 // e a dupla Divino Mineiro ERP como personagens. Telas do sistema em miniatura nos cards.
 import {
-  Bell, ChartColumn, Check, ClipboardCheck, LayoutGrid, ShoppingCart, Users, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
+  Bell, ChartColumn, Check, ClipboardCheck, LayoutGrid, ShoppingCart, Users, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
 } from 'lucide-react'
 import { Fragment, useState, type ReactNode } from 'react'
 import { brand, comparaGrupos, faq, planos } from '../content'
@@ -443,7 +443,6 @@ function Duvidas() {
 
 /* ---------------- 10. Contato ---------------- */
 function Contato() {
-  const msg = encodeURIComponent(`Olá! Gostaria de conhecer o ${brand.name}.`)
   return (
     <section id="contato" className={`relative overflow-hidden ${GRAD} text-white`}>
       <Wave fill="#fff8f2" className="rotate-180" />
@@ -451,9 +450,6 @@ function Contato() {
         <div>
           <h2 className="lp-h text-3xl leading-tight text-balance sm:text-5xl">Coloque o gerente para trabalhar na sua empresa</h2>
           <p className="mt-4 max-w-lg text-lg text-white/90">Conte como é a sua empresa. A gente responde e mostra o {brand.name} funcionando com a sua rotina.</p>
-          {brand.whatsapp && (
-            <div className="mt-8"><Pill href={`https://wa.me/${brand.whatsapp}?text=${msg}`} variant="outlineLight"><MessageCircle className="size-4" /> Prefiro o WhatsApp</Pill></div>
-          )}
           <img src="/dupla-divino.webp" alt="" width="1200" height="800" className="mt-8 hidden h-auto w-full max-w-[420px] md:block [mask-image:linear-gradient(to_bottom,black_62%,transparent_100%)]" loading="lazy" />
         </div>
         <ContatoForm />
