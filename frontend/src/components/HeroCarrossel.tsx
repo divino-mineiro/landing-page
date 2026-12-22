@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
+import { ArrowRight, ChevronLeft, ChevronRight, House, type LucideIcon } from 'lucide-react'
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import { brand } from '../content'
 
@@ -13,7 +13,8 @@ import { brand } from '../content'
 const DURACAO = 9000
 const an = (i: number) => ({ '--i': i }) as CSSProperties
 
-export type SlideSecao = { id: string; aba: string; conteudo: ReactNode }
+/** `icone`: o que aparece na barra de baixo no celular (no lugar do nome). */
+export type SlideSecao = { id: string; aba: string; icone: LucideIcon; conteudo: ReactNode }
 
 function Abertura() {
   return (
@@ -45,7 +46,7 @@ function dentroDeRolagem(alvo: EventTarget | null) {
 }
 
 export function HeroCarrossel({ slides: secoes }: { slides: SlideSecao[] }) {
-  const slides = [{ id: 'topo', aba: 'Início', conteudo: <Abertura /> }, ...secoes]
+  const slides: SlideSecao[] = [{ id: 'topo', aba: 'Início', icone: House, conteudo: <Abertura /> }, ...secoes]
   const total = slides.length
   const [atual, setAtual] = useState(0)
   const [parado, setParado] = useState(false)
@@ -165,9 +166,10 @@ export function HeroCarrossel({ slides: secoes }: { slides: SlideSecao[] }) {
         <div className="hc-ctl-in">
           <div className="hc-tabs" role="tablist" aria-label="Escolher slide">
             {slides.map((s, i) => (
-              <button key={s.id + (i === atual ? atual : '')} type="button" role="tab" aria-selected={i === atual} onClick={() => ir(i)}
+              <button key={s.id + (i === atual ? atual : '')} type="button" role="tab" aria-selected={i === atual} aria-label={s.aba} title={s.aba} onClick={() => ir(i)}
                 className={`hc-tab ${i === atual ? 'on' : ''} ${i < atual ? 'feito' : ''}`} style={{ '--dur': `${DURACAO}ms` } as CSSProperties}>
-                <span>{s.aba}</span>
+                <span className="hc-tab-ico"><s.icone /></span>
+                <span className="hc-tab-txt">{s.aba}</span>
                 <span className="hc-bar"><span className="hc-fill" /></span>
               </button>
             ))}

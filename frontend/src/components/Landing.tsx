@@ -1,7 +1,7 @@
 // Landing 2.2 — estilo da referência "Forcha": gradiente forte, ondas, formas redondas
 // e a dupla Divino Mineiro ERP como personagens. Telas do sistema em miniatura nos cards.
 import {
-  Bell, Check, ClipboardCheck, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
+  Bell, ChartColumn, Check, ClipboardCheck, LayoutGrid, ShoppingCart, Users, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { brand, comparaPlanos, faq, planos } from '../content'
@@ -448,11 +448,11 @@ export function Landing() {
     <div className="lp">
       <HeroCarrossel
         slides={[
-          { id: 'equipe', aba: 'Sua equipe', conteudo: <FacaMais /> },
-          { id: 'recursos', aba: 'O que ele faz', conteudo: <OQueFaz /> },
-          { id: 'compras', aba: 'Compras', conteudo: <Compras /> },
-          { id: 'pagamentos', aba: 'Pagamentos', conteudo: <Pagamentos /> },
-          { id: 'visao-geral', aba: 'Visão geral', conteudo: <VisaoGeral /> },
+          { id: 'equipe', aba: 'Sua equipe', icone: Users, conteudo: <FacaMais /> },
+          { id: 'recursos', aba: 'O que ele faz', icone: LayoutGrid, conteudo: <OQueFaz /> },
+          { id: 'compras', aba: 'Compras', icone: ShoppingCart, conteudo: <Compras /> },
+          { id: 'pagamentos', aba: 'Pagamentos', icone: Wallet, conteudo: <Pagamentos /> },
+          { id: 'visao-geral', aba: 'Visão geral', icone: ChartColumn, conteudo: <VisaoGeral /> },
         ]}
       />
       <Assistente />
