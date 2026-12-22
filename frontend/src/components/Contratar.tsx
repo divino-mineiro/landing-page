@@ -82,7 +82,7 @@ export function Contratar() {
                   <p className="text-[13px] text-[#c9d5e8]">{p.promo ? `${minusculaInicial(p.usuarios)} · ` : ''}{p.extra && minusculaInicial(p.extra)}</p>
                 </div>
 
-                {/* No Max o botão principal é o teste grátis de 7 dias; contratar direto fica no link de baixo. */}
+                {/* No Max o botão é o teste grátis de 7 dias (/max/teste). */}
                 <a
                   href={p.id === 'max' ? '/max/teste' : link}
                   onClick={() => p.id !== 'max' && evento('begin_checkout', { currency: 'BRL', value: Number(valor), items: [{ item_name: p.nome }] })}
@@ -90,10 +90,6 @@ export function Contratar() {
                 >
                   {p.id === 'max' ? 'Começar teste grátis de 7 dias' : p.promo ? `Começar por R$ ${p.promo}` : `Contratar o ${p.nome}`} <ArrowRight className="size-4" />
                 </a>
-                {p.id === 'max' && (
-                  <a href={link} onClick={() => evento('begin_checkout', { currency: 'BRL', value: Number(valor), items: [{ item_name: p.nome }] })}
-                    className="mt-2 text-center text-[13px] font-bold text-[#ff9b2f] hover:underline">ou contratar direto, sem teste</a>
-                )}
 
                 <div className="mt-6 border-t border-white/10 pt-5">
                   <p className="text-[15px] font-bold text-white">{p.base ? p.base.replace(/,? mais:$/, ', e mais:') : 'O que vem:'}</p>
