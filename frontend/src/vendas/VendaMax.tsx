@@ -9,6 +9,9 @@ import { ContatoForm } from '../components/ContatoForm'
 import { ProvaSocial } from '../components/ProvaSocial'
 import { AuditoriaScreen, DreScreen, EvolucaoPrecosScreen, ImplantacaoScreen, TabletsScreen } from './telasMax'
 import { abrirPreferencias, evento } from '../lib/consentimento'
+import { LinhaLegal } from '../components/LinhaLegal'
+import { abrirJuridico } from '../components/PoliticasJuridicas'
+import { empresa } from '../lib/empresa'
 import { ABRIR_LEGAL, TextoLegal, abrirLegal, type Legal } from './TextoLegal'
 import { blocos, comparacao, dores, duvidas, hero, oferta, passos, tudo, type Bloco } from './max'
 import { linkCheckout } from '../lib/checkout'
@@ -352,13 +355,15 @@ function Rodape() {
     <footer className={`${MARINHO} border-t border-white/10 py-8 pb-24 text-sm text-ink-300 md:pb-8`}>
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 md:flex-row md:items-center md:justify-between">
         <Logo light href={null} />
-        <nav className="flex gap-6" aria-label="Rodapé">
+        <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Rodapé">
           <button type="button" onClick={() => abrirLegal('/termos-de-uso')} className="hover:text-paper">Termos de uso</button>
           <button type="button" onClick={() => abrirLegal('/privacidade')} className="hover:text-paper">Privacidade</button>
+          <button type="button" onClick={abrirJuridico} className="hover:text-paper">Jurídico</button>
           <button type="button" onClick={abrirPreferencias} className="hover:text-paper">Cookies</button>
         </nav>
-        <p>© {new Date().getFullYear()} {brand.name}</p>
+        <p><a href={`mailto:${empresa.email}`} className="hover:text-paper">{empresa.email}</a> · <span className="whitespace-nowrap">WhatsApp {empresa.telefone}</span></p>
       </div>
+      <LinhaLegal className="mx-auto mt-6 max-w-6xl px-5" />
     </footer>
   )
 }

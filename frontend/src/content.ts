@@ -7,7 +7,8 @@ const validEmail = /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/.test(email) && !email.e
 
 export const brand = {
   name: 'ERP Divino',
-  whatsapp: validPhone ? phone : '',
+  // Sem VITE_WHATSAPP no Railway, vale o número oficial da empresa (src/lib/empresa.ts).
+  whatsapp: validPhone ? phone : '5511912353038',
   email: validEmail ? email : '',
 }
 
