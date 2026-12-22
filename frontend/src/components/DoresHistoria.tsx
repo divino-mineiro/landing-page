@@ -42,7 +42,7 @@ export function Dores() {
 }
 
 /** Foto do fundador: coloque o arquivo em /public e o caminho aqui (ex.: '/tiago-divino-mineiro.webp'). Vazio mostra as marcas. */
-const FOTO_FUNDADOR = ''
+const FOTO_FUNDADOR = '/tiago-diniz.webp'
 
 const linhaDoTempo = [
   { quando: 'O começo', texto: 'O Tiago cria o Divino Mineiro, um restaurante.' },
@@ -58,7 +58,17 @@ export function Historia() {
         <div className="relative mx-auto w-full max-w-[420px]">
           <div className="absolute -inset-6 rounded-[3rem] bg-[radial-gradient(circle_at_30%_30%,#ffd9b0,transparent_65%)]" aria-hidden />
           {FOTO_FUNDADOR ? (
-            <img src={FOTO_FUNDADOR} alt="Tiago Diniz, fundador do Divino Mineiro e criador do ERP Divino" className="relative w-full rounded-[2rem] object-cover shadow-[0_30px_60px_-30px_rgba(14,31,58,.5)]" />
+            <figure className="relative">
+              <img src={FOTO_FUNDADOR} alt="Tiago Diniz, fundador do Divino Mineiro e criador do ERP Divino" width="898" height="1350" loading="lazy"
+                className="aspect-[4/5] w-full rounded-[2rem] bg-white object-cover object-top shadow-[0_30px_60px_-30px_rgba(14,31,58,.5)]" />
+              <figcaption className="absolute -bottom-5 left-1/2 flex w-[88%] -translate-x-1/2 items-center gap-3 rounded-2xl bg-white p-3 pr-4 shadow-[0_18px_40px_-18px_rgba(14,31,58,.55)] ring-1 ring-[#f1e6db]">
+                <img src="/logos/divino-mineiro.webp" alt="" aria-hidden width="150" height="150" className="size-12 shrink-0 rounded-full object-cover" />
+                <span className="leading-tight">
+                  <b className="block text-ink-900">Tiago Diniz</b>
+                  <span className="text-sm text-ink-500">Fundador do Divino Mineiro e criador do ERP Divino</span>
+                </span>
+              </figcaption>
+            </figure>
           ) : (
             <div className="relative grid gap-5 rounded-[2rem] bg-white p-8 shadow-[0_30px_60px_-30px_rgba(14,31,58,.45)]">
               <div className="flex items-center gap-4">

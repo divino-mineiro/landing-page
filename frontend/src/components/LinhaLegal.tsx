@@ -5,7 +5,7 @@ import { brand } from '../content'
 export function LinhaLegal({ className = '' }: { className?: string }) {
   return (
     <p className={`text-xs leading-relaxed text-ink-300/75 ${className}`}>
-      © {new Date().getFullYear()} {brand.name} · {empresa.razaoSocial} · <span className="whitespace-nowrap">CNPJ {empresa.cnpj}</span>
+      © {new Date().getFullYear()} {brand.name} · {empresa.nomeRodape} · <span className="whitespace-nowrap">CNPJ {empresa.cnpj}</span>
       <br className="hidden sm:block" />
       <span className="sm:hidden"> · </span>{enderecoCompleto}
     </p>
