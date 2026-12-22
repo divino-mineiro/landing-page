@@ -1,0 +1,94 @@
+@titulo Política de privacidade
+@arquivo politica-de-privacidade
+@atualizado dezembro de 2026
+@intro Esta Política explica quais dados pessoais o ERP Divino usa, para quê, com quem compartilha, por quanto tempo guarda, como protege e como você exerce os seus direitos.
+@intro Ela vale para o site www.divinoerp.com.br, o sistema ERP Divino, o ponto pelo tablet e os demais serviços do ERP Divino, e segue a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, a LGPD) e o Marco Civil da Internet (Lei nº 12.965/2014). Leia também os [Termos de uso](/docs/termos-de-uso.pdf).
+
+# Quem cuida dos seus dados
+- O ERP Divino tem dois papéis diferentes, conforme o dado:
+- **Controlador:** dos dados de quem visita o site, fala com a equipe, contrata um plano ou administra a conta. Nesses casos, nós decidimos como os dados são usados.
+- **Operador:** dos dados que cada empresa cliente coloca no sistema sobre a própria equipe, fornecedores e clientes, como funcionários, colaboradores, registros de ponto e fotos de tarefas. Nesses casos, a empresa cliente é a controladora e nós tratamos os dados por conta dela, seguindo as instruções dela.
+- Se você é funcionário ou colaborador de uma empresa que usa o ERP Divino, os pedidos sobre os seus dados devem ser feitos primeiro à sua empresa. Se ela não responder, fale com a gente e ajudaremos a encaminhar.
+- Encarregado pelo tratamento de dados (DPO): equipe de privacidade do ERP Divino, pelo e-mail contato@divinoerp.com.br.
+
+# Dados que coletamos
+- **Visita ao site:** páginas vistas, aparelho, navegador, endereço IP aproximado e cookies. Cookies de análise e de marketing só são usados se você aceitar no aviso de cookies.
+- **Contato e assistente do site:** nome, e-mail, telefone, empresa e a mensagem que você envia pelo formulário ou pelo WhatsApp. As perguntas feitas ao assistente do site ficam só no seu navegador e não são guardadas por nós.
+- **Contratação:** nome, e-mail, telefone, nome da empresa, CPF ou CNPJ e, no pagamento com cartão, o CEP e o número do endereço do titular, que o processador pede para validar o cartão.
+- **Cartão de crédito:** o número, a validade e o código de segurança passam pela nossa página direto para o processador de pagamentos. Não guardamos esses dados e eles não vão para os nossos registros.
+- **Conta no sistema:** nome, e-mail de login, senha (guardada de forma cifrada, nunca em texto), grupo de acesso, foto de perfil se você enviar e, no login com Google ou Facebook, o identificador e o e-mail que essas contas informam.
+- **Uso do sistema:** data, hora, endereço IP e navegador dos acessos, tentativas de login, e o registro de auditoria de quem criou, alterou ou excluiu informações.
+- **Dados que a empresa coloca no sistema:** cadastros de funcionários e colaboradores, escalas, tarefas e fotos de evidência, fichas técnicas, fornecedores, notas de compra, boletos, PIX, extratos bancários, lançamentos financeiros e anotações.
+- **Ponto:** registros de entrada, saída e intervalos, justificativas e, com consentimento, a foto de referência do rosto e a assinatura numérica gerada a partir dela. As fotos tiradas no tablet na hora da batida servem só para conferir o rosto e não ficam guardadas.
+- **Uso pessoal:** receitas, despesas e orçamento lançados na tela de uso pessoal, visíveis apenas aos grupos que a empresa liberar.
+
+# Dados sensíveis: reconhecimento facial
+- A foto do rosto usada no ponto é um dado biométrico, considerado sensível pela LGPD. Ela só é cadastrada com o consentimento específico do funcionário, registrado no sistema no momento do cadastro.
+- O reconhecimento é feito nos nossos servidores. O rosto não é enviado a empresas de reconhecimento facial nem usado para outra finalidade além de conferir quem está batendo o ponto.
+- O funcionário pode retirar o consentimento a qualquer momento, pela empresa. Nesse caso, a foto de referência é apagada e a empresa deve oferecer outra forma de registro do ponto.
+
+# Para que usamos e com qual base legal
+- **Prestar o Serviço que você contratou** (execução de contrato): criar a conta, liberar os módulos do plano, guardar e mostrar os dados da empresa, enviar convites e avisos do sistema.
+- **Cobrar e emitir comprovantes** (execução de contrato e obrigação legal): registrar a compra, a assinatura, os pagamentos e os usuários extras.
+- **Manter a segurança** (legítimo interesse e obrigação legal): isolar os dados de cada empresa, registrar acessos, bloquear tentativas suspeitas e investigar incidentes. O Marco Civil da Internet exige guardar registros de acesso por 6 meses.
+- **Ponto com reconhecimento facial** (consentimento do titular e cumprimento de obrigação legal da empresa sobre controle de jornada).
+- **Atender você** (execução de contrato e legítimo interesse): responder contatos, dúvidas, sugestões e pedidos de suporte.
+- **Melhorar o site e o Serviço** (legítimo interesse): entender quais telas e recursos são mais usados, com dados agregados sempre que possível.
+- **Divulgar o ERP Divino** (consentimento): cookies de marketing e anúncios só com a sua permissão no aviso de cookies.
+- Não vendemos dados pessoais e não usamos os dados que a empresa coloca no sistema para publicidade.
+
+# Com quem compartilhamos
+- Compartilhamos apenas o necessário com fornecedores que nos ajudam a operar, sob contrato e com dever de sigilo:
+- **Asaas:** processador de pagamentos (cobrança, cartão, PIX e assinaturas).
+- **Railway:** hospedagem do site, do sistema e do banco de dados.
+- **Cloudflare:** domínio, proteção contra ataques, entrega das páginas e armazenamento de arquivos, como fotos e anexos.
+- **Google:** e-mail da equipe, login com Google (quando você escolhe) e, se você aceitar os cookies, Google Analytics e Google Ads.
+- **Meta (Facebook):** login com Facebook, quando você escolhe.
+- **Provedor de envio de e-mails:** para enviar convites, redefinição de senha e avisos do sistema.
+- **Autoridades:** quando a lei ou uma ordem judicial exigir, e para proteger direitos do ERP Divino, dos clientes ou de terceiros.
+- Em caso de venda, fusão ou reorganização do negócio, os dados podem ser transferidos ao sucessor, que continuará obrigado a esta Política.
+
+# Transferência para outros países
+- Alguns fornecedores, como Railway, Cloudflare, Google e Meta, guardam ou processam dados fora do Brasil, inclusive nos Estados Unidos.
+- Essas transferências seguem a LGPD (art. 33) e a regulamentação da ANPD, com cláusulas contratuais e garantias de proteção equivalentes às exigidas no Brasil.
+
+# Por quanto tempo guardamos
+- **Dados da conta e da empresa:** enquanto a conta estiver ativa. Depois do encerramento, por até 90 dias, para permitir reativação e exportação, e então são excluídos.
+- **Registros de acesso:** pelo menos 6 meses, como exige o Marco Civil da Internet.
+- **Dados de compra e pagamento:** pelo prazo exigido pelas leis fiscais e de defesa do consumidor, em geral 5 anos.
+- **Foto de referência do rosto:** até a retirada do consentimento, o desligamento do funcionário informado pela empresa ou o encerramento da conta, o que vier primeiro.
+- **Contatos pelo site:** até 2 anos depois da última conversa, se não virarem contratação.
+- Dados podem ser guardados por mais tempo quando necessários para cumprir a lei, defender direitos em processos ou atender a pedido de autoridade.
+
+# Como protegemos
+- Cada empresa só enxerga os próprios dados: a separação é feita no próprio banco de dados, e não apenas nas telas.
+- As senhas são guardadas cifradas, as conexões usam HTTPS e os dados ficam em servidores com acesso restrito.
+- Os acessos ao sistema seguem grupos de permissão definidos pela empresa, e as ações importantes ficam registradas na auditoria.
+- A sessão sai sozinha por inatividade, e tentativas de login em sequência são bloqueadas por um tempo.
+- Nenhum sistema é totalmente imune a falhas. Se acontecer um incidente de segurança com risco relevante, avisaremos as empresas afetadas e a ANPD, como manda a LGPD.
+
+# Crianças e adolescentes
+- O site e a contratação são destinados a maiores de 18 anos.
+- Dados de adolescentes só entram no sistema quando a empresa os cadastra como funcionários ou aprendizes, nos limites da legislação trabalhista. A empresa é responsável por esse tratamento e pelos consentimentos dos responsáveis, quando exigidos.
+
+# Cookies
+- Usamos cookies e armazenamento do navegador necessários para o site e o sistema funcionarem, como manter o login e lembrar a sua escolha de cookies.
+- Cookies de análise (Google Analytics) e de marketing (Google Ads) só são carregados depois que você aceita no aviso de cookies. Você pode mudar a escolha a qualquer momento pelo link de cookies no rodapé do site.
+
+# Seus direitos
+- Pela LGPD (art. 18), você pode pedir: confirmação de que tratamos seus dados, acesso a eles, correção, anonimização, bloqueio ou eliminação de dados desnecessários, portabilidade, informação sobre com quem compartilhamos, revisão de decisões automatizadas e retirada do consentimento.
+- Para exercer seus direitos, escreva para contato@divinoerp.com.br. Podemos pedir uma confirmação de identidade antes de atender, para proteger você.
+- Respondemos em até 15 dias. Se o dado for de uma empresa cliente, encaminharemos o pedido a ela, que é a controladora.
+- Você também pode reclamar à Autoridade Nacional de Proteção de Dados (ANPD), em www.gov.br/anpd.
+
+# Decisões automatizadas
+- O sistema faz cálculos automáticos, como saldo de horas do ponto, atrasos, ranking de tarefas e DRE, a partir das regras cadastradas pela empresa.
+- Essas contas ajudam a gestão, mas as decisões sobre a equipe, como advertências, descontos ou demissões, são sempre tomadas por pessoas da empresa. Você pode pedir a revisão de qualquer cálculo à sua empresa ou à nossa equipe.
+
+# Mudanças nesta Política
+- Podemos atualizar esta Política para refletir mudanças no Serviço ou na lei. A data da última atualização fica no topo do documento.
+- Mudanças relevantes serão avisadas pelo site ou pelo e-mail do Administrador da conta.
+
+# Contato
+- Encarregado de dados e dúvidas sobre privacidade: contato@divinoerp.com.br.
+- Site: www.divinoerp.com.br. Sistema: admin.divinoerp.com.br.

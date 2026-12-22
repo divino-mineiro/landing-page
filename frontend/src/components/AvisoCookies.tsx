@@ -44,7 +44,7 @@ export function AvisoCookies() {
           {paginaDeVenda() ? (
             <button type="button" onClick={() => abrirLegal('/privacidade')} className="font-bold text-gold-600 underline underline-offset-2">Saiba mais</button>
           ) : (
-            <a href="/privacidade" className="font-bold text-gold-600 underline underline-offset-2">Saiba mais</a>
+            <a href="/docs/politica-de-privacidade.pdf" target="_blank" rel="noopener" className="font-bold text-gold-600 underline underline-offset-2">Saiba mais</a>
           )}
         </p>
         {lerEscolha() && (

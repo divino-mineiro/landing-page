@@ -5,7 +5,9 @@ import { pages } from '../components/SitePage'
 
 export type Legal = '/termos-de-uso' | '/privacidade'
 export const ABRIR_LEGAL = 'divino:abrir-legal'
-export const abrirLegal = (p: Legal) => window.dispatchEvent(new CustomEvent(ABRIR_LEGAL, { detail: p }))
+/** Termos e Privacidade são documentos em PDF: abrem numa nova aba, sem tirar a pessoa da página de venda. */
+export const DOC_LEGAL: Record<Legal, string> = { '/termos-de-uso': '/docs/termos-de-uso.pdf', '/privacidade': '/docs/politica-de-privacidade.pdf' }
+export const abrirLegal = (p: Legal) => { window.open(DOC_LEGAL[p], '_blank', 'noopener') }
 
 export function TextoLegal({ qual, fechar }: { qual: Legal | null; fechar: () => void }) {
   useEffect(() => {
