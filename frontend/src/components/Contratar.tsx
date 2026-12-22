@@ -29,7 +29,7 @@ const BOTAO: Record<string, string> = {
 /**
  * /contratar: para os botões "Contratar" que não dizem o plano.
  * Cards lado a lado (inspirado na página de planos do Mimo). Cada plano leva direto ao pagamento do Asaas;
- * no Max o botão principal é o teste grátis de 7 dias (/max/teste); o Customer é montado com a equipe (formulário).
+ * no Max o botão principal é o teste grátis de 7 dias (/max/teste); o Customer abre /montar-plano.
  */
 export function Contratar() {
   useEffect(() => { document.title = 'Contratar — ERP Divino' }, [])
@@ -139,7 +139,7 @@ export function Contratar() {
               <h2 className="text-xl font-extrabold">{customer.nome} <span className="ml-1 text-base font-semibold text-[#a9b8d1]">· sob consulta</span></h2>
               <p className="mt-1 text-[15px] text-[#a9b8d1]">{customer.personalizado}</p>
             </div>
-            <a href="/?assunto=customer#contato" className="inline-flex items-center gap-1.5 rounded-2xl bg-white/10 px-5 py-3 text-[15px] font-extrabold text-white ring-1 ring-white/15 hover:bg-white/15">
+            <a href="/montar-plano" className="inline-flex items-center gap-1.5 rounded-2xl bg-white/10 px-5 py-3 text-[15px] font-extrabold text-white ring-1 ring-white/15 hover:bg-white/15">
               {customer.cta} <ArrowRight className="size-4" />
             </a>
           </div>

@@ -8,6 +8,7 @@ import { VendaPro } from './vendas/VendaPro'
 import { VendaMax } from './vendas/VendaMax'
 import { VendaBasico } from './vendas/VendaBasico'
 import { Contratar } from './components/Contratar'
+import { MontarPlano } from './components/MontarPlano'
 import { AvisoCookies } from './components/AvisoCookies'
 import { Chatbot } from './components/Chatbot'
 import { useEffect } from 'react'
@@ -32,6 +33,8 @@ function Pagina() {
   if (path === '/demonstracao') return <Demonstracao />
   // Botões "Contratar" sem plano: escolha do plano, cada um direto ao pagamento do Asaas.
   if (path === '/contratar') return <Contratar />
+  // Customer: o cliente marca e desmarca as funções do plano dele.
+  if (path === '/montar-plano') return <MontarPlano />
   // Landings de venda: página fechada, sem o menu do site institucional.
   if (path === '/pro' || path === '/profissional') return <VendaPro />
   if (path === '/max/teste') return <TesteMax />
