@@ -1,22 +1,27 @@
 // /checkout?plano=profissional&ciclo=mensal — página de pagamento do próprio ERP Divino (no lugar da página do Asaas).
+// /checkout?plano=customer&funcoes=PONTO,CMV,... — plano Customer montado em /montar-plano: o valor é a soma do que foi escolhido
+// (a API calcula com a tabela dela; aqui só mostramos).
 // Tela dividida: à esquerda o resumo do plano, à direita os dados e o pagamento (cartão ou PIX, mensal ou anual).
 // O cartão vai direto para a API do ERP, que repassa ao Asaas na hora: nada é guardado, nem aqui, nem na API.
-import { ArrowLeft, Check, CheckCircle2, Copy, CreditCard, LoaderCircle, Lock, QrCode, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, Check, CheckCircle2, Copy, CreditCard, Crown, FileText, LoaderCircle, Lock, QrCode, ShieldCheck } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { planos } from '../content'
 import { apiPublica } from '../lib/checkout'
 import { evento } from '../lib/consentimento'
 
 type Ciclo = 'mensal' | 'anual'
-type Forma = 'CARTAO' | 'PIX'
+type Forma = 'CARTAO' | 'PIX' | 'BOLETO'
+type PrecoCustomer = { codigo: string; nome: string; preco: number; tipo: 'BASE' | 'MENSAL' | 'UNICO' | 'CONSULTA'; modulo: boolean }
+type Boleto = { url: string; linhaDigitavel: string | null; vencimento?: string }
 type PlanoApi = { codigo: string; nome: string; precoMensal: number; precoPrimeiroMes: number | null; precoAnual: number | null; usuariosInclusos: number }
 type Pix = { imagem: string; copiaECola: string; expiraEm?: string }
 type Estado =
   | { t: 'livre' } | { t: 'enviando' } | { t: 'erro'; msg: string }
   | { t: 'pix'; compra: string; pix: Pix; valor: number }
+  | { t: 'boleto'; compra: string; boleto: Boleto; valor: number }
   | { t: 'pago'; email: string }
 
-const CODIGO: Record<string, string> = { basico: 'BASICO', profissional: 'PROFISSIONAL', max: 'MAX' }
+const CODIGO: Record<string, string> = { basico: 'BASICO', profissional: 'PROFISSIONAL', max: 'MAX', customer: 'CUSTOMER' }
 const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
 const digitos = (v: string) => v.replace(/\D/g, '')
 const mascaraDoc = (v: string) => {
@@ -53,8 +58,11 @@ export function Checkout() {
   const busca = new URLSearchParams(window.location.search)
   const bruto = (busca.get('plano') ?? 'profissional').toLowerCase()
   const id = bruto === 'pro' ? 'profissional' : bruto
-  const conteudo = planos.find((p) => p.id === id && p.preco) ?? planos.find((p) => p.id === 'profissional')!
-  const [ciclo, setCiclo] = useState<Ciclo>(busca.get('ciclo') === 'anual' ? 'anual' : 'mensal')
+  const ehCustomer = id === 'customer'
+  const conteudo = ehCustomer ? planos.find((p) => p.id === 'customer')! : planos.find((p) => p.id === id && p.preco) ?? planos.find((p) => p.id === 'profissional')!
+  const [funcoesEscolhidas] = useState(() => (busca.get('funcoes') ?? '').split(',').map((c) => c.trim().toUpperCase()).filter(Boolean))
+  const [precosCustomer, setPrecosCustomer] = useState<PrecoCustomer[] | null>(null)
+  const [ciclo, setCiclo] = useState<Ciclo>(!ehCustomer && busca.get('ciclo') === 'anual' ? 'anual' : 'mensal')
   const [forma, setForma] = useState<Forma>('CARTAO')
   const [api, setApi] = useState<PlanoApi | null>(null)
   const [estado, setEstado] = useState<Estado>({ t: 'livre' })
@@ -63,24 +71,37 @@ export function Checkout() {
   const [copiado, setCopiado] = useState(false)
   const email = useRef('')
 
+  // Customer: preços de cada função (os mesmos que a API usa para cobrar).
   useEffect(() => {
+    if (!ehCustomer) return
+    fetch(`${apiPublica()}/publico/customer/precos`).then((r) => (r.ok ? r.json() : null)).then((l: PrecoCustomer[] | null) => setPrecosCustomer(l)).catch(() => undefined)
+  }, [ehCustomer])
+  const itensCustomer = useMemo(() => (precosCustomer ?? []).filter((p) => funcoesEscolhidas.includes(p.codigo) && p.tipo !== 'BASE'), [precosCustomer, funcoesEscolhidas])
+  const baseCustomer = precosCustomer?.find((p) => p.codigo === 'BASE')?.preco ?? 0
+  const mensalCustomer = baseCustomer + itensCustomer.filter((p) => p.tipo === 'MENSAL').reduce((s, p) => s + p.preco, 0)
+  const unicoCustomer = itensCustomer.filter((p) => p.tipo === 'UNICO').reduce((s, p) => s + p.preco, 0)
+  const consultaCustomer = itensCustomer.some((p) => p.tipo === 'CONSULTA')
+  const customerVazio = ehCustomer && precosCustomer != null && !itensCustomer.some((p) => p.modulo)
+
+  useEffect(() => {
+    if (ehCustomer) return
     fetch(`${apiPublica()}/publico/planos`).then((r) => (r.ok ? r.json() : [])).then((l: PlanoApi[]) => {
       setApi(l.find((p) => p.codigo === CODIGO[conteudo.id]) ?? null)
     }).catch(() => undefined)
-  }, [conteudo.id])
+  }, [conteudo.id, ehCustomer])
 
   // Valores: os da API (o que será cobrado); enquanto carrega, os da landing.
   const mensal = api?.precoMensal ?? Number(conteudo.preco)
   const promo = api ? api.precoPrimeiroMes : conteudo.promo ? Number(conteudo.promo) : null
   const anual = api?.precoAnual ?? Number(conteudo.preco) * 10
   const temPromo = ciclo === 'mensal' && promo != null && promo < mensal
-  const hoje = ciclo === 'anual' ? anual : temPromo ? promo! : mensal
-  const recorrente = ciclo === 'anual' ? anual : mensal
+  const hoje = ehCustomer ? mensalCustomer + unicoCustomer : ciclo === 'anual' ? anual : temPromo ? promo! : mensal
+  const recorrente = ehCustomer ? mensalCustomer : ciclo === 'anual' ? anual : mensal
   const economia = mensal * 12 - anual
 
-  // PIX: confere a cada 4 s se o Asaas confirmou.
+  // PIX e boleto: confere a cada 4 s se o Asaas confirmou.
   useEffect(() => {
-    if (estado.t !== 'pix') return
+    if (estado.t !== 'pix' && estado.t !== 'boleto') return
     const t = window.setInterval(async () => {
       try {
         const r = await fetch(`${apiPublica()}/publico/compras/${estado.compra}`)
@@ -101,7 +122,7 @@ export function Checkout() {
     const [mes, ano] = validade.split('/')
     email.current = String(f.get('email') ?? '')
     const dados: Record<string, unknown> = {
-      plano: CODIGO[conteudo.id], ciclo: ciclo.toUpperCase(), forma,
+      plano: CODIGO[conteudo.id], ciclo: ciclo.toUpperCase(), forma, ...(ehCustomer ? { funcoes: funcoesEscolhidas } : {}),
       empresa: f.get('empresa'), documento: doc, nome: f.get('nome'), email: email.current, telefone: tel,
     }
     if (forma === 'CARTAO') Object.assign(dados, {
@@ -114,6 +135,7 @@ export function Checkout() {
       const c = await r.json().catch(() => ({}))
       if (!r.ok) { setEstado({ t: 'erro', msg: c.detail || 'Não foi possível concluir o pagamento. Confira os dados e tente de novo.' }); return }
       if (c.pix) { setEstado({ t: 'pix', compra: c.compra, pix: c.pix, valor: c.valor }); return }
+      if (c.boleto) { setEstado({ t: 'boleto', compra: c.compra, boleto: c.boleto, valor: c.valor }); return }
       evento('purchase', { currency: 'BRL', value: c.valor, items: [{ item_id: conteudo.id, item_name: conteudo.nome }] })
       setEstado({ t: 'pago', email: email.current })
     } catch {
@@ -122,14 +144,14 @@ export function Checkout() {
   }
 
   const marca = useMemo(() => bandeira(cartao), [cartao])
-  const travado = estado.t === 'pix' || estado.t === 'pago'
+  const travado = estado.t === 'pix' || estado.t === 'boleto' || estado.t === 'pago'
 
   return (
     <div className="min-h-svh bg-white lg:grid lg:grid-cols-2">
       {/* Resumo (esquerda) */}
       <aside className="bg-[#0e1f3a] px-6 py-8 text-white sm:px-10 lg:min-h-svh lg:py-14">
         <div className="mx-auto max-w-md lg:ml-auto lg:mr-14">
-          <a href="/contratar" className="inline-flex items-center gap-2 text-white/90 hover:text-white" aria-label="Voltar para os planos">
+          <a href={ehCustomer ? '/montar-plano' : '/contratar'} className="inline-flex items-center gap-2 text-white/90 hover:text-white" aria-label="Voltar para os planos">
             <ArrowLeft className="size-4" />
             <img src="/divino-d-laranja.webp" alt="" width="28" height="28" className="size-7" />
             <span className="lp-h text-lg">ERP Divino</span>
@@ -137,13 +159,13 @@ export function Checkout() {
           <p className="mt-8 text-[15px] font-semibold text-white/70">Assinar ERP Divino {conteudo.nome}</p>
           <p className="mt-1 flex items-end gap-2">
             <span className="lp-h text-[2.6rem] leading-none">{reais(hoje)}</span>
-            <span className="pb-1 text-sm leading-tight text-white/70">{ciclo === 'anual' ? <>por<br />ano</> : temPromo ? <>no<br />1º mês</> : <>por<br />mês</>}</span>
+            <span className="pb-1 text-sm leading-tight text-white/70">{ehCustomer ? (unicoCustomer > 0 ? <>no<br />1º mês</> : <>por<br />mês</>) : ciclo === 'anual' ? <>por<br />ano</> : temPromo ? <>no<br />1º mês</> : <>por<br />mês</>}</span>
           </p>
           <p className="mt-1.5 text-sm text-white/70">
-            {ciclo === 'anual' ? `${reais(anual / 12)} / mês cobrado anualmente` : temPromo ? `depois ${reais(mensal)} por mês` : 'cobrado todo mês, sem fidelidade'}
+            {ehCustomer ? (unicoCustomer > 0 ? `depois ${reais(mensalCustomer)} por mês` : 'cobrado todo mês, sem fidelidade') : ciclo === 'anual' ? `${reais(anual / 12)} / mês cobrado anualmente` : temPromo ? `depois ${reais(mensal)} por mês` : 'cobrado todo mês, sem fidelidade'}
           </p>
 
-          {!travado && (
+          {!travado && !ehCustomer && (
             <div className="mt-7 inline-grid grid-cols-2 rounded-full bg-white/10 p-1 text-sm font-bold" role="radiogroup" aria-label="Período">
               {(['mensal', 'anual'] as const).map((c) => (
                 <button key={c} type="button" role="radio" aria-checked={ciclo === c} onClick={() => setCiclo(c)}
@@ -154,6 +176,30 @@ export function Checkout() {
             </div>
           )}
 
+          {ehCustomer ? (
+            <>
+              <div className="mt-8 border-b border-white/10 pb-5">
+                <p className="font-bold">ERP Divino Customer · o plano que você montou</p>
+                {customerVazio && <p className="mt-2 rounded-lg bg-red-500/15 p-2.5 text-[13px] text-red-200">Nenhuma função do sistema foi escolhida. <a href="/montar-plano" className="underline">Volte e monte o seu plano</a>.</p>}
+                <ul className="mt-3 grid gap-2 text-[13px]">
+                  {itensCustomer.map((p) => (
+                    <li key={p.codigo} className={`flex justify-between gap-3 ${p.modulo ? 'text-white/80' : 'text-[#f2c94c]'}`}>
+                      <span className="flex gap-2">{p.modulo ? <Check className="mt-0.5 size-4 shrink-0 text-[#ffb366]" /> : <Crown className="mt-0.5 size-4 shrink-0" />}{p.nome}</span>
+                      <span className="whitespace-nowrap">{p.tipo === 'CONSULTA' ? 'orçamento' : p.tipo === 'UNICO' ? `${reais(p.preco)} uma vez` : reais(p.preco)}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <dl className="mt-5 grid gap-3 text-sm">
+                <div className="flex justify-between text-white/75"><dt>Base (acesso, segurança e backup)</dt><dd>{reais(baseCustomer)}</dd></div>
+                <div className="flex justify-between"><dt className="font-semibold">Por mês</dt><dd>{reais(mensalCustomer)}</dd></div>
+                {unicoCustomer > 0 && <div className="flex justify-between text-[#f2c94c]"><dt>Implantação (uma vez)</dt><dd>+ {reais(unicoCustomer)}</dd></div>}
+                <div className="flex justify-between border-t border-white/10 pt-4 text-base font-bold"><dt>Total devido hoje</dt><dd>{reais(hoje)}</dd></div>
+              </dl>
+              {consultaCustomer && <p className="mt-4 text-[13px] text-white/70">A função sob medida tem orçamento à parte: a equipe fala com você depois da compra.</p>}
+            </>
+          ) : (
+            <>
           <div className="mt-8 flex gap-4 border-b border-white/10 pb-6">
             <img src="/divino-assistente-laranja.png" alt="" width="48" height="48" className="size-12 shrink-0 rounded-xl bg-white object-contain p-1" />
             <div className="min-w-0 flex-1">
@@ -175,6 +221,8 @@ export function Checkout() {
           <ul className="mt-8 grid gap-2.5 text-[13px] text-white/75">
             {conteudo.inclui.slice(0, 5).map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-[#f2c94c]" />{i}</li>)}
           </ul>
+            </>
+          )}
         </div>
       </aside>
 
@@ -187,6 +235,25 @@ export function Checkout() {
               <h1 className="lp-h mt-5 text-3xl text-ink-900">Pagamento confirmado!</h1>
               <p className="mt-3 text-ink-700">Mandamos para <b>{estado.email}</b> o link para você criar o seu acesso ao ERP Divino.</p>
               <p className="mt-2 text-sm text-ink-500">Não chegou em alguns minutos? Olhe o spam ou escreva para contato@divinoerp.com.br.</p>
+            </div>
+          ) : estado.t === 'boleto' ? (
+            <div className="text-center">
+              <h1 className="lp-h text-2xl text-ink-900">Seu boleto está pronto</h1>
+              <p className="mt-2 text-ink-700">Valor: <b>{reais(estado.valor)}</b>{estado.boleto.vencimento ? <> · vence em <b>{new Date(estado.boleto.vencimento + 'T12:00:00').toLocaleDateString('pt-BR')}</b></> : null}</p>
+              <a href={estado.boleto.url} target="_blank" rel="noopener" className="mx-auto mt-6 inline-flex items-center gap-2 rounded-xl bg-[#ec6a12] px-6 py-3.5 font-extrabold text-white hover:bg-[#d65c0c]">
+                <FileText className="size-5" /> Abrir o boleto
+              </a>
+              {estado.boleto.linhaDigitavel && (
+                <>
+                  <button type="button" onClick={() => { navigator.clipboard?.writeText(estado.boleto.linhaDigitavel ?? ''); setCopiado(true); window.setTimeout(() => setCopiado(false), 2500) }}
+                    className="mx-auto mt-4 flex items-center gap-2 rounded-xl border border-[#d9dee7] px-5 py-3 text-sm font-bold text-ink-900 hover:border-[#ec6a12]">
+                    {copiado ? <><Check className="size-4 text-leaf-500" /> Código copiado</> : <><Copy className="size-4" /> Copiar código de barras</>}
+                  </button>
+                  <p className="mx-auto mt-3 max-w-sm break-all rounded-xl bg-[#f6f8fb] p-3 text-left font-mono text-[12px] text-ink-500">{estado.boleto.linhaDigitavel}</p>
+                </>
+              )}
+              <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-700"><LoaderCircle className="size-4 animate-spin text-[#ec6a12]" /> Esperando a confirmação do banco…</p>
+              <p className="mt-2 text-xs text-ink-500">A confirmação do boleto leva até 2 dias úteis. Quando o banco confirmar, o link de acesso chega no seu e-mail.</p>
             </div>
           ) : estado.t === 'pix' ? (
             <div className="text-center">
@@ -249,6 +316,11 @@ export function Checkout() {
                   <QrCode className="size-5 text-[#32bcad]" /><span className="font-bold text-ink-900">PIX</span>
                 </button>
                 {forma === 'PIX' && <p className="px-4 pb-4 text-sm text-ink-700">O QR Code aparece no próximo passo. A confirmação é na hora{ciclo === 'anual' ? ' e vale para os 12 meses' : ''}; {ciclo === 'anual' ? 'na renovação' : 'nos próximos meses'} enviamos um novo PIX para o seu e-mail.</p>}
+                <button type="button" role="radio" aria-checked={forma === 'BOLETO'} onClick={() => setForma('BOLETO')} className="flex w-full items-center gap-3 border-t border-[#d9dee7] px-4 py-3.5 text-left">
+                  <span className={`grid size-[18px] place-items-center rounded-full border-2 ${forma === 'BOLETO' ? 'border-[#ec6a12]' : 'border-[#b9c2d0]'}`}>{forma === 'BOLETO' && <span className="size-2 rounded-full bg-[#ec6a12]" />}</span>
+                  <FileText className="size-5 text-ink-700" /><span className="font-bold text-ink-900">Boleto</span>
+                </button>
+                {forma === 'BOLETO' && <p className="px-4 pb-4 text-sm text-ink-700">O boleto vence em 3 dias. O acesso é liberado quando o banco confirma o pagamento (até 2 dias úteis); {ciclo === 'anual' ? 'na renovação' : 'nos próximos meses'} o boleto chega no seu e-mail.</p>}
               </div>
 
               <button type="button" role="checkbox" aria-checked={aceite} onClick={() => setAceite((v) => !v)} className="mt-5 flex items-start gap-3 text-left text-[13px] leading-snug text-ink-700">
@@ -263,8 +335,8 @@ export function Checkout() {
               </button>
 
               {estado.t === 'erro' && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{estado.msg}</p>}
-              <button disabled={estado.t === 'enviando'} className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#ec6a12] px-6 text-base font-extrabold text-white shadow-[0_14px_28px_-12px_rgba(236,106,18,.8)] transition-colors hover:bg-[#d65c0c] disabled:opacity-70">
-                {estado.t === 'enviando' ? <><LoaderCircle className="size-5 animate-spin" /> {forma === 'PIX' ? 'Gerando o PIX…' : 'Processando o pagamento…'}</> : forma === 'PIX' ? `Gerar PIX de ${reais(hoje)}` : `Assinar e pagar ${reais(hoje)}`}
+              <button disabled={estado.t === 'enviando' || customerVazio || (ehCustomer && !precosCustomer)} className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#ec6a12] px-6 text-base font-extrabold text-white shadow-[0_14px_28px_-12px_rgba(236,106,18,.8)] transition-colors hover:bg-[#d65c0c] disabled:opacity-70">
+                {estado.t === 'enviando' ? <><LoaderCircle className="size-5 animate-spin" /> {forma === 'PIX' ? 'Gerando o PIX…' : forma === 'BOLETO' ? 'Gerando o boleto…' : 'Processando o pagamento…'}</> : forma === 'PIX' ? `Gerar PIX de ${reais(hoje)}` : forma === 'BOLETO' ? `Gerar boleto de ${reais(hoje)}` : `Assinar e pagar ${reais(hoje)}`}
               </button>
               <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-ink-500"><Lock className="size-3.5" /> Pagamento seguro processado pelo Asaas. Não guardamos os dados do cartão.</p>
               <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-ink-500"><ShieldCheck className="size-3.5" /> Sem fidelidade no mensal: cancele quando quiser.</p>

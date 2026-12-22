@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, CheckCircle2, Crown, Pencil, Save, Send } from 'lucide-react'
+import { Check, CheckCircle2, Crown, CreditCard, Pencil, Save, Send } from 'lucide-react'
 import { BASE_MENSAL, etiquetaPreco, exclusivos, funcoes, grupos, lerPlano, pesoDe, reais, salvarPlano, totais, type Funcao } from '../lib/montarPlano'
 import { ContatoForm } from './ContatoForm'
 
@@ -48,7 +48,7 @@ function Caixa({ f, marcada, travada, vip = false, onChange }: { f: Funcao; marc
 }
 
 /**
- * /montar-plano: o cliente monta o plano Customer marcando e desmarcando as funções. Cada uma soma um valor de TESTE (lib/montarPlano).
+ * /montar-plano: o cliente monta o plano Customer marcando e desmarcando as funções. Cada uma soma um valor (lib/montarPlano); "Contratar" leva ao /checkout com a lista.
  * Salvar guarda no navegador e trava as caixinhas; Alterar destrava. Enviar manda a lista para a equipe pelo formulário.
  */
 export function MontarPlano() {
@@ -153,12 +153,12 @@ export function MontarPlano() {
               )}
               {total > 0 && (
                 <div className="mt-5 border-t border-white/10 pt-4">
-                  <p className="flex justify-between gap-3 text-[13px] text-[#a9b8d1]"><span>Base (acesso, backup e até 5 usuários)</span><span className="whitespace-nowrap">R$ {BASE_MENSAL}/mês</span></p>
+                  <p className="flex justify-between gap-3 text-[13px] text-[#a9b8d1]"><span>Base (acesso, segurança e backup)</span><span className="whitespace-nowrap">R$ {BASE_MENSAL}/mês</span></p>
                   <p className="mt-3 text-[13px] font-bold uppercase tracking-wide text-[#a9b8d1]">Total por mês</p>
                   <p className="font-extrabold leading-none tracking-tight"><span className="align-top text-lg">R$ </span><span className="text-[2.4rem]">{reais(conta.mensal)}</span></p>
                   {conta.unico > 0 && <p className="mt-2 text-[14px] font-semibold text-[#f2c94c]">+ R$ {reais(conta.unico)} uma vez (implantação)</p>}
                   {conta.consulta && <p className="mt-1 text-[13px] text-[#c9d5e8]">A função sob medida tem orçamento à parte.</p>}
-                  <p className="mt-2 text-[12px] text-[#a9b8d1]">Valores de teste: a equipe confirma o preço final.</p>
+                  <p className="mt-2 text-[12px] text-[#a9b8d1]">Este é o valor cobrado: PIX, boleto ou cartão, sem fidelidade.</p>
                 </div>
               )}
               <div className="mt-6 space-y-3">
@@ -169,9 +169,12 @@ export function MontarPlano() {
                   </>
                 ) : (
                   <>
-                    {!enviar && <button type="button" onClick={abrirEnvio} className={`${BOTAO} ${LARANJA}`}><Send className="size-4" /> Enviar para a equipe</button>}
+                    <a href={`/checkout?plano=customer&funcoes=${[...lista, ...extras].map((f) => f.codigo).join(',')}`} className={`${BOTAO} ${LARANJA}`}>
+                      <CreditCard className="size-4" /> Contratar por R$ {reais(conta.mensal)}/mês
+                    </a>
+                    {!enviar && <button type="button" onClick={abrirEnvio} className={`${BOTAO} ${DISCRETO}`}><Send className="size-4" /> Tirar dúvidas com a equipe</button>}
                     <button type="button" onClick={alterar} className={`${BOTAO} ${DISCRETO}`}><Pencil className="size-4" /> Alterar plano</button>
-                    <p className="text-[13px] leading-relaxed text-[#a9b8d1]">{guardado ? 'Fica salvo neste navegador. A equipe só recebe quando você envia.' : 'O navegador não deixou guardar: o plano vale só enquanto esta página estiver aberta.'}</p>
+                    <p className="text-[13px] leading-relaxed text-[#a9b8d1]">{guardado ? 'Pague com PIX, boleto ou cartão. Fica salvo neste navegador: dá para alterar antes de contratar.' : 'O navegador não deixou guardar: o plano vale só enquanto esta página estiver aberta.'}</p>
                   </>
                 )}
               </div>
@@ -187,7 +190,7 @@ export function MontarPlano() {
               botao="Enviar meu plano"
               assuntoFixo="Plano Customer (personalizado)"
               origem="/montar-plano"
-              anexo={`Plano montado no site (${contagem(total)}):\n${lista.map((f) => `- ${f.nome} (R$ ${f.preco}/mês)`).join('\n')}${extras.length ? `\n\nExclusivos do Customer:\n${extras.map((f) => `- ${f.nome} (${etiquetaPreco(f)})`).join('\n')}` : ''}\n\nBase: R$ ${BASE_MENSAL}/mês\nTotal por mês (teste): R$ ${reais(conta.mensal)}${conta.unico ? `\nUma vez: R$ ${reais(conta.unico)}` : ''}${conta.consulta ? '\nFunção sob medida: orçamento à parte' : ''}`}
+              anexo={`Plano montado no site (${contagem(total)}):\n${lista.map((f) => `- ${f.nome} (R$ ${f.preco}/mês)`).join('\n')}${extras.length ? `\n\nExclusivos do Customer:\n${extras.map((f) => `- ${f.nome} (${etiquetaPreco(f)})`).join('\n')}` : ''}\n\nBase: R$ ${BASE_MENSAL}/mês\nTotal por mês: R$ ${reais(conta.mensal)}${conta.unico ? `\nUma vez: R$ ${reais(conta.unico)}` : ''}${conta.consulta ? '\nFunção sob medida: orçamento à parte' : ''}`}
             />
           </div>
         )}

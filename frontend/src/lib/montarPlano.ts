@@ -3,7 +3,7 @@
 // se uma aba entrar ou sair de lá, mude aqui também.
 
 /**
- * preco: valor de TESTE por mês, em reais. Leve até R$ 5, médio até R$ 15, pesado acima disso.
+ * preco: valor por mês, em reais (os mesmos da tabela customer_precos da API, que é quem calcula a cobrança). Leve até R$ 5, médio até R$ 15, pesado acima disso.
  * Exclusivos do Customer são os mais pesados; unico = pagamento uma vez; sobConsulta = orçamento à parte.
  */
 export type Funcao = { codigo: string; nome: string; texto: string; preco: number; unico?: boolean; sobConsulta?: boolean }
@@ -80,7 +80,7 @@ export const exclusivos: Funcao[] = [
 
 export const funcoes = grupos.flatMap((g) => g.funcoes)
 
-/** TESTE: valor fixo do Customer por mês (acesso, segurança, backup e até 5 usuários). */
+/** Valor fixo do Customer por mês (acesso, segurança e backup). */
 export const BASE_MENSAL = 35
 
 export type Peso = 'Leve' | 'Médio' | 'Pesado' | 'Exclusivo'
