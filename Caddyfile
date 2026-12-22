@@ -28,6 +28,13 @@
         }
         reverse_proxy 127.0.0.1:3001
     }
+    # Sugestões de /sugestoes: mesmo Node, outro destino (sugestoes@) e limite de 5 a cada 15 minutos.
+    handle /api/sugestao {
+        request_body {
+            max_size 16KB
+        }
+        reverse_proxy 127.0.0.1:3001
+    }
     @subpages path /sugestoes /sugestoes/ /demonstracao /demonstracao/ /pro /pro/ /profissional /profissional/ /max /max/ /max/teste /max/teste/ /basico /basico/ /contratar /contratar/ /montar-plano /montar-plano/ /checkout /checkout/
     rewrite @subpages /index.html
     file_server
