@@ -4,7 +4,7 @@ import {
   Bell, ChartColumn, Check, ClipboardCheck, LayoutGrid, ShoppingCart, Users, MessageCircle, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
 } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
-import { brand, comparaPlanos, faq, planos } from '../content'
+import { brand, comparaGrupos, faq, planos } from '../content'
 import { ProvaSocial } from './ProvaSocial'
 import { HeroCarrossel } from './HeroCarrossel'
 import { ContatoForm } from './ContatoForm'
@@ -279,23 +279,23 @@ function CompararCelular() {
       <p className="mt-4 text-center text-sm font-bold text-ink-900">
         {planos[k].nome} · {planos[k].promo
           ? <>R$ {planos[k].promo} no 1º mês <s className="font-medium text-ink-500">R$ {planos[k].preco}</s></>
-          : planos[k].preco ? `R$ ${planos[k].preco}/mês` : 'Sob consulta'}
+          : planos[k].preco ? `R$ ${planos[k].preco}/mês` : 'A partir de R$ 35/mês, você escolhe as abas'}
       </p>
-      {planos[k].personalizado ? (
-        <div className="mt-3 rounded-3xl bg-white p-6 text-center shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]" role="tabpanel">
-          <p className="lp-h text-lg text-ink-900">Customizado para o seu negócio</p>
-          <p className="mt-2 text-sm leading-relaxed text-ink-700">{planos[k].personalizado}</p>
-        </div>
-      ) : (
-      <ul className="mt-3 overflow-hidden rounded-3xl bg-white shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]" role="tabpanel">
-        {comparaPlanos.map((linha) => (
-          <li key={linha.item} className="flex items-center justify-between gap-3 border-t border-[#f1e6db] px-4 py-3 first:border-t-0">
-            <span className={`text-sm ${linha.v[k] === false ? 'text-ink-300 line-through decoration-ink-300/60' : 'text-ink-900'}`}>{linha.item}</span>
-            <span className="shrink-0 text-right"><Valor v={linha.v[k]} /></span>
-          </li>
+      <div className="mt-3 overflow-hidden rounded-3xl bg-white shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]" role="tabpanel">
+        {comparaGrupos.map((g) => (
+          <div key={g.titulo}>
+            <p className="bg-[#fff8f2] px-4 py-2.5 text-xs font-bold uppercase tracking-wide text-ink-700">{g.titulo}</p>
+            <ul>
+              {g.linhas.map((linha) => (
+                <li key={linha.item} className="flex items-center justify-between gap-3 border-t border-[#f1e6db] px-4 py-3">
+                  <span className={`text-sm ${linha.v[k] === false ? 'text-ink-300 line-through decoration-ink-300/60' : 'text-ink-900'}`}>{linha.item}</span>
+                  <span className="max-w-[45%] shrink-0 text-right"><Valor v={linha.v[k]} /></span>
+                </li>
+              ))}
+            </ul>
+          </div>
         ))}
-      </ul>
-      )}
+      </div>
     </div>
   )
 }
@@ -358,38 +358,39 @@ function Planos() {
 
       <div className="mx-auto mt-14 max-w-6xl px-5">
         <h3 className="lp-h text-center text-2xl text-ink-900">Compare os planos</h3>
+        <p className="mx-auto mt-2 max-w-2xl text-center text-sm text-ink-700">Cada linha é uma aba ou um limite do sistema. No Customer, cada aba é opcional e mostra quanto soma na mensalidade.</p>
         <CompararCelular />
         <div className="mt-6 hidden overflow-x-auto rounded-3xl md:block shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]">
-          <table className="w-full min-w-[720px] border-collapse bg-white text-sm">
+          <table className="w-full min-w-[860px] border-collapse bg-white text-sm">
+            <caption className="sr-only">Comparação dos planos Básico, Profissional, Max e Customer</caption>
             <thead>
               <tr className="text-left">
-                <th className="sticky left-0 z-10 bg-white p-4 font-bold text-ink-500">Recurso</th>
+                <th scope="col" className="sticky left-0 z-10 w-[34%] bg-white p-4 font-bold text-ink-500">Recurso</th>
                 {planos.map((p) => (
-                  <th key={p.id} className={`p-4 text-center font-bold ${p.destaque ? 'bg-gold-500 text-white' : 'text-ink-900'}`}>
+                  <th scope="col" key={p.id} className={`p-4 text-center font-bold ${p.destaque ? 'bg-gold-500 text-white' : p.id === 'customer' ? 'bg-[#fff8f2] text-ink-900' : 'text-ink-900'}`}>
                     {p.nome}
                     {p.promo
                       ? <span className="block text-xs font-semibold"><b className="text-sm">R$ {p.promo}</b> 1º mês · <s className="opacity-80">R$ {p.preco}</s></span>
-                      : <span className="block text-xs font-semibold opacity-80">{p.preco ? `R$ ${p.preco}/mês` : 'Sob consulta'}</span>}
+                      : <span className="block text-xs font-semibold opacity-80">{p.preco ? `R$ ${p.preco}/mês` : 'A partir de R$ 35/mês'}</span>}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody>
-              {comparaPlanos.map((linha, r) => (
-                <tr key={linha.item} className="border-t border-[#f1e6db]">
-                  <th scope="row" className="sticky left-0 z-10 bg-white p-4 text-left font-medium text-ink-900">{linha.item}</th>
-                  {linha.v.map((v, k) => (
-                    <td key={k} className={`p-4 text-center ${planos[k].destaque ? 'bg-orange-50' : ''}`}><Valor v={v} destaque={planos[k].destaque} /></td>
-                  ))}
-                  {r === 0 && (
-                    <td rowSpan={comparaPlanos.length} className="w-52 border-l border-[#f1e6db] bg-[#fff8f2] p-6 text-center align-top">
-                      <p className="lp-h text-lg text-ink-900">Customizado</p>
-                      <p className="mt-2 text-[13px] leading-relaxed text-ink-700">Você escolhe cada função: pode ter menos ou mais do que os outros planos.</p>
-                    </td>
-                  )}
+            {comparaGrupos.map((g) => (
+              <tbody key={g.titulo}>
+                <tr className="border-t border-[#f1e6db] bg-[#fff8f2]">
+                  <th scope="colgroup" colSpan={planos.length + 1} className="sticky left-0 px-4 py-3 text-left text-xs font-bold uppercase tracking-wide text-ink-700">{g.titulo}</th>
                 </tr>
-              ))}
-            </tbody>
+                {g.linhas.map((linha) => (
+                  <tr key={linha.item} className="border-t border-[#f1e6db]">
+                    <th scope="row" className="sticky left-0 z-10 bg-white p-4 text-left font-medium text-ink-900">{linha.item}</th>
+                    {linha.v.map((v, k) => (
+                      <td key={k} className={`p-4 text-center ${planos[k].destaque ? 'bg-orange-50' : planos[k].id === 'customer' ? 'bg-[#fffbf7]' : ''}`}><Valor v={v} destaque={planos[k].destaque} /></td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            ))}
           </table>
         </div>
       </div>
