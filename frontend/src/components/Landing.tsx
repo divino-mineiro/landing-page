@@ -280,6 +280,7 @@ function CompararCelular() {
         {planos[k].nome} · {planos[k].promo
           ? <>R$ {planos[k].promo} no 1º mês <s className="font-medium text-ink-500">R$ {planos[k].preco}</s></>
           : planos[k].preco ? `R$ ${planos[k].preco}/mês` : 'Sob consulta'}
+        {planos[k].id !== 'customer' && <span className="block text-xs font-bold text-gold-600">{planos[k].usuarios}</span>}
       </p>
       {planos[k].personalizado ? (
         <div className="mt-3 rounded-3xl bg-white p-6 text-center shadow-[0_25px_55px_-25px_rgba(14,31,58,.35)] ring-1 ring-[#f1e6db]" role="tabpanel">
@@ -377,6 +378,9 @@ function Planos() {
                     {p.promo
                       ? <span className="block text-xs font-semibold"><b className="text-sm">R$ {p.promo}</b> 1º mês · <s className="opacity-80">R$ {p.preco}</s></span>
                       : <span className="block text-xs font-semibold opacity-80">{p.preco ? `R$ ${p.preco}/mês` : 'Sob consulta'}</span>}
+                    {p.id !== 'customer' && (
+                      <span className={`mt-2 inline-block rounded-full px-2.5 py-0.5 text-xs font-bold ${p.destaque ? 'bg-white text-gold-600' : 'bg-orange-100 text-ink-900'}`}>{p.usuarios}</span>
+                    )}
                   </th>
                 ))}
               </tr>
