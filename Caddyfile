@@ -28,7 +28,7 @@
         }
         reverse_proxy 127.0.0.1:3001
     }
-    @subpages path /sugestoes /sugestoes/ /demonstracao /demonstracao/ /pro /pro/ /profissional /profissional/ /max /max/ /max/teste /max/teste/ /basico /basico/ /contratar /contratar/ /montar-plano /montar-plano/
+    @subpages path /sugestoes /sugestoes/ /demonstracao /demonstracao/ /pro /pro/ /profissional /profissional/ /max /max/ /max/teste /max/teste/ /basico /basico/ /contratar /contratar/ /montar-plano /montar-plano/ /checkout /checkout/
     rewrite @subpages /index.html
     file_server
 }

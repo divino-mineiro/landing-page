@@ -9,6 +9,7 @@ import { VendaMax } from './vendas/VendaMax'
 import { VendaBasico } from './vendas/VendaBasico'
 import { Contratar } from './components/Contratar'
 import { MontarPlano } from './components/MontarPlano'
+import { Checkout } from './components/Checkout'
 import { AvisoCookies } from './components/AvisoCookies'
 import { Chatbot } from './components/Chatbot'
 import { useEffect } from 'react'
@@ -35,6 +36,8 @@ function Pagina() {
   if (path === '/contratar') return <Contratar />
   // Customer: o cliente marca e desmarca as funções do plano dele.
   if (path === '/montar-plano') return <MontarPlano />
+  // Página de pagamento própria (cartão ou PIX, mensal ou anual).
+  if (path === '/checkout') return <Checkout />
   // Landings de venda: página fechada, sem o menu do site institucional.
   if (path === '/pro' || path === '/profissional') return <VendaPro />
   if (path === '/max/teste') return <TesteMax />

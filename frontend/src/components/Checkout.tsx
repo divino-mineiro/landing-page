@@ -1,0 +1,277 @@
+// /checkout?plano=profissional&ciclo=mensal — página de pagamento do próprio ERP Divino (no lugar da página do Asaas).
+// Tela dividida: à esquerda o resumo do plano, à direita os dados e o pagamento (cartão ou PIX, mensal ou anual).
+// O cartão vai direto para a API do ERP, que repassa ao Asaas na hora: nada é guardado, nem aqui, nem na API.
+import { ArrowLeft, Check, CheckCircle2, Copy, CreditCard, LoaderCircle, Lock, QrCode, ShieldCheck } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
+import { planos } from '../content'
+import { apiPublica } from '../lib/checkout'
+import { evento } from '../lib/consentimento'
+
+type Ciclo = 'mensal' | 'anual'
+type Forma = 'CARTAO' | 'PIX'
+type PlanoApi = { codigo: string; nome: string; precoMensal: number; precoPrimeiroMes: number | null; precoAnual: number | null; usuariosInclusos: number }
+type Pix = { imagem: string; copiaECola: string; expiraEm?: string }
+type Estado =
+  | { t: 'livre' } | { t: 'enviando' } | { t: 'erro'; msg: string }
+  | { t: 'pix'; compra: string; pix: Pix; valor: number }
+  | { t: 'pago'; email: string }
+
+const CODIGO: Record<string, string> = { basico: 'BASICO', profissional: 'PROFISSIONAL', max: 'MAX' }
+const reais = (v: number) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })
+const digitos = (v: string) => v.replace(/\D/g, '')
+const mascaraDoc = (v: string) => {
+  const d = digitos(v).slice(0, 14)
+  return d.length <= 11
+    ? d.replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d)/, '$1.$2').replace(/(\d{3})(\d{1,2})$/, '$1-$2')
+    : d.replace(/^(\d{2})(\d)/, '$1.$2').replace(/^(\d{2})\.(\d{3})(\d)/, '$1.$2.$3').replace(/\.(\d{3})(\d)/, '.$1/$2').replace(/(\d{4})(\d)/, '$1-$2')
+}
+const mascaraCartao = (v: string) => digitos(v).slice(0, 19).replace(/(\d{4})(?=\d)/g, '$1 ')
+const mascaraValidade = (v: string) => digitos(v).slice(0, 4).replace(/^(\d{2})(\d)/, '$1/$2')
+const mascaraCep = (v: string) => digitos(v).slice(0, 8).replace(/^(\d{5})(\d)/, '$1-$2')
+const mascaraTel = (v: string) => digitos(v).slice(0, 11).replace(/^(\d{2})(\d)/, '($1) $2').replace(/(\d{5})(\d{1,4})$/, '$1-$2')
+
+function bandeira(numero: string): string | null {
+  const n = digitos(numero)
+  if (/^4/.test(n)) return 'Visa'
+  if (/^(5[1-5]|2[2-7])/.test(n)) return 'Mastercard'
+  if (/^3[47]/.test(n)) return 'Amex'
+  if (/^(4011|4312|4389|4514|4576|5041|5066|5067|509|6277|6362|6363|650|6516|6550)/.test(n)) return 'Elo'
+  if (/^(606282|3841)/.test(n)) return 'Hipercard'
+  return null
+}
+
+const caixa = 'rounded-xl border border-[#d9dee7] bg-white'
+const campo = 'w-full bg-transparent px-3.5 py-3 text-[15px] text-ink-900 placeholder:text-[#9aa4b4] outline-none'
+const campoSolto = `${caixa} ${campo} transition-[border-color,box-shadow] hover:border-[#b9c2d0] focus:border-[#ec6a12] focus:ring-2 focus:ring-[#ec6a12]/20`
+const rotulo = 'mb-1.5 block text-[13px] font-bold text-ink-800'
+
+function Campo({ rot, children, className = '' }: { rot: string; children: ReactNode; className?: string }) {
+  return <label className={`block ${className}`}><span className={rotulo}>{rot}</span>{children}</label>
+}
+
+export function Checkout() {
+  const busca = new URLSearchParams(window.location.search)
+  const bruto = (busca.get('plano') ?? 'profissional').toLowerCase()
+  const id = bruto === 'pro' ? 'profissional' : bruto
+  const conteudo = planos.find((p) => p.id === id && p.preco) ?? planos.find((p) => p.id === 'profissional')!
+  const [ciclo, setCiclo] = useState<Ciclo>(busca.get('ciclo') === 'anual' ? 'anual' : 'mensal')
+  const [forma, setForma] = useState<Forma>('CARTAO')
+  const [api, setApi] = useState<PlanoApi | null>(null)
+  const [estado, setEstado] = useState<Estado>({ t: 'livre' })
+  const [doc, setDoc] = useState(''), [tel, setTel] = useState(''), [cartao, setCartao] = useState(''), [validade, setValidade] = useState(''), [cep, setCep] = useState('')
+  const [aceite, setAceite] = useState(false)
+  const [copiado, setCopiado] = useState(false)
+  const email = useRef('')
+
+  useEffect(() => {
+    fetch(`${apiPublica()}/publico/planos`).then((r) => (r.ok ? r.json() : [])).then((l: PlanoApi[]) => {
+      setApi(l.find((p) => p.codigo === CODIGO[conteudo.id]) ?? null)
+    }).catch(() => undefined)
+  }, [conteudo.id])
+
+  // Valores: os da API (o que será cobrado); enquanto carrega, os da landing.
+  const mensal = api?.precoMensal ?? Number(conteudo.preco)
+  const promo = api ? api.precoPrimeiroMes : conteudo.promo ? Number(conteudo.promo) : null
+  const anual = api?.precoAnual ?? Number(conteudo.preco) * 10
+  const temPromo = ciclo === 'mensal' && promo != null && promo < mensal
+  const hoje = ciclo === 'anual' ? anual : temPromo ? promo! : mensal
+  const recorrente = ciclo === 'anual' ? anual : mensal
+  const economia = mensal * 12 - anual
+
+  // PIX: confere a cada 4 s se o Asaas confirmou.
+  useEffect(() => {
+    if (estado.t !== 'pix') return
+    const t = window.setInterval(async () => {
+      try {
+        const r = await fetch(`${apiPublica()}/publico/compras/${estado.compra}`)
+        const c = await r.json()
+        if (c.situacao === 'PAGA') {
+          evento('purchase', { currency: 'BRL', value: estado.valor, items: [{ item_id: conteudo.id, item_name: conteudo.nome }] })
+          setEstado({ t: 'pago', email: email.current })
+        }
+      } catch { /* tenta de novo */ }
+    }, 4000)
+    return () => window.clearInterval(t)
+  }, [estado, conteudo.id, conteudo.nome])
+
+  async function pagar(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    if (!aceite) { setEstado({ t: 'erro', msg: 'Para continuar, aceite os termos de uso e a política de privacidade.' }); return }
+    const f = new FormData(e.currentTarget)
+    const [mes, ano] = validade.split('/')
+    email.current = String(f.get('email') ?? '')
+    const dados: Record<string, unknown> = {
+      plano: CODIGO[conteudo.id], ciclo: ciclo.toUpperCase(), forma,
+      empresa: f.get('empresa'), documento: doc, nome: f.get('nome'), email: email.current, telefone: tel,
+    }
+    if (forma === 'CARTAO') Object.assign(dados, {
+      cep, numeroEndereco: f.get('numeroEndereco'), cartaoTitular: f.get('titular'), cartaoNumero: cartao, cartaoMes: mes, cartaoAno: ano, cartaoCvv: f.get('cvv'),
+    })
+    setEstado({ t: 'enviando' })
+    evento('begin_checkout', { currency: 'BRL', value: hoje, items: [{ item_id: conteudo.id, item_name: conteudo.nome }] })
+    try {
+      const r = await fetch(`${apiPublica()}/publico/compras/checkout`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
+      const c = await r.json().catch(() => ({}))
+      if (!r.ok) { setEstado({ t: 'erro', msg: c.detail || 'Não foi possível concluir o pagamento. Confira os dados e tente de novo.' }); return }
+      if (c.pix) { setEstado({ t: 'pix', compra: c.compra, pix: c.pix, valor: c.valor }); return }
+      evento('purchase', { currency: 'BRL', value: c.valor, items: [{ item_id: conteudo.id, item_name: conteudo.nome }] })
+      setEstado({ t: 'pago', email: email.current })
+    } catch {
+      setEstado({ t: 'erro', msg: 'Sem conexão com o servidor. Tente de novo em instantes.' })
+    }
+  }
+
+  const marca = useMemo(() => bandeira(cartao), [cartao])
+  const travado = estado.t === 'pix' || estado.t === 'pago'
+
+  return (
+    <div className="min-h-svh bg-white lg:grid lg:grid-cols-2">
+      {/* Resumo (esquerda) */}
+      <aside className="bg-[#0e1f3a] px-6 py-8 text-white sm:px-10 lg:min-h-svh lg:py-14">
+        <div className="mx-auto max-w-md lg:ml-auto lg:mr-14">
+          <a href="/contratar" className="inline-flex items-center gap-2 text-white/90 hover:text-white" aria-label="Voltar para os planos">
+            <ArrowLeft className="size-4" />
+            <img src="/divino-d-laranja.webp" alt="" width="28" height="28" className="size-7" />
+            <span className="lp-h text-lg">ERP Divino</span>
+          </a>
+          <p className="mt-8 text-[15px] font-semibold text-white/70">Assinar ERP Divino {conteudo.nome}</p>
+          <p className="mt-1 flex items-end gap-2">
+            <span className="lp-h text-[2.6rem] leading-none">{reais(hoje)}</span>
+            <span className="pb-1 text-sm leading-tight text-white/70">{ciclo === 'anual' ? <>por<br />ano</> : temPromo ? <>no<br />1º mês</> : <>por<br />mês</>}</span>
+          </p>
+          <p className="mt-1.5 text-sm text-white/70">
+            {ciclo === 'anual' ? `${reais(anual / 12)} / mês cobrado anualmente` : temPromo ? `depois ${reais(mensal)} por mês` : 'cobrado todo mês, sem fidelidade'}
+          </p>
+
+          {!travado && (
+            <div className="mt-7 inline-grid grid-cols-2 rounded-full bg-white/10 p-1 text-sm font-bold" role="radiogroup" aria-label="Período">
+              {(['mensal', 'anual'] as const).map((c) => (
+                <button key={c} type="button" role="radio" aria-checked={ciclo === c} onClick={() => setCiclo(c)}
+                  className={`rounded-full px-5 py-2 transition-colors ${ciclo === c ? 'bg-white text-[#0e1f3a]' : 'text-white/80 hover:text-white'}`}>
+                  {c === 'mensal' ? 'Mensal' : <>Anual <span className={`ml-1 rounded-full px-1.5 py-0.5 text-[10px] ${ciclo === c ? 'bg-[#ec6a12] text-white' : 'bg-[#f2c94c] text-[#0e1f3a]'}`}>2 meses grátis</span></>}
+                </button>
+              ))}
+            </div>
+          )}
+
+          <div className="mt-8 flex gap-4 border-b border-white/10 pb-6">
+            <img src="/divino-assistente-laranja.png" alt="" width="48" height="48" className="size-12 shrink-0 rounded-xl bg-white object-contain p-1" />
+            <div className="min-w-0 flex-1">
+              <div className="flex items-start justify-between gap-3">
+                <p className="font-bold">ERP Divino {conteudo.nome}</p>
+                <p className="font-bold">{reais(recorrente)}</p>
+              </div>
+              <p className="mt-0.5 text-[13px] leading-snug text-white/65">{conteudo.descricao} {conteudo.usuarios}.</p>
+              <p className="mt-1 text-[13px] text-white/65">{ciclo === 'anual' ? 'Cobrado anualmente' : 'Cobrado mensalmente'}</p>
+            </div>
+          </div>
+          <dl className="mt-5 grid gap-3 text-sm">
+            <div className="flex justify-between"><dt className="font-semibold">Subtotal</dt><dd>{reais(ciclo === 'anual' ? mensal * 12 : recorrente)}</dd></div>
+            {ciclo === 'anual' && <div className="flex justify-between text-[#f2c94c]"><dt>2 meses grátis</dt><dd>− {reais(economia)}</dd></div>}
+            {temPromo && <div className="flex justify-between text-[#f2c94c]"><dt>Promoção do 1º mês</dt><dd>− {reais(mensal - promo!)}</dd></div>}
+            <div className="flex justify-between text-white/65"><dt>Impostos</dt><dd>{reais(0)}</dd></div>
+            <div className="flex justify-between border-t border-white/10 pt-4 text-base font-bold"><dt>Total devido hoje</dt><dd>{reais(hoje)}</dd></div>
+          </dl>
+          <ul className="mt-8 grid gap-2.5 text-[13px] text-white/75">
+            {conteudo.inclui.slice(0, 5).map((i) => <li key={i} className="flex gap-2"><Check className="mt-0.5 size-4 shrink-0 text-[#f2c94c]" />{i}</li>)}
+          </ul>
+        </div>
+      </aside>
+
+      {/* Pagamento (direita) */}
+      <main className="px-6 py-8 sm:px-10 lg:py-14">
+        <div className="mx-auto max-w-md lg:ml-14 lg:mr-auto">
+          {estado.t === 'pago' ? (
+            <div className="pt-10 text-center" role="status">
+              <CheckCircle2 className="mx-auto size-16 text-leaf-500" />
+              <h1 className="lp-h mt-5 text-3xl text-ink-900">Pagamento confirmado!</h1>
+              <p className="mt-3 text-ink-700">Mandamos para <b>{estado.email}</b> o link para você criar o seu acesso ao ERP Divino.</p>
+              <p className="mt-2 text-sm text-ink-500">Não chegou em alguns minutos? Olhe o spam ou escreva para contato@divinoerp.com.br.</p>
+            </div>
+          ) : estado.t === 'pix' ? (
+            <div className="text-center">
+              <h1 className="lp-h text-2xl text-ink-900">Pague com PIX</h1>
+              <p className="mt-2 text-ink-700">Abra o app do seu banco e leia o QR Code, ou copie o código. Valor: <b>{reais(estado.valor)}</b></p>
+              <img src={`data:image/png;base64,${estado.pix.imagem}`} alt="QR Code do PIX" width="240" height="240" className="mx-auto mt-6 size-60 rounded-2xl border border-[#d9dee7] p-2" />
+              <button type="button" onClick={() => { navigator.clipboard?.writeText(estado.pix.copiaECola); setCopiado(true); window.setTimeout(() => setCopiado(false), 2500) }}
+                className="mx-auto mt-5 inline-flex items-center gap-2 rounded-xl border border-[#d9dee7] px-5 py-3 text-sm font-bold text-ink-900 hover:border-[#ec6a12]">
+                {copiado ? <><Check className="size-4 text-leaf-500" /> Código copiado</> : <><Copy className="size-4" /> Copiar código PIX</>}
+              </button>
+              <p className="mx-auto mt-3 max-w-sm break-all rounded-xl bg-[#f6f8fb] p-3 text-left font-mono text-[11px] text-ink-500">{estado.pix.copiaECola}</p>
+              <p className="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-ink-700"><LoaderCircle className="size-4 animate-spin text-[#ec6a12]" /> Esperando a confirmação do pagamento…</p>
+              <p className="mt-2 text-xs text-ink-500">Esta tela atualiza sozinha. Depois de pagar, o link de acesso chega no seu e-mail.</p>
+            </div>
+          ) : (
+            <form onSubmit={pagar} noValidate={false}>
+              <h1 className="text-[15px] font-bold text-ink-900">Seus dados</h1>
+              <div className="mt-3 grid gap-3">
+                <Campo rot="Nome da empresa"><input name="empresa" required maxLength={160} autoComplete="organization" className={campoSolto} placeholder="Ex.: Restaurante Sabor da Vila" /></Campo>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Campo rot="CPF ou CNPJ"><input value={doc} onChange={(e) => setDoc(mascaraDoc(e.target.value))} required inputMode="numeric" className={campoSolto} placeholder="00.000.000/0000-00" /></Campo>
+                  <Campo rot="WhatsApp"><input value={tel} onChange={(e) => setTel(mascaraTel(e.target.value))} required type="tel" inputMode="tel" autoComplete="tel" className={campoSolto} placeholder="(11) 90000-0000" /></Campo>
+                </div>
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <Campo rot="Seu nome"><input name="nome" required maxLength={120} autoComplete="name" className={campoSolto} placeholder="Nome e sobrenome" /></Campo>
+                  <Campo rot="E-mail (seu acesso)"><input name="email" type="email" required maxLength={160} autoComplete="email" className={campoSolto} placeholder="voce@empresa.com.br" /></Campo>
+                </div>
+              </div>
+
+              <h2 className="mt-7 text-[15px] font-bold text-ink-900">Forma de pagamento</h2>
+              <div className={`mt-3 overflow-hidden ${caixa}`} role="radiogroup" aria-label="Forma de pagamento">
+                <button type="button" role="radio" aria-checked={forma === 'CARTAO'} onClick={() => setForma('CARTAO')} className="flex w-full items-center gap-3 px-4 py-3.5 text-left">
+                  <span className={`grid size-[18px] place-items-center rounded-full border-2 ${forma === 'CARTAO' ? 'border-[#ec6a12]' : 'border-[#b9c2d0]'}`}>{forma === 'CARTAO' && <span className="size-2 rounded-full bg-[#ec6a12]" />}</span>
+                  <CreditCard className="size-5 text-ink-700" /><span className="font-bold text-ink-900">Cartão de crédito</span>
+                </button>
+                {forma === 'CARTAO' && (
+                  <div className="grid gap-3 px-4 pb-4">
+                    <div>
+                      <span className={rotulo}>Dados do cartão</span>
+                      <div className={`${caixa} divide-y divide-[#d9dee7] focus-within:border-[#ec6a12] focus-within:ring-2 focus-within:ring-[#ec6a12]/20`}>
+                        <div className="flex items-center">
+                          <input value={cartao} onChange={(e) => setCartao(mascaraCartao(e.target.value))} required inputMode="numeric" autoComplete="cc-number" aria-label="Número do cartão" className={campo} placeholder="Número do cartão" />
+                          <span className="mr-3 shrink-0 rounded-md bg-[#f1f3f7] px-2 py-1 text-[11px] font-extrabold text-ink-700">{marca ?? 'VISA · MASTER · ELO'}</span>
+                        </div>
+                        <div className="grid grid-cols-2 divide-x divide-[#d9dee7]">
+                          <input value={validade} onChange={(e) => setValidade(mascaraValidade(e.target.value))} required inputMode="numeric" autoComplete="cc-exp" aria-label="Validade" className={campo} placeholder="MM / AA" />
+                          <input name="cvv" required inputMode="numeric" maxLength={4} autoComplete="cc-csc" aria-label="Código de segurança" className={campo} placeholder="Código de segurança" />
+                        </div>
+                      </div>
+                    </div>
+                    <Campo rot="Nome no cartão"><input name="titular" required maxLength={120} autoComplete="cc-name" className={campoSolto} placeholder="Nome e sobrenome" /></Campo>
+                    <div className="grid grid-cols-2 gap-3">
+                      <Campo rot="CEP do titular"><input value={cep} onChange={(e) => setCep(mascaraCep(e.target.value))} required inputMode="numeric" autoComplete="postal-code" className={campoSolto} placeholder="00000-000" /></Campo>
+                      <Campo rot="Número do endereço"><input name="numeroEndereco" required maxLength={20} className={campoSolto} placeholder="Ex.: 120" /></Campo>
+                    </div>
+                  </div>
+                )}
+                <button type="button" role="radio" aria-checked={forma === 'PIX'} onClick={() => setForma('PIX')} className="flex w-full items-center gap-3 border-t border-[#d9dee7] px-4 py-3.5 text-left">
+                  <span className={`grid size-[18px] place-items-center rounded-full border-2 ${forma === 'PIX' ? 'border-[#ec6a12]' : 'border-[#b9c2d0]'}`}>{forma === 'PIX' && <span className="size-2 rounded-full bg-[#ec6a12]" />}</span>
+                  <QrCode className="size-5 text-[#32bcad]" /><span className="font-bold text-ink-900">PIX</span>
+                </button>
+                {forma === 'PIX' && <p className="px-4 pb-4 text-sm text-ink-700">O QR Code aparece no próximo passo. A confirmação é na hora{ciclo === 'anual' ? ' e vale para os 12 meses' : ''}; {ciclo === 'anual' ? 'na renovação' : 'nos próximos meses'} enviamos um novo PIX para o seu e-mail.</p>}
+              </div>
+
+              <button type="button" role="checkbox" aria-checked={aceite} onClick={() => setAceite((v) => !v)} className="mt-5 flex items-start gap-3 text-left text-[13px] leading-snug text-ink-700">
+                <span className={`mt-0.5 grid size-[18px] shrink-0 place-items-center rounded-[5px] border-2 transition-colors ${aceite ? 'border-[#ec6a12] bg-[#ec6a12] text-white' : 'border-[#b9c2d0] bg-white'}`}>
+                  {aceite && <Check className="size-3" strokeWidth={3.5} />}
+                </span>
+                <span>
+                  Ao assinar, você autoriza o ERP Divino a cobrar {reais(recorrente)} {ciclo === 'anual' ? 'por ano' : 'por mês'}{temPromo ? ` a partir do 2º mês` : ''} até o cancelamento, de acordo com os{' '}
+                  <a href="/docs/termos-de-uso.pdf" target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()} className="font-bold text-[#dc5a0c] underline">termos de uso</a> e a{' '}
+                  <a href="/docs/politica-de-privacidade.pdf" target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()} className="font-bold text-[#dc5a0c] underline">política de privacidade</a>.
+                </span>
+              </button>
+
+              {estado.t === 'erro' && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{estado.msg}</p>}
+              <button disabled={estado.t === 'enviando'} className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#ec6a12] px-6 text-base font-extrabold text-white shadow-[0_14px_28px_-12px_rgba(236,106,18,.8)] transition-colors hover:bg-[#d65c0c] disabled:opacity-70">
+                {estado.t === 'enviando' ? <><LoaderCircle className="size-5 animate-spin" /> {forma === 'PIX' ? 'Gerando o PIX…' : 'Processando o pagamento…'}</> : forma === 'PIX' ? `Gerar PIX de ${reais(hoje)}` : `Assinar e pagar ${reais(hoje)}`}
+              </button>
+              <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-ink-500"><Lock className="size-3.5" /> Pagamento seguro processado pelo Asaas. Não guardamos os dados do cartão.</p>
+              <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-ink-500"><ShieldCheck className="size-3.5" /> Sem fidelidade no mensal: cancele quando quiser.</p>
+            </form>
+          )}
+        </div>
+      </main>
+    </div>
+  )
+}

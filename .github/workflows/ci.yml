@@ -24,7 +24,7 @@ jobs:
           url=http://127.0.0.1:9090
           curl -fsS --retry 15 --retry-all-errors --retry-delay 1 --max-time 3 "$url/" -o /tmp/landing.html
           grep -F 'ERP Divino' /tmp/landing.html
-          for page in sugestoes demonstracao pro profissional contratar montar-plano; do
+          for page in sugestoes demonstracao pro profissional contratar montar-plano checkout; do
             curl -fsS "$url/$page" -o "/tmp/$page.html"
             cmp /tmp/landing.html "/tmp/$page.html"
           done
