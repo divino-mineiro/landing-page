@@ -5,6 +5,7 @@
 @intro Ela vale para o site www.divinoerp.com.br, o sistema ERP Divino, o ponto pelo tablet e os demais serviços do ERP Divino, e segue a Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018, a LGPD) e o Marco Civil da Internet (Lei nº 12.965/2014). Leia também os [Termos de uso](/docs/termos-de-uso.pdf).
 
 # Quem cuida dos seus dados
+- O ERP Divino é um produto da **ZINID TECNOLOGIA DA INFORMACAO UNIPESSOAL LTDA, inscrita no CNPJ sob o nº 57.784.934/0001-89, com sede na Alameda Rio Negro, 503, Sala 2020, Alphaville Centro Industrial e Empresarial, Barueri/SP, CEP 06454-000**, responsável pelo tratamento descrito nesta Política.
 - O ERP Divino tem dois papéis diferentes, conforme o dado:
 - **Controlador:** dos dados de quem visita o site, fala com a equipe, contrata um plano ou administra a conta. Nesses casos, nós decidimos como os dados são usados.
 - **Operador:** dos dados que cada empresa cliente coloca no sistema sobre a própria equipe, fornecedores e clientes, como funcionários, colaboradores, registros de ponto e fotos de tarefas. Nesses casos, a empresa cliente é a controladora e nós tratamos os dados por conta dela, seguindo as instruções dela.
@@ -91,4 +92,5 @@
 
 # Contato
 - Encarregado de dados e dúvidas sobre privacidade: contato@divinoerp.com.br.
+- Controlador: ZINID TECNOLOGIA DA INFORMACAO UNIPESSOAL LTDA, CNPJ 57.784.934/0001-89, Alameda Rio Negro, 503, Sala 2020, Alphaville Centro Industrial e Empresarial, Barueri/SP, CEP 06454-000.
 - Site: www.divinoerp.com.br. Sistema: admin.divinoerp.com.br.

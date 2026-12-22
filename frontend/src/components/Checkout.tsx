@@ -3,6 +3,8 @@
 // (a API calcula com a tabela dela; aqui só mostramos).
 // Tela dividida: à esquerda o resumo do plano, à direita os dados e o pagamento (cartão ou PIX, mensal ou anual).
 // O cartão vai direto para a API do ERP, que repassa ao Asaas na hora: nada é guardado, nem aqui, nem na API.
+import { abrirJuridico } from './PoliticasJuridicas'
+import { empresa } from '../lib/empresa'
 import { ArrowLeft, Check, CheckCircle2, Copy, CreditCard, Crown, FileText, LoaderCircle, Lock, QrCode, ShieldCheck, Users } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { planos } from '../content'
@@ -343,6 +345,13 @@ export function Checkout() {
               </button>
               <p className="mt-4 flex items-center justify-center gap-1.5 text-xs text-ink-500"><Lock className="size-3.5" /> Pagamento seguro processado pelo Asaas. Não guardamos os dados do cartão.</p>
               <p className="mt-1 flex items-center justify-center gap-1.5 text-xs text-ink-500"><ShieldCheck className="size-3.5" /> Sem fidelidade no mensal: cancele quando quiser.</p>
+              <p className="mt-4 flex items-center justify-center gap-3 text-xs text-ink-500">
+                <span className="font-semibold">Pagamento pelo Asaas</span><span className="h-3 w-px bg-ink-300" aria-hidden />
+                <button type="button" onClick={abrirJuridico} className="underline underline-offset-2 hover:text-ink-900">Jurídico</button>
+                <span className="h-3 w-px bg-ink-300" aria-hidden />
+                <a href="/docs/termos-de-uso.pdf" target="_blank" rel="noopener" className="underline underline-offset-2 hover:text-ink-900">Termos</a>
+              </p>
+              <p className="mt-3 text-center text-[11px] leading-relaxed text-ink-500">{empresa.razaoSocial} · <span className="whitespace-nowrap">CNPJ {empresa.cnpj}</span></p>
             </form>
           )}
         </div>

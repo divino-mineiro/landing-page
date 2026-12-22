@@ -30,6 +30,9 @@ export default function App() {
 
 function Pagina() {
   const path = window.location.pathname.replace(/\/$/, '')
+  // Termos e Privacidade valem pelos PDFs oficiais (com a Zinid e o CNPJ): os endereços antigos levam direto a eles.
+  const docLegal: Record<string, string> = { '/termos-de-uso': '/docs/termos-de-uso.pdf', '/privacidade': '/docs/politica-de-privacidade.pdf' }
+  if (docLegal[path]) { window.location.replace(docLegal[path]); return null }
   if (isSitePage(path)) return <SitePage path={path} />
   if (path === '/demonstracao') return <Demonstracao />
   // Botões "Contratar" sem plano: escolha do plano, cada um direto ao pagamento do Asaas.

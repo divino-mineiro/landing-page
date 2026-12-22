@@ -8,6 +8,9 @@ import { DashboardScreen } from '../components/screens'
 import { BoletoModal, SolicitacoesMobile } from '../components/screens2'
 import { abrirPreferencias, evento } from '../lib/consentimento'
 import { linkCheckout } from '../lib/checkout'
+import { LinhaLegal } from '../components/LinhaLegal'
+import { abrirJuridico } from '../components/PoliticasJuridicas'
+import { empresa } from '../lib/empresa'
 import { ABRIR_LEGAL, TextoLegal, abrirLegal, type Legal } from './TextoLegal'
 import { abas, cresceu, dores, duvidas, grupos, hero, oferta, passos, type Grupo } from './basico'
 
@@ -365,13 +368,15 @@ function Rodape() {
     <footer className="bg-ink-900 py-8 pb-24 text-sm text-ink-300 md:pb-8">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 md:flex-row md:items-center md:justify-between">
         <Logo light href={null} />
-        <nav className="flex gap-6" aria-label="Rodapé">
+        <nav className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Rodapé">
           <button type="button" onClick={() => abrirLegal('/termos-de-uso')} className="hover:text-paper">Termos de uso</button>
           <button type="button" onClick={() => abrirLegal('/privacidade')} className="hover:text-paper">Privacidade</button>
+          <button type="button" onClick={abrirJuridico} className="hover:text-paper">Jurídico</button>
           <button type="button" onClick={abrirPreferencias} className="hover:text-paper">Cookies</button>
         </nav>
-        <p>{brand.name} · <a href={`mailto:${brand.email}`} className="hover:text-paper">{brand.email}</a></p>
+        <p><a href={`mailto:${empresa.email}`} className="hover:text-paper">{empresa.email}</a> · <span className="whitespace-nowrap">WhatsApp {empresa.telefone}</span></p>
       </div>
+      <LinhaLegal className="mx-auto mt-6 max-w-6xl px-5" />
     </footer>
   )
 }

@@ -4,6 +4,10 @@
 @intro Estes Termos de uso regulam o acesso e o uso do site www.divinoerp.com.br, do sistema ERP Divino (admin.divinoerp.com.br), do ponto pelo tablet e dos demais serviços do ERP Divino (juntos, o "Serviço").
 @intro Ao contratar um plano, começar um teste grátis, criar uma conta ou usar o Serviço, você declara que leu, entendeu e concorda com estes Termos e com a [Política de privacidade](/docs/politica-de-privacidade.pdf). Se não concordar, não use o Serviço.
 
+# Quem somos
+- O ERP Divino é um produto da **ZINID TECNOLOGIA DA INFORMACAO UNIPESSOAL LTDA, inscrita no CNPJ sob o nº 57.784.934/0001-89, com sede na Alameda Rio Negro, 503, Sala 2020, Alphaville Centro Industrial e Empresarial, Barueri/SP, CEP 06454-000** (neste documento, "ERP Divino", "nós" ou "a gente").
+- Atendimento: contato@divinoerp.com.br e WhatsApp (11) 91235-3038. Assuntos de cobrança e pagamento: financeiro@divinoerp.com.br.
+
 # Sobre o Serviço
 - O ERP Divino é um sistema de gestão na nuvem para empresas com equipe: restaurantes, bares, lanchonetes, comércio, serviços e outros negócios. Ele roda no navegador do computador, do tablet e do celular, sem instalação.
 - O Serviço reúne, conforme o plano contratado: visão geral com gráficos, mural, fornecedores e prestadores, solicitações e compras, boletos, PIX e despesas fixas, CMV e preços por nota fiscal, estoque, inventário e ficha técnica, tarefas, agenda, zona de tarefas e ranking, colaboradores, calendário de escala, motoboys e diaristas, financeiro e DRE, uso pessoal, ponto com reconhecimento facial, relatórios, usuários, grupos de acesso, auditoria e assistente guiado.
@@ -132,7 +136,7 @@
 
 # Lei aplicável e foro
 - Estes Termos seguem as leis do Brasil.
-- Quando o Contratante for consumidor, fica eleito o foro do seu domicílio. Nos demais casos, fica eleito o foro da sede do ERP Divino, com renúncia a qualquer outro.
+- Quando o Contratante for consumidor, fica eleito o foro do seu domicílio. Nos demais casos, fica eleito o foro da sede do ERP Divino (Barueri/SP), com renúncia a qualquer outro.
 - Antes de recorrer à Justiça, procure a equipe: a maioria das questões se resolve rápido pelo atendimento.
 
 # Disposições gerais
@@ -142,5 +146,7 @@
 - Estes Termos, a Política de privacidade e, quando houver, a proposta do plano Customer formam o acordo completo entre as partes sobre o Serviço.
 
 # Contato
-- Dúvidas, pedidos e avisos sobre estes Termos: contato@divinoerp.com.br.
+- Dúvidas, pedidos e avisos sobre estes Termos: contato@divinoerp.com.br ou WhatsApp (11) 91235-3038.
+- Cobrança e pagamentos: financeiro@divinoerp.com.br.
+- Endereço: Alameda Rio Negro, 503, Sala 2020, Alphaville Centro Industrial e Empresarial, Barueri/SP, CEP 06454-000.
 - Site: www.divinoerp.com.br. Sistema: admin.divinoerp.com.br.
