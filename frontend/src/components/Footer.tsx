@@ -4,8 +4,8 @@ import { abrirPreferencias } from '../lib/consentimento'
 
 const links = [
   { label: 'Sugestões', href: '/sugestoes' },
-  { label: 'Termos de uso', href: '/termos-de-uso' },
-  { label: 'Privacidade', href: '/privacidade' },
+  { label: 'Termos de uso', href: '/docs/termos-de-uso.pdf' },
+  { label: 'Privacidade', href: '/docs/politica-de-privacidade.pdf' },
 ]
 
 export function Footer() {

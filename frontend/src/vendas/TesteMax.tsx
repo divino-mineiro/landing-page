@@ -109,7 +109,7 @@ export function TesteMax() {
               <span className={`mt-0.5 grid size-5 shrink-0 place-items-center rounded-md border-2 transition-colors ${aceite ? 'border-[#ec6a12] bg-[#ec6a12] text-white' : 'border-[#e8c9ad] bg-white'}`}>
                 {aceite && <svg viewBox="0 0 12 12" className="size-3"><path d="M2 6.5 5 9l5-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>}
               </span>
-              <span>Li e aceito os <a href="/termos-de-uso" target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()} className="font-bold text-[#dc5a0c] underline">termos de uso</a> e autorizo a cobrança de R$ {oferta.preco}/mês a partir do 8º dia.</span>
+              <span>Li e aceito os <a href="/docs/termos-de-uso.pdf" target="_blank" rel="noopener" onClick={(e) => e.stopPropagation()} className="font-bold text-[#dc5a0c] underline">termos de uso</a> e autorizo a cobrança de R$ {oferta.preco}/mês a partir do 8º dia.</span>
             </button>
             {estado.t === 'erro' && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{estado.msg}</p>}
             <button disabled={estado.t === 'enviando'} className="mt-6 inline-flex min-h-14 w-full items-center justify-center gap-2 rounded-2xl bg-[#ec6a12] px-6 text-base font-extrabold uppercase tracking-wide text-white shadow-[0_16px_30px_-12px_rgba(236,106,18,.8)] transition-colors hover:bg-[#d65c0c] disabled:opacity-70">

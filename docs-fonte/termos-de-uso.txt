@@ -1,0 +1,146 @@
+@titulo Termos de uso
+@arquivo termos-de-uso
+@atualizado dezembro de 2026
+@intro Estes Termos de uso regulam o acesso e o uso do site www.divinoerp.com.br, do sistema ERP Divino (admin.divinoerp.com.br), do ponto pelo tablet e dos demais serviços do ERP Divino (juntos, o "Serviço").
+@intro Ao contratar um plano, começar um teste grátis, criar uma conta ou usar o Serviço, você declara que leu, entendeu e concorda com estes Termos e com a [Política de privacidade](/docs/politica-de-privacidade.pdf). Se não concordar, não use o Serviço.
+
+# Sobre o Serviço
+- O ERP Divino é um sistema de gestão na nuvem para empresas com equipe: restaurantes, bares, lanchonetes, comércio, serviços e outros negócios. Ele roda no navegador do computador, do tablet e do celular, sem instalação.
+- O Serviço reúne, conforme o plano contratado: visão geral com gráficos, mural, fornecedores e prestadores, solicitações e compras, boletos, PIX e despesas fixas, CMV e preços por nota fiscal, estoque, inventário e ficha técnica, tarefas, agenda, zona de tarefas e ranking, colaboradores, calendário de escala, motoboys e diaristas, financeiro e DRE, uso pessoal, ponto com reconhecimento facial, relatórios, usuários, grupos de acesso, auditoria e assistente guiado.
+- O ERP Divino é uma ferramenta de organização e controle. Ele não substitui contador, advogado, departamento pessoal nem sistema fiscal, e não garante resultado financeiro para a sua empresa.
+- Podemos atualizar, melhorar, trocar de lugar ou encerrar funções do Serviço. Quando uma mudança tirar algo essencial do plano que você paga, avisaremos antes pelo e-mail do administrador da conta.
+
+# Definições
+- **Contratante:** a pessoa física ou jurídica que contrata o plano e responde pela conta da empresa no Serviço.
+- **Administrador:** o usuário indicado pelo Contratante para gerenciar a conta, os usuários, os grupos de acesso e o plano.
+- **Usuário:** cada pessoa que entra no sistema com login próprio, criada pelo Administrador.
+- **Colaborador:** pessoa da equipe cadastrada pela empresa para receber tarefas, bater ponto ou aparecer na escala, com ou sem login.
+- **Dados da empresa:** tudo o que o Contratante e seus usuários colocam no Serviço, como cadastros, fotos, notas, extratos, registros de ponto e anotações.
+
+# Mudanças nestes Termos
+- Podemos alterar estes Termos para refletir mudanças no Serviço, nos planos ou na lei. A data da última atualização fica no topo deste documento.
+- Mudanças relevantes serão avisadas com pelo menos 15 dias de antecedência pelo e-mail do Administrador ou por aviso dentro do sistema. Continuar usando o Serviço depois desse prazo significa aceitar a nova versão.
+- Se não concordar com a nova versão, você pode cancelar o plano antes de ela valer, sem multa.
+
+# Quem pode contratar
+- O Serviço é voltado a empresas e profissionais. Para contratar, é preciso ter 18 anos ou mais, capacidade civil e um CPF ou CNPJ válido.
+- Quem contrata em nome de uma empresa declara ter poderes para isso. A empresa responde pela contratação e pelo uso feito pelos seus usuários.
+- Menores de 18 anos podem usar o sistema apenas como funcionários ou colaboradores da empresa contratante, nos limites da legislação trabalhista, e nunca como Contratante ou Administrador.
+
+# Conta, logins e acessos
+- Cada usuário tem login próprio, com e-mail e senha. O e-mail de login é único no Serviço: um mesmo e-mail não pode estar em duas empresas.
+- O login é pessoal. Não compartilhe senha. O Administrador é responsável por criar, desativar e definir o que cada usuário pode ver e fazer, pelos grupos de acesso.
+- A sessão sai sozinha depois de um tempo sem uso, configurado pela empresa. Contas do tablet do ponto ficam conectadas de propósito e devem ser usadas só no aparelho do ponto.
+- Avise-nos imediatamente pelo e-mail contato@divinoerp.com.br se perceber uso indevido da conta. Podemos bloquear tentativas de acesso suspeitas para proteger a empresa.
+- O login do sistema da empresa é diferente do acesso da equipe interna do ERP Divino. Nunca pedimos a sua senha por telefone, WhatsApp ou e-mail.
+
+# Planos, limites e usuários extras
+- Os planos à venda, seus preços, módulos e limites estão no site, na página de planos e na página de contratação. O que vale para a sua conta é o plano registrado no momento da contratação ou da última mudança.
+- Cada plano tem um número de usuários inclusos e, quando houver, limites de funcionários no ponto e de tablets do ponto. O sistema impede novos acessos acima do limite, mas nunca desliga quem já está dentro por causa disso.
+- Usuários além dos inclusos podem ser comprados dentro do sistema, na tela de Usuários. O valor de cada usuário extra é o da tabela do plano, cobrado no ato da compra e somado às próximas mensalidades. O limite só aumenta depois que o pagamento é confirmado.
+- O plano Customer é montado sob medida, com preço, funções e limites definidos em proposta própria, que complementa estes Termos.
+
+# Pagamento, renovação e reajuste
+- Os pagamentos são processados pelo Asaas Gestão Financeira Instituição de Pagamento S.A. (Asaas), por cartão de crédito, PIX ou outro meio que aparecer na tela de pagamento. Os dados do cartão são enviados direto ao processador e não ficam guardados no ERP Divino.
+- **Plano mensal:** é cobrado todo mês, na mesma data, até ser cancelado. Promoções de primeiro mês valem só para o primeiro pagamento; a partir do segundo, vale o preço cheio do plano.
+- **Plano anual:** cobra 10 mensalidades para 12 meses de uso, de uma vez, e se renova por mais 12 meses ao fim do período, salvo cancelamento antes da renovação.
+- Os preços podem ser reajustados uma vez a cada 12 meses, com aviso de pelo menos 30 dias. No plano anual, o novo preço só vale na renovação.
+- Os valores incluem os tributos devidos pelo ERP Divino. Tarifas do seu banco ou do emissor do cartão são de responsabilidade de quem paga.
+
+# Atraso e suspensão por falta de pagamento
+- Se um pagamento não for confirmado no vencimento, a conta fica em atraso e o Administrador é avisado.
+- Depois de 5 dias em atraso, a conta passa para o modo somente leitura: é possível entrar, consultar e exportar dados, mas não lançar nem alterar.
+- Quando o pagamento é confirmado, a conta volta ao normal automaticamente, sem perda de dados.
+- Persistindo o atraso, podemos encerrar a conta, observando o que está na cláusula de encerramento.
+
+# Teste grátis
+- Alguns planos podem ter teste grátis, pelo número de dias indicado na página do plano. Hoje, o plano Max tem 7 dias grátis.
+- Para começar o teste, pedimos um cartão de crédito. Nada é cobrado durante o teste; a primeira mensalidade é cobrada no dia seguinte ao fim do período grátis.
+- Se não quiser continuar, cancele antes do fim do teste e nada será cobrado. O teste grátis vale uma vez por e-mail e por CPF ou CNPJ.
+- Se a primeira cobrança não for aprovada, a conta passa para o modo somente leitura até o pagamento ser regularizado.
+
+# Mudança de plano
+- Você pode subir de plano a qualquer momento, pelo próprio sistema. O novo plano é cobrado pelo seu valor cheio, mensal ou anual, a partir do dia da mudança, e as funções novas são liberadas assim que o pagamento é confirmado.
+- O valor já pago do plano anterior não é convertido em crédito, exceto quando a lei exigir ou quando oferecido expressamente na tela de mudança.
+- Para descer de plano ou montar um plano Customer, fale com a equipe. Ao descer de plano, as funções que não fazem parte do novo plano somem do menu, mas os dados ficam guardados e voltam a aparecer se o plano subir de novo.
+
+# Cancelamento
+- Não há fidelidade nos planos mensais. Você pode cancelar quando quiser, pelo e-mail contato@divinoerp.com.br ou pelos canais de atendimento. O acesso continua até o fim do período já pago.
+- No plano anual, o cancelamento impede a renovação. Não há devolução proporcional dos meses já pagos, salvo no direito de arrependimento ou quando a lei exigir.
+- Antes de cancelar, exporte os relatórios e dados que quiser guardar. Depois do encerramento, os dados ficam disponíveis para reativação por até 90 dias e, depois disso, são excluídos, exceto o que a lei nos obrigar a guardar.
+
+# Direito de arrependimento e reembolso
+- Quando a contratação for feita por consumidor pela internet, vale o direito de arrependimento de 7 dias do Código de Defesa do Consumidor (Lei nº 8.078/1990, art. 49). Basta pedir dentro do prazo pelo e-mail contato@divinoerp.com.br, e o valor pago é devolvido integralmente, pelo mesmo meio de pagamento.
+- No teste grátis, o prazo de arrependimento começa no dia da primeira cobrança.
+- Cobranças em duplicidade ou por erro nosso são devolvidas integralmente assim que confirmadas.
+
+# Uso aceitável
+- Você se compromete a usar o Serviço de forma lícita, ética e de acordo com estes Termos.
+- **Não é permitido:** tentar acessar dados de outras empresas ou contas, testar a segurança sem autorização por escrito, sobrecarregar o Serviço, usar robôs para extrair dados em massa, revender o acesso, copiar o sistema ou burlar os limites do plano.
+- **Conteúdo proibido:** não coloque no Serviço conteúdo ilegal, discriminatório, ofensivo, que viole direitos de terceiros ou que contenha vírus e programas maliciosos.
+- **Falhas de segurança:** se encontrar uma falha, avise pelo contato@divinoerp.com.br e não a explore nem a divulgue antes de ser corrigida.
+- O descumprimento desta cláusula pode levar à suspensão imediata do acesso de um usuário ou da conta, sem prejuízo de outras medidas legais.
+
+# Dados da empresa
+- Os Dados da empresa pertencem ao Contratante. Usamos esses dados apenas para prestar o Serviço, dar suporte, manter a segurança e cumprir a lei, conforme a [Política de privacidade](/docs/politica-de-privacidade.pdf).
+- Quanto aos dados pessoais de funcionários, colaboradores, fornecedores e clientes que a empresa cadastra, o Contratante é o controlador e o ERP Divino atua como operador, seguindo as instruções do Contratante e a Lei Geral de Proteção de Dados (Lei nº 13.709/2018).
+- O Contratante é responsável por ter base legal para os dados que coloca no Serviço, por informar a sua equipe e por obter os consentimentos necessários, como o do reconhecimento facial.
+- Você pode exportar relatórios do sistema em Excel e PDF enquanto a conta estiver ativa ou em modo somente leitura.
+
+# Ponto e reconhecimento facial
+- O ponto do ERP Divino faz o controle interno de jornada: batidas, faltas, atrasos, intervalos e saldo. Se a sua empresa é obrigada a usar registro eletrônico de ponto nos termos da Portaria MTP nº 671/2021, confirme com o seu contador se o Serviço atende à sua situação antes de substituir outro sistema.
+- O rosto do funcionário só pode ser cadastrado com o consentimento dele, registrado no sistema. A empresa deve oferecer outra forma de registro a quem não consentir.
+- A conferência do rosto pede uma foto de frente e outra com o rosto virado, para dificultar o uso de fotos. Essa verificação reduz fraudes, mas não é prova de vida de nível bancário.
+- A apuração de horas é feita a partir das regras de turno cadastradas pela empresa. A conferência final da folha de pagamento é responsabilidade da empresa.
+
+# Compras, notas, contas e financeiro
+- O ERP Divino lê notas fiscais de compra (XML, foto ou PDF) para atualizar preços e o CMV. Ele não emite nota fiscal.
+- As telas de boletos, PIX, despesas fixas e financeiro organizam, lembram e registram pagamentos e recebimentos. O ERP Divino não é banco nem instituição de pagamento e não movimenta o dinheiro da sua empresa: os pagamentos são feitos por você, no seu banco.
+- A leitura automática de boletos, notas e extratos pode errar. Confira valores, datas e favorecidos antes de pagar.
+- A DRE e os relatórios gerenciais dependem da classificação dos lançamentos feita pela empresa e não substituem as demonstrações contábeis oficiais.
+
+# Assistente guiado
+- O assistente do sistema e o assistente do site seguem roteiros prontos: explicam telas, mostram números que o usuário já pode ver e levam à página certa. Eles não são inteligência artificial generativa e não tomam decisões pela empresa.
+- As respostas do assistente são informativas. Em caso de dúvida, fale com a equipe.
+
+# Disponibilidade e suporte
+- Trabalhamos para manter o Serviço disponível 24 horas por dia, com cópias de segurança e monitoramento. Podem ocorrer paradas para manutenção, atualização ou por falhas de terceiros, como provedores de internet, nuvem e energia.
+- Manutenções programadas são feitas, sempre que possível, fora do horário comercial.
+- O suporte é prestado pelos canais do plano contratado: e-mail, WhatsApp ou atendimento prioritário, conforme a página de planos.
+
+# Limitação de responsabilidade
+- Respondemos pelos danos que causarmos ao Contratante por falha comprovada do Serviço, nos limites da lei.
+- Não respondemos por decisões de negócio tomadas com base nas informações do sistema, por dados lançados de forma errada pelos usuários, por senhas compartilhadas, pelo uso fora destes Termos ou por falhas de serviços de terceiros fora do nosso controle.
+- Fora dos casos em que a lei proíbe limitação, a responsabilidade total do ERP Divino fica limitada ao valor pago pelo Contratante nos 12 meses anteriores ao fato.
+
+# Propriedade intelectual e marca
+- O sistema, o site, os textos, as telas, os personagens, os logotipos e a marca ERP Divino pertencem ao ERP Divino ou aos seus licenciantes.
+- A contratação dá ao Contratante uma licença de uso não exclusiva, intransferível e limitada ao período pago. Não é permitido copiar, modificar, descompilar, revender ou criar produto concorrente a partir do Serviço.
+- Sugestões enviadas pelo site ou pela equipe podem ser usadas para melhorar o Serviço, sem obrigação de pagamento.
+
+# Links e serviços de terceiros
+- O Serviço usa ou aponta para serviços de terceiros, como o processador de pagamentos, o login com Google ou Facebook e o WhatsApp. O uso desses serviços também segue os termos de cada um.
+- Não respondemos pelo conteúdo ou pelas práticas de sites de terceiros acessados a partir do Serviço.
+
+# Suspensão e encerramento
+- Podemos suspender um usuário ou a conta, total ou parcialmente, em caso de falta de pagamento, uso indevido, risco à segurança do Serviço ou de outras empresas, ou ordem de autoridade.
+- Sempre que possível, avisaremos antes e daremos prazo para regularizar. Em casos graves de segurança, a suspensão pode ser imediata.
+- Encerrada a conta, os dados seguem o prazo da cláusula de cancelamento e da Política de privacidade.
+
+# Privacidade
+- O tratamento de dados pessoais está descrito na [Política de privacidade](/docs/politica-de-privacidade.pdf), que faz parte destes Termos.
+
+# Lei aplicável e foro
+- Estes Termos seguem as leis do Brasil.
+- Quando o Contratante for consumidor, fica eleito o foro do seu domicílio. Nos demais casos, fica eleito o foro da sede do ERP Divino, com renúncia a qualquer outro.
+- Antes de recorrer à Justiça, procure a equipe: a maioria das questões se resolve rápido pelo atendimento.
+
+# Disposições gerais
+- Se alguma cláusula for considerada inválida, as demais continuam valendo.
+- A tolerância com o descumprimento de alguma regra não significa renúncia a ela.
+- Avisos ao Contratante são enviados para o e-mail do Administrador cadastrado na conta. Mantenha esse e-mail atualizado.
+- Estes Termos, a Política de privacidade e, quando houver, a proposta do plano Customer formam o acordo completo entre as partes sobre o Serviço.
+
+# Contato
+- Dúvidas, pedidos e avisos sobre estes Termos: contato@divinoerp.com.br.
+- Site: www.divinoerp.com.br. Sistema: admin.divinoerp.com.br.

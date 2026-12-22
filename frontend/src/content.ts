@@ -53,7 +53,7 @@ export const menu: { id: string; rotulo: string; card: { img: string; titulo: st
     card: { img: '/divino-assistente-azul.png', titulo: 'Tire as dúvidas com o assistente', texto: 'Pergunte sobre o sistema, os planos e o ponto. Se precisar, ele te passa para a equipe.', cta: 'Abrir o assistente', href: '#chat', contain: true },
     colunas: [
       { titulo: 'Atendimento', links: [{ rotulo: 'Conversar com o assistente', chat: true }, { rotulo: 'Perguntas frequentes', href: '#duvidas' }, { rotulo: 'Fale com a equipe', href: '#contato' }, { rotulo: 'Enviar sugestão', href: '/sugestoes' }] },
-      { titulo: 'Conta', links: [{ rotulo: 'Entrar no sistema', href: 'https://admin.divinoerp.com.br/login' }, { rotulo: 'Termos de uso', href: '/termos-de-uso' }, { rotulo: 'Privacidade', href: '/privacidade' }] },
+      { titulo: 'Conta', links: [{ rotulo: 'Entrar no sistema', href: 'https://admin.divinoerp.com.br/login' }, { rotulo: 'Termos de uso', href: '/docs/termos-de-uso.pdf' }, { rotulo: 'Privacidade', href: '/docs/politica-de-privacidade.pdf' }] },
     ],
   },
 ]
