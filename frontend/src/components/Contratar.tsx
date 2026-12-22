@@ -3,6 +3,7 @@ import { ArrowRight, Check, Lock, Sparkles, Users } from 'lucide-react'
 import { planos } from '../content'
 import { linkCheckout, linkCheckoutAnual } from '../lib/checkout'
 import { evento } from '../lib/consentimento'
+import { PlanoCustomer } from './PlanoCustomer'
 
 const ERP_LOGIN = 'https://admin.divinoerp.com.br/login'
 
@@ -29,14 +30,15 @@ const BOTAO: Record<string, string> = {
 /**
  * /contratar: para os botões "Contratar" que não dizem o plano.
  * Cards lado a lado (inspirado na página de planos do Mimo). Cada plano leva direto ao pagamento do Asaas;
- * no Max o botão principal é o teste grátis de 7 dias (/max/teste); o Customer abre /montar-plano.
+ * no Max o botão principal é o teste grátis de 7 dias (/max/teste); o Customer tem a aba dele e abre /montar-plano.
  */
 export function Contratar() {
   useEffect(() => { document.title = 'Contratar — ERP Divino' }, [])
   const pagaveis = planos.filter((p) => linkCheckout(p.id))
   const customer = planos.find((p) => p.id === 'customer')
-  const [ciclo, setCiclo] = useState<'mensal' | 'anual'>('mensal')
+  const [ciclo, setCiclo] = useState<'mensal' | 'anual' | 'customer'>('mensal')
   const anual = ciclo === 'anual'
+  const sobMedida = ciclo === 'customer'
 
   return (
     <div className="min-h-svh overflow-x-hidden bg-[#00182b] bg-[radial-gradient(900px_520px_at_15%_-5%,rgba(255,122,24,.18),transparent_60%),radial-gradient(900px_600px_at_95%_10%,rgba(59,91,219,.22),transparent_60%)] text-[#f7f9fc]">
@@ -48,22 +50,24 @@ export function Contratar() {
 
         <div className="mx-auto mt-8 max-w-2xl text-center">
           <h1 className="text-[clamp(1.9rem,4.6vw,2.9rem)] font-extrabold leading-tight tracking-tight">Escolha o plano da sua <span className="text-[#ff7a18]">empresa</span></h1>
-          <p className="mt-3 text-[#a9b8d1]">Pague com Pix, boleto ou cartão na página segura do Asaas. Depois do pagamento, chega um e-mail para você criar o acesso.</p>
+          <p className="mt-3 text-[#a9b8d1]">{sobMedida ? 'Marque só o que a sua empresa usa e envie para a equipe. Ela responde com uma proposta feita para você.' : 'Pague com Pix, boleto ou cartão na página segura do Asaas. Depois do pagamento, chega um e-mail para você criar o acesso.'}</p>
           <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-semibold text-[#ffd9b8]">
-            <Sparkles className="size-4 text-[#f2c94c]" /> {anual ? 'No anual você paga 10 meses e leva 12' : 'Profissional por R$ 47 no 1º mês · Max com 7 dias grátis'}
+            <Sparkles className="size-4 text-[#f2c94c]" /> {sobMedida ? 'Com Suporte VIP e serviços exclusivos' : anual ? 'No anual você paga 10 meses e leva 12' : 'Profissional por R$ 47 no 1º mês · Max com 7 dias grátis'}
           </p>
-          <div className="mx-auto mt-6 flex w-fit rounded-full border border-white/15 bg-white/[0.04] p-1.5" role="tablist" aria-label="Forma de cobrança">
-            {(['mensal', 'anual'] as const).map((c) => (
+          <div className="mx-auto mt-6 flex w-fit rounded-full border border-white/15 bg-white/[0.04] p-1.5" role="tablist" aria-label="Planos">
+            {(['mensal', 'anual', 'customer'] as const).map((c) => (
               <button key={c} type="button" role="tab" aria-selected={ciclo === c} onClick={() => setCiclo(c)}
-                className={`flex items-center gap-2 rounded-full px-7 py-2.5 text-[15px] font-bold transition-colors ${ciclo === c ? 'bg-[linear-gradient(90deg,#ff7a18,#ff9b2f)] text-white shadow-[0_8px_20px_-10px_rgba(255,122,24,.9)]' : 'text-[#c9d5e8] hover:text-white'}`}>
-                {c === 'mensal' ? 'Mensal' : 'Anual'}
-                {c === 'anual' && <span className={`rounded-full px-2 py-0.5 text-[11px] font-extrabold ${ciclo === c ? 'bg-white/25 text-white' : 'bg-[#f2c94c] text-[#2b1f00]'}`}>2 meses grátis</span>}
+                className={`flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2.5 text-sm sm:gap-2 sm:px-7 sm:text-[15px] font-bold transition-colors ${ciclo === c ? 'bg-[linear-gradient(90deg,#ff7a18,#ff9b2f)] text-white shadow-[0_8px_20px_-10px_rgba(255,122,24,.9)]' : 'text-[#c9d5e8] hover:text-white'}`}>
+                {c === 'mensal' ? 'Mensal' : c === 'anual' ? 'Anual' : 'Customer'}
+                {c === 'anual' && <span className={`rounded-full px-1.5 py-0.5 text-[10px] font-extrabold sm:px-2 sm:text-[11px] ${ciclo === c ? 'bg-white/25 text-white' : 'bg-[#f2c94c] text-[#2b1f00]'}`}>2 meses grátis</span>}
               </button>
             ))}
           </div>
         </div>
 
-        <div className="relative mt-24 grid gap-6 md:mt-28 md:grid-cols-3 md:items-stretch">
+        {sobMedida && customer && <PlanoCustomer descricao={customer.personalizado} cta={customer.cta} />}
+
+        {!sobMedida && <div className="relative mt-24 grid gap-6 md:mt-28 md:grid-cols-3 md:items-stretch">
           {/* A dupla do ERP Divino espiando por cima do primeiro card */}
           <img
             src="/dupla-divino.webp" alt="" aria-hidden width={1200} height={800}
@@ -131,9 +135,9 @@ export function Contratar() {
               </article>
             )
           })}
-        </div>
+        </div>}
 
-        {customer && (
+        {!sobMedida && customer && (
           <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-[26px] border border-white/15 bg-white/[0.03] p-6 md:p-7">
             <div className="max-w-2xl">
               <h2 className="text-xl font-extrabold">{customer.nome} <span className="ml-1 text-base font-semibold text-[#a9b8d1]">· sob consulta</span></h2>
@@ -146,13 +150,15 @@ export function Contratar() {
         )}
 
         <div className="mt-10 grid gap-4 text-[13px] leading-relaxed text-[#a9b8d1] md:grid-cols-3">
-          {['Você escolhe o plano e vai direto para a página segura de pagamento do Asaas.',
+          {(sobMedida ? ['Você marca as funções e os serviços exclusivos que quer.',
+            'Salva o seu plano e envia para a equipe com o seu nome e e-mail.',
+            'A equipe analisa o que você marcou e responde no seu e-mail.'] : ['Você escolhe o plano e vai direto para a página segura de pagamento do Asaas.',
             'Preenche seus dados e paga com Pix, boleto ou cartão.',
-            'Chega um e-mail com o botão Criar minha conta: você cria a senha e já entra no sistema.'].map((t, i) => (
+            'Chega um e-mail com o botão Criar minha conta: você cria a senha e já entra no sistema.']).map((t, i) => (
             <p key={t} className="flex gap-3"><span className="grid size-7 flex-none place-items-center rounded-full bg-[#ff7a18]/15 text-sm font-extrabold text-[#ff9b2f]">{i + 1}</span>{t}</p>
           ))}
         </div>
-        <p className="mt-6 flex items-center justify-center gap-1.5 text-xs text-[#a9b8d1]"><Lock className="size-3.5" /> Pagamento processado pelo Asaas. Não guardamos dados de cartão.</p>
+        {!sobMedida && <p className="mt-6 flex items-center justify-center gap-1.5 text-xs text-[#a9b8d1]"><Lock className="size-3.5" /> Pagamento processado pelo Asaas. Não guardamos dados de cartão.</p>}
       </div>
     </div>
   )
