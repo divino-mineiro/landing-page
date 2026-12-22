@@ -1,5 +1,5 @@
-import { ArrowRight, Check, Crown } from 'lucide-react'
-import { exclusivos, funcoes, grupos } from '../lib/montarPlano'
+import { ArrowRight, Check, Crown, Users } from 'lucide-react'
+import { exclusivos, funcoesSistema, grupos, USUARIOS_GRATIS } from '../lib/montarPlano'
 
 const BOTAO = 'inline-flex items-center justify-center gap-1.5 rounded-2xl px-6 py-3.5 text-[15px] font-extrabold transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff9b2f]'
 
@@ -15,6 +15,7 @@ export function PlanoCustomer({ descricao, cta }: { descricao?: string; cta: str
           <div className="max-w-2xl">
             <h2 className="text-2xl font-extrabold tracking-tight text-[#f2c94c]">Customer <span className="ml-1 text-base font-semibold text-[#a9b8d1]">· sob consulta</span></h2>
             <p className="mt-2 text-[15px] leading-relaxed text-[#c9d5e8]">{descricao}</p>
+            <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.05] px-3.5 py-1.5 text-sm font-semibold text-[#cfe3ff]"><Users className="size-4 text-[#7cb8ff]" /> {USUARIOS_GRATIS} usuários grátis · pacotes de 25 ou 50 usuários</p>
           </div>
           <a href="/montar-plano" className={`${BOTAO} w-full bg-[#f2c94c] text-[#2b1f00] shadow-[0_10px_24px_-10px_rgba(242,201,76,.8)] hover:bg-[#f5d466] md:w-auto`}>{cta} <ArrowRight className="size-4" /></a>
         </div>
@@ -34,7 +35,7 @@ export function PlanoCustomer({ descricao, cta }: { descricao?: string; cta: str
       </section>
 
       <section className="relative z-10 mt-6 rounded-[26px] border border-white/15 bg-[#0a2440]/90 p-6 md:p-8">
-        <h3 className="text-lg font-extrabold text-white">{funcoes.length} funções para você escolher</h3>
+        <h3 className="text-lg font-extrabold text-white">{funcoesSistema.length} funções para você escolher</h3>
         <p className="mt-1 text-sm text-[#a9b8d1]">Leve só as que a sua empresa usa.</p>
         <div className="mt-6 gap-8 space-y-7 sm:columns-2 lg:columns-3">
           {grupos.map((g) => (

@@ -3,7 +3,7 @@
 // (a API calcula com a tabela dela; aqui só mostramos).
 // Tela dividida: à esquerda o resumo do plano, à direita os dados e o pagamento (cartão ou PIX, mensal ou anual).
 // O cartão vai direto para a API do ERP, que repassa ao Asaas na hora: nada é guardado, nem aqui, nem na API.
-import { ArrowLeft, Check, CheckCircle2, Copy, CreditCard, Crown, FileText, LoaderCircle, Lock, QrCode, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, Check, CheckCircle2, Copy, CreditCard, Crown, FileText, LoaderCircle, Lock, QrCode, ShieldCheck, Users } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { planos } from '../content'
 import { apiPublica } from '../lib/checkout'
@@ -182,16 +182,19 @@ export function Checkout() {
                 <p className="font-bold">ERP Divino Customer · o plano que você montou</p>
                 {customerVazio && <p className="mt-2 rounded-lg bg-red-500/15 p-2.5 text-[13px] text-red-200">Nenhuma função do sistema foi escolhida. <a href="/montar-plano" className="underline">Volte e monte o seu plano</a>.</p>}
                 <ul className="mt-3 grid gap-2 text-[13px]">
+                  {!itensCustomer.some((p) => p.codigo.startsWith('USUARIOS_')) && (
+                    <li className="flex justify-between gap-3 text-[#cfe3ff]"><span className="flex gap-2"><Users className="mt-0.5 size-4 shrink-0 text-[#7cb8ff]" />5 usuários</span><span>grátis</span></li>
+                  )}
                   {itensCustomer.map((p) => (
-                    <li key={p.codigo} className={`flex justify-between gap-3 ${p.modulo ? 'text-white/80' : 'text-[#f2c94c]'}`}>
-                      <span className="flex gap-2">{p.modulo ? <Check className="mt-0.5 size-4 shrink-0 text-[#ffb366]" /> : <Crown className="mt-0.5 size-4 shrink-0" />}{p.nome}</span>
+                    <li key={p.codigo} className={`flex justify-between gap-3 ${p.modulo ? 'text-white/80' : p.codigo.startsWith('USUARIOS_') ? 'text-[#cfe3ff]' : 'text-[#f2c94c]'}`}>
+                      <span className="flex gap-2">{p.codigo.startsWith('USUARIOS_') ? <Users className="mt-0.5 size-4 shrink-0 text-[#7cb8ff]" /> : p.modulo ? <Check className="mt-0.5 size-4 shrink-0 text-[#ffb366]" /> : <Crown className="mt-0.5 size-4 shrink-0" />}{p.nome}</span>
                       <span className="whitespace-nowrap">{p.tipo === 'CONSULTA' ? 'orçamento' : p.tipo === 'UNICO' ? `${reais(p.preco)} uma vez` : reais(p.preco)}</span>
                     </li>
                   ))}
                 </ul>
               </div>
               <dl className="mt-5 grid gap-3 text-sm">
-                <div className="flex justify-between text-white/75"><dt>Base (acesso, segurança e backup)</dt><dd>{reais(baseCustomer)}</dd></div>
+                <div className="flex justify-between text-white/75"><dt>{precosCustomer?.find((p) => p.codigo === 'BASE')?.nome ?? 'Base'}</dt><dd>{reais(baseCustomer)}</dd></div>
                 <div className="flex justify-between"><dt className="font-semibold">Por mês</dt><dd>{reais(mensalCustomer)}</dd></div>
                 {unicoCustomer > 0 && <div className="flex justify-between text-[#f2c94c]"><dt>Implantação (uma vez)</dt><dd>+ {reais(unicoCustomer)}</dd></div>}
                 <div className="flex justify-between border-t border-white/10 pt-4 text-base font-bold"><dt>Total devido hoje</dt><dd>{reais(hoje)}</dd></div>
