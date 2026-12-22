@@ -100,14 +100,14 @@ export function MontarPlano() {
           <p className="text-sm text-[#a9b8d1]">Já é cliente? <a href={ERP_LOGIN} className="font-bold text-[#ff9b2f] hover:underline">Entrar</a></p>
         </header>
 
-        <div className="mx-auto mt-8 max-w-2xl text-center">
-          <h1 className="text-[clamp(1.9rem,4.6vw,2.9rem)] font-extrabold leading-tight tracking-tight">Monte o plano do <span className="whitespace-nowrap text-[#ff7a18]">seu jeito</span></h1>
-          <p className="mt-3 text-[#a9b8d1]">Marque o que a sua empresa usa e desmarque o que não precisa. Depois é só salvar, e dá para alterar quando quiser.</p>
-          <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-semibold text-[#cfe3ff]"><Users className="size-4 text-[#7cb8ff]" /> Todo plano Customer já vem com {USUARIOS_GRATIS} usuários grátis</p>
-        </div>
 
-        <div className="mt-10 grid gap-8 lg:mt-12 lg:grid-cols-[1fr_340px] lg:items-start">
+        <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_340px] lg:items-start">
           <div>
+          <div className="mx-auto mb-10 max-w-2xl text-center lg:mx-0 lg:mb-12 lg:text-left">
+            <h1 className="text-[clamp(1.9rem,4.6vw,2.9rem)] font-extrabold leading-tight tracking-tight">Monte o plano do <span className="whitespace-nowrap text-[#ff7a18]">seu jeito</span></h1>
+            <p className="mt-3 text-[#a9b8d1]">Marque o que a sua empresa usa e desmarque o que não precisa. Depois é só salvar, e dá para alterar quando quiser.</p>
+            <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 py-1.5 text-sm font-semibold text-[#cfe3ff]"><Users className="size-4 text-[#7cb8ff]" /> Todo plano Customer já vem com {USUARIOS_GRATIS} usuários grátis</p>
+          </div>
             <fieldset className="mb-9 rounded-[26px] border border-[#f2c94c]/50 bg-[linear-gradient(160deg,rgba(242,201,76,.10),rgba(242,201,76,.02))] p-4 sm:p-6">
               <legend className="sr-only">Exclusivo do Customer</legend>
               <p aria-hidden className="flex items-center gap-2 text-lg font-extrabold text-[#f2c94c]"><Crown className="size-5" /> Exclusivo do Customer</p>
@@ -148,10 +148,12 @@ export function MontarPlano() {
             </div>
           </div>
 
-          <aside ref={resumo} className="relative mt-20 lg:sticky lg:top-32 lg:mt-24">
+          {/* No computador o resumo nasce a 200px do topo e fica preso nesse mesmo ponto: não se mexe ao rolar. */}
+          <aside ref={resumo} className="relative mt-20 lg:sticky lg:top-[200px] lg:mt-[108px]">
             <img src="/dupla-divino.webp" alt="" aria-hidden width={1200} height={800}
               className="pointer-events-none absolute -top-[108px] left-1/2 w-[200px] -translate-x-1/2 select-none [mask-image:linear-gradient(to_bottom,#000_72%,transparent)]" />
-            <div className="relative rounded-[26px] border border-white/15 bg-[#0a2440] p-6">
+            {/* Em telas baixas o quadro rola por dentro, para o botão nunca ficar escondido embaixo. */}
+            <div className="relative rounded-[26px] border border-white/15 bg-[#0a2440] p-6 lg:max-h-[calc(100svh-216px)] lg:overflow-y-auto lg:[scrollbar-color:rgba(255,255,255,.35)_transparent] lg:[scrollbar-width:thin]">
               {!editando && <p role="status" className="mb-3 flex items-center gap-2 text-sm font-bold text-[#7ee2a8]"><CheckCircle2 className="size-5" /> Plano salvo</p>}
               <h2 className="text-2xl font-extrabold tracking-tight">Seu plano</h2>
               <p className="mt-1 text-[15px] text-[#a9b8d1]">{total ? `${contagem(total)} de ${funcoesSistema.length}` : 'Marque pelo menos uma função do sistema.'}</p>
