@@ -127,8 +127,10 @@ export function Checkout() {
       plano: CODIGO[conteudo.id], ciclo: ciclo.toUpperCase(), forma, ...(ehCustomer ? { funcoes: funcoesEscolhidas } : {}),
       empresa: f.get('empresa'), documento: doc, nome: `${String(f.get('nome') ?? '').trim()} ${String(f.get('sobrenome') ?? '').trim()}`.trim(), email: email.current, telefone: tel,
     }
+    // CEP e número em toda forma de pagamento: a nota fiscal (NFS-e) exige o endereço de quem compra.
+    Object.assign(dados, { cep, numeroEndereco: f.get('numeroEndereco') })
     if (forma === 'CARTAO') Object.assign(dados, {
-      cep, numeroEndereco: f.get('numeroEndereco'), cartaoTitular: f.get('titular'), cartaoNumero: cartao, cartaoMes: mes, cartaoAno: ano, cartaoCvv: f.get('cvv'),
+      cartaoTitular: f.get('titular'), cartaoNumero: cartao, cartaoMes: mes, cartaoAno: ano, cartaoCvv: f.get('cvv'),
     })
     setEstado({ t: 'enviando' })
     evento('begin_checkout', { currency: 'BRL', value: hoje, items: [{ item_id: conteudo.id, item_name: conteudo.nome }] })
@@ -330,6 +332,11 @@ export function Checkout() {
                 </div>
                 <Campo rot="E-mail para avisos e recibos"><input name="email" type="email" required maxLength={160} autoComplete="email" className={campoSolto} placeholder="voce@empresa.com.br" /></Campo>
                 <p className="-mt-1 text-[12px] leading-snug text-ink-500">Aqui chegam a confirmação da compra, os recibos e o link para você criar o seu acesso. O login do sistema você escolhe no cadastro: outro e-mail ou a sua conta Google.</p>
+                <div className="grid grid-cols-2 gap-3">
+                  <Campo rot="CEP"><input value={cep} onChange={(e) => setCep(mascaraCep(e.target.value))} required inputMode="numeric" autoComplete="postal-code" pattern="\d{5}-?\d{3}" title="CEP com 8 números" className={campoSolto} placeholder="00000-000" /></Campo>
+                  <Campo rot="Número e complemento"><input name="numeroEndereco" required maxLength={40} autoComplete="address-line2" className={campoSolto} placeholder="Ex.: 120, sala 3" /></Campo>
+                </div>
+                <p className="-mt-1 text-[12px] leading-snug text-ink-500">Usamos o endereço para emitir a sua nota fiscal. Rua, bairro e cidade saem pelo CEP.</p>
               </div>
 
               <h2 className="mt-7 text-[15px] font-bold text-ink-900">Forma de pagamento</h2>
@@ -354,10 +361,6 @@ export function Checkout() {
                       </div>
                     </div>
                     <Campo rot="Nome no cartão"><input name="titular" required maxLength={120} autoComplete="cc-name" className={campoSolto} placeholder="Nome e sobrenome" /></Campo>
-                    <div className="grid grid-cols-2 gap-3">
-                      <Campo rot="CEP do titular"><input value={cep} onChange={(e) => setCep(mascaraCep(e.target.value))} required inputMode="numeric" autoComplete="postal-code" className={campoSolto} placeholder="00000-000" /></Campo>
-                      <Campo rot="Número do endereço"><input name="numeroEndereco" required maxLength={20} className={campoSolto} placeholder="Ex.: 120" /></Campo>
-                    </div>
                   </div>
                 )}
                 <button type="button" role="radio" aria-checked={forma === 'PIX'} onClick={() => setForma('PIX')} className="flex w-full items-center gap-3 border-t border-[#d9dee7] px-4 py-3.5 text-left">
