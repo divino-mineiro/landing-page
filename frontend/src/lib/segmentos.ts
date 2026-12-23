@@ -12,8 +12,6 @@ export type Negocio = {
   noSeu: string
   titulo: string
   intro: string
-  foto: string
-  alt: string
   /** Aviso honesto sobre o que fica fora do ERP (ex.: agenda de clientes). */
   observacao?: string
   dores: Dor[]
@@ -27,7 +25,6 @@ export const negocios: Negocio[] = [
     slug: 'restaurantes-e-bares', grupo: 'Alimentação', nome: 'Restaurantes e bares', noSeu: 'no seu restaurante',
     titulo: 'Seu restaurante funcionando bem mesmo quando você não está',
     intro: 'Cozinha, salão e bar com gente em turnos, fornecedor mudando preço toda semana e um fechamento que não pode falhar. O ERP Divino nasceu dentro de um restaurante em operação para resolver exatamente isso.',
-    foto: '/segmentos/restaurantes-e-bares.webp', alt: 'Cozinha de restaurante com a equipe trabalhando',
     dores: [
       { icone: 'ponto', dor: 'Quem chegou atrasado ontem?', solucao: 'Ponto com o rosto no tablet da entrada. Atrasos, faltas e saldo de horas saem prontos, sem planilha.' },
       { icone: 'escala', dor: 'Sexta à noite sem gente suficiente', solucao: 'Calendário de escala com folgas, feriados e banco de horas. O fim de semana cheio fica planejado antes de chegar.' },
@@ -49,7 +46,6 @@ export const negocios: Negocio[] = [
     slug: 'lanchonetes-e-padarias', grupo: 'Alimentação', nome: 'Lanchonetes e padarias', noSeu: 'na sua padaria ou lanchonete',
     titulo: 'Produção no horário, receita sempre igual e compra sem desperdício',
     intro: 'A padaria começa de madrugada e a lanchonete não para no almoço. Com o ERP Divino a produção segue a receita, o estoque avisa antes de faltar e você enxerga o custo de cada insumo.',
-    foto: '/segmentos/lanchonetes-e-padarias.webp', alt: 'Balcão de padaria com pães frescos',
     dores: [
       { icone: 'ficha', dor: 'Cada um faz o pão de um jeito', solucao: 'Ficha técnica com o passo a passo, fotos e vídeos. Quem entra hoje faz igual a quem está há anos.' },
       { icone: 'tarefas', dor: 'A produção depende de você lembrar', solucao: 'As tarefas da produção se repetem sozinhas todo dia, cada uma com responsável e foto de conclusão.' },
@@ -71,7 +67,6 @@ export const negocios: Negocio[] = [
     slug: 'delivery', grupo: 'Alimentação', nome: 'Delivery', noSeu: 'no seu delivery',
     titulo: 'Entregadores, cozinha e custos sob controle no delivery',
     intro: 'No delivery a margem é apertada e os entregadores estão sempre na rua. O ERP Divino registra a jornada de cada motoboy, fecha a semana de pagamento e mostra quanto custa cada insumo.',
-    foto: '/segmentos/delivery.webp', alt: 'Entregador de moto com a bolsa de entregas',
     dores: [
       { icone: 'motoboy', dor: 'Quanto pagar cada motoboy na sexta?', solucao: 'Jornadas dos motoboys registradas e o fechamento da semana pronto para pagar.' },
       { icone: 'diarista', dor: 'Reforço só no fim de semana', solucao: 'Escala e pagamento dos diaristas que vêm para o pico, sem caderno.' },
@@ -93,7 +88,6 @@ export const negocios: Negocio[] = [
     slug: 'comercio-e-varejo', grupo: 'Comércio', nome: 'Comércio e varejo', noSeu: 'na sua loja',
     titulo: 'Loja arrumada, estoque certo e contas em dia',
     intro: 'Loja aberta o dia todo, equipe revezando e fornecedor cobrando. O ERP Divino organiza a rotina por trás do balcão para você não precisar estar lá o tempo todo.',
-    foto: '/segmentos/comercio-e-varejo.webp', alt: 'Atendente organizando produtos em uma loja',
     dores: [
       { icone: 'tarefas', dor: 'Vitrine e reposição dependem de você lembrar', solucao: 'Cada rotina vira tarefa com responsável, prazo e foto de quem fez. A Zona de tarefas deixa a equipe pegar o que está livre.' },
       { icone: 'escala', dor: 'Loja aberta 12 horas com revezamento', solucao: 'Escala com folgas e feriados e ponto pelo rosto para cada turno.' },
@@ -115,7 +109,6 @@ export const negocios: Negocio[] = [
     slug: 'mercados-e-atacados', grupo: 'Comércio', nome: 'Mercados e atacados', noSeu: 'no seu mercado',
     titulo: 'Muitos fornecedores, muitas notas e o preço sob controle',
     intro: 'No mercado, o lucro está em comprar bem e não perder mercadoria. O ERP Divino compara o preço de cada fornecedor nota a nota, organiza o inventário e mostra quem mexeu em quê.',
-    foto: '/segmentos/mercados-e-atacados.webp', alt: 'Corredor de mercado com prateleiras cheias',
     dores: [
       { icone: 'cmv', dor: 'Qual fornecedor vende mais barato?', solucao: 'Lance a nota e acompanhe a evolução dos preços por fornecedor, produto e marca.' },
       { icone: 'marcas', dor: 'A mesma mercadoria em marcas diferentes', solucao: 'Cadastro de marcas para comparar o preço da mesma mercadoria em cada uma.' },
@@ -137,7 +130,6 @@ export const negocios: Negocio[] = [
     slug: 'oficinas', grupo: 'Comércio', nome: 'Oficinas', noSeu: 'na sua oficina',
     titulo: 'Peças, serviços e equipe da oficina organizados',
     intro: 'Peça que some, serviço terceirizado sem registro e mecânico sem saber o que fazer primeiro. O ERP Divino organiza o estoque, os prestadores e o trabalho de cada um.',
-    foto: '/segmentos/oficinas.webp', alt: 'Mecânico trabalhando em uma oficina',
     dores: [
       { icone: 'estoque', dor: 'Peça que some do estoque', solucao: 'Saldo de peças e materiais e contagens de inventário no celular.' },
       { icone: 'prestadores', dor: 'Torneiro, retífica, eletricista...', solucao: 'Cadastro dos prestadores de serviço que você chama, num lugar só.' },
@@ -159,7 +151,6 @@ export const negocios: Negocio[] = [
     slug: 'clinicas-e-saloes', grupo: 'Serviços', nome: 'Clínicas e salões', noSeu: 'na sua clínica ou salão',
     titulo: 'Profissionais na escala certa e materiais sempre à mão',
     intro: 'Profissionais em horários diferentes, produto que acaba no meio do atendimento e contas fixas altas. O ERP Divino cuida da equipe e da gestão por trás do atendimento.',
-    foto: '/segmentos/clinicas-e-saloes.webp', alt: 'Profissional atendendo em um salão de beleza',
     observacao: 'A agenda de horários dos clientes continua no sistema que você já usa. O ERP Divino cuida da equipe, das compras e das contas.',
     dores: [
       { icone: 'escala', dor: 'Cada profissional num horário', solucao: 'Escala com folgas e feriados e ponto pelo rosto de cada profissional.' },
@@ -182,7 +173,6 @@ export const negocios: Negocio[] = [
     slug: 'academias', grupo: 'Serviços', nome: 'Academias', noSeu: 'na sua academia',
     titulo: 'Professores na escala, aparelhos cuidados e contas em dia',
     intro: 'A academia abre cedo, fecha tarde e depende de professores, recepção e aparelhos funcionando. O ERP Divino cuida da equipe, da manutenção e das contas para você focar nos alunos.',
-    foto: '/segmentos/academias.webp', alt: 'Academia com aparelhos de musculação',
     observacao: 'Matrículas e mensalidades dos alunos continuam no sistema da academia. O ERP Divino cuida da equipe e da gestão por trás.',
     dores: [
       { icone: 'escala', dor: 'Das 6h às 22h, quem cobre cada turno?', solucao: 'Escala de professores e recepção com folgas, feriados e banco de horas.' },
@@ -205,7 +195,6 @@ export const negocios: Negocio[] = [
     slug: 'servicos-e-escritorios', grupo: 'Serviços', nome: 'Serviços e escritórios', noSeu: 'no seu escritório',
     titulo: 'Prazos, equipe e contas do escritório num lugar só',
     intro: 'Em escritórios e empresas de serviço, o que pesa são os prazos e as obrigações que se repetem. O ERP Divino distribui o trabalho, lembra do que é todo mês e organiza as contas.',
-    foto: '/segmentos/servicos-e-escritorios.webp', alt: 'Pessoas trabalhando em um escritório',
     dores: [
       { icone: 'tarefas', dor: 'Prazos que escapam', solucao: 'Cada demanda vira tarefa com responsável e prazo, do pendente ao finalizado.' },
       { icone: 'tarefas', dor: 'Demanda nova sem dono', solucao: 'A Zona de tarefas deixa a tarefa aberta para quem estiver livre aceitar.' },

@@ -26,8 +26,8 @@ export function PaginaSegmento({ negocio: n }: { negocio: Negocio }) {
       <main className="bg-paper pt-16 xl:pt-20">
         {/* Topo */}
         <section className="border-b border-ink-900/10 bg-white">
-          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 lg:grid-cols-[1.05fr_1fr] lg:py-20">
-            <div>
+          <div className="mx-auto max-w-6xl px-5 py-12 lg:py-20">
+            <div className="max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-[0.12em] text-gold-600">{n.grupo} · {n.nome}</p>
               <h1 className="lp-h mt-3 text-4xl leading-[1.08] text-ink-900 sm:text-5xl">{n.titulo}</h1>
               <p className="mt-5 max-w-xl text-lg leading-relaxed text-ink-700">{n.intro}</p>
@@ -36,7 +36,6 @@ export function PaginaSegmento({ negocio: n }: { negocio: Negocio }) {
                 <a href="/demonstracao" className="inline-flex items-center gap-2 rounded-full border border-ink-900/15 px-6 py-3 font-semibold text-ink-900 hover:border-ink-900/40">Ver o sistema por dentro</a>
               </div>
             </div>
-            <img src={n.foto} alt={n.alt} width="1200" height="900" className="aspect-[4/3] w-full rounded-[28px] object-cover shadow-[0_30px_60px_-30px_rgba(14,31,58,.45)]" />
           </div>
         </section>
 
