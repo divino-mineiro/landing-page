@@ -25,4 +25,5 @@ export const redes: { nome: 'Instagram' | 'Facebook' | 'LinkedIn' | 'YouTube'; h
   { nome: 'Instagram', href: 'https://www.instagram.com/divinoerp/' },
   { nome: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597870381398' },
   { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/divinoerp/' },
+  { nome: 'YouTube', href: 'https://www.youtube.com/@divinoerp' },
 ]
