@@ -12,6 +12,8 @@ import { VendaBasico } from './vendas/VendaBasico'
 import { Contratar } from './components/Contratar'
 import { MontarPlano } from './components/MontarPlano'
 import { Checkout } from './components/Checkout'
+import { PaginaSegmento } from './components/PaginaSegmento'
+import { negocioPorCaminho } from './lib/segmentos'
 import { AvisoCookies } from './components/AvisoCookies'
 import { Chatbot } from './components/Chatbot'
 import { useEffect } from 'react'
@@ -36,6 +38,9 @@ function Pagina() {
   const docLegal: Record<string, string> = { '/termos-de-uso': '/docs/termos-de-uso.pdf', '/privacidade': '/docs/politica-de-privacidade.pdf' }
   if (docLegal[path]) { window.location.replace(docLegal[path]); return null }
   if (path === '/sugestoes') return <SugestoesPagina />
+  // Uma página por negócio do menu "Para quem é" (restaurantes, delivery, academias...).
+  const negocio = negocioPorCaminho(path)
+  if (negocio) return <PaginaSegmento negocio={negocio} />
   if (isSitePage(path)) return <SitePage path={path} />
   if (path === '/demonstracao') return <Demonstracao />
   // Botões "Contratar" sem plano: escolha do plano, cada um direto ao pagamento do Asaas.
