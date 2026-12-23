@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /checkout
+Disallow: /api/
+
+Sitemap: https://www.divinoerp.com.br/sitemap.xml

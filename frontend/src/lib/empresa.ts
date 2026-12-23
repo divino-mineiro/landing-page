@@ -23,5 +23,6 @@ export const enderecoCompleto = `${empresa.endereco}, ${empresa.bairro}, ${empre
 /** Redes do ERP Divino. Só entra aqui o perfil que já existe; o resto aparece quando for criado. */
 export const redes: { nome: 'Instagram' | 'Facebook' | 'LinkedIn' | 'YouTube'; href: string }[] = [
   { nome: 'Instagram', href: 'https://www.instagram.com/divinoerp/' },
-  { nome: 'Facebook', href: 'https://www.facebook.com/divinoerp' },
+  { nome: 'Facebook', href: 'https://www.facebook.com/profile.php?id=61597870381398' },
+  { nome: 'LinkedIn', href: 'https://www.linkedin.com/in/divinoerp/' },
 ]

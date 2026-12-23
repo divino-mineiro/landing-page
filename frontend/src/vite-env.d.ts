@@ -7,4 +7,5 @@ interface ImportMetaEnv {
   readonly VITE_API_URL?: string
   /** IDs do Google (Analytics G-… e/ou Ads AW-…), separados por vírgula. Só carregam com consentimento. */
   readonly VITE_GOOGLE_TAG?: string
+  readonly VITE_META_PIXEL?: string
 }

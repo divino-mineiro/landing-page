@@ -5,7 +5,7 @@
 // O cartão vai direto para a API do ERP, que repassa ao Asaas na hora: nada é guardado, nem aqui, nem na API.
 import { abrirJuridico } from './PoliticasJuridicas'
 import { empresa } from '../lib/empresa'
-import { ArrowLeft, Check, CheckCircle2, ChevronDown, Copy, CreditCard, Crown, FileText, LoaderCircle, Lock, QrCode, ShieldCheck, Users } from 'lucide-react'
+import { ArrowLeft, Check, CheckCircle2, ChevronDown, Copy, CreditCard, Crown, FileText, LoaderCircle, Lock, QrCode, ShieldCheck, Ticket, Users } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { planos } from '../content'
 import { apiPublica } from '../lib/checkout'
@@ -15,6 +15,12 @@ type Ciclo = 'mensal' | 'anual'
 type Forma = 'CARTAO' | 'PIX' | 'BOLETO'
 type PrecoCustomer = { codigo: string; nome: string; preco: number; tipo: 'BASE' | 'MENSAL' | 'UNICO' | 'CONSULTA'; modulo: boolean }
 type Boleto = { url: string; linhaDigitavel: string | null; vencimento?: string }
+type Cupom = { codigo: string; tipo: 'PERCENTUAL' | 'VALOR'; valor: number }
+/** O mesmo cálculo da API: % ou R$ sobre a cobrança de hoje, sem deixar abaixo de R$ 5,00 (mínimo do Asaas). */
+function descontoCupom(c: Cupom, valor: number) {
+  const d = c.tipo === 'PERCENTUAL' ? Math.round(valor * c.valor) / 100 : c.valor
+  return Math.max(0, Math.min(d, valor - 5))
+}
 type PlanoApi = { codigo: string; nome: string; precoMensal: number; precoPrimeiroMes: number | null; precoAnual: number | null; usuariosInclusos: number }
 type Pix = { imagem: string; copiaECola: string; expiraEm?: string }
 type Estado =
@@ -71,6 +77,12 @@ export function Checkout() {
   const [doc, setDoc] = useState(''), [tel, setTel] = useState(''), [cartao, setCartao] = useState(''), [validade, setValidade] = useState(''), [cep, setCep] = useState('')
   const [aceite, setAceite] = useState(false)
   const [copiado, setCopiado] = useState(false)
+  // Código promocional (cupom criado no painel): desconto só na cobrança de hoje; a API confere de novo ao pagar.
+  const [cupomAberto, setCupomAberto] = useState(() => !!busca.get('cupom'))
+  const [cupomTexto, setCupomTexto] = useState(() => (busca.get('cupom') ?? '').toUpperCase())
+  const [cupom, setCupom] = useState<Cupom | null>(null)
+  const [cupomMsg, setCupomMsg] = useState('')
+  const [validandoCupom, setValidandoCupom] = useState(false)
   const email = useRef('')
 
   // Customer: preços de cada função (os mesmos que a API usa para cobrar).
@@ -97,9 +109,30 @@ export function Checkout() {
   const promo = api ? api.precoPrimeiroMes : conteudo.promo ? Number(conteudo.promo) : null
   const anual = api?.precoAnual ?? Number(conteudo.preco) * 10
   const temPromo = ciclo === 'mensal' && promo != null && promo < mensal
-  const hoje = ehCustomer ? mensalCustomer + unicoCustomer : ciclo === 'anual' ? anual : temPromo ? promo! : mensal
+  const hojeSemCupom = ehCustomer ? mensalCustomer + unicoCustomer : ciclo === 'anual' ? anual : temPromo ? promo! : mensal
+  const desconto = cupom ? descontoCupom(cupom, hojeSemCupom) : 0
+  const hoje = Math.round((hojeSemCupom - desconto) * 100) / 100
   const recorrente = ehCustomer ? mensalCustomer : ciclo === 'anual' ? anual : mensal
   const economia = mensal * 12 - anual
+
+  async function aplicarCupom(codigo = cupomTexto) {
+    const c = codigo.trim().toUpperCase()
+    if (!c) { setCupomMsg('Digite o código promocional.'); return }
+    setValidandoCupom(true); setCupomMsg('')
+    try {
+      const r = await fetch(`${apiPublica()}/publico/cupons/validar`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ codigo: c, plano: CODIGO[conteudo.id], ciclo: ciclo.toUpperCase() }) })
+      const d = await r.json().catch(() => null)
+      if (!r.ok) { setCupom(null); setCupomMsg(r.status === 429 ? 'Muitas tentativas. Aguarde alguns minutos.' : d?.detail || 'Código promocional inválido.'); return }
+      setCupom({ codigo: d.codigo, tipo: d.tipo, valor: Number(d.valor) }); setCupomTexto(d.codigo)
+    } catch { setCupomMsg('Não foi possível conferir o código agora.') }
+    finally { setValidandoCupom(false) }
+  }
+  // Trocou mensal/anual: o cupom pode não valer mais. Confere de novo (ou aplica o que veio no link ?cupom=).
+  useEffect(() => {
+    const c = cupom?.codigo ?? (busca.get('cupom') ?? '').toUpperCase()
+    if (c) void aplicarCupom(c)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ciclo])
 
   // PIX e boleto: confere a cada 4 s se o Asaas confirmou.
   useEffect(() => {
@@ -124,7 +157,7 @@ export function Checkout() {
     const [mes, ano] = validade.split('/')
     email.current = String(f.get('email') ?? '')
     const dados: Record<string, unknown> = {
-      plano: CODIGO[conteudo.id], ciclo: ciclo.toUpperCase(), forma, ...(ehCustomer ? { funcoes: funcoesEscolhidas } : {}),
+      plano: CODIGO[conteudo.id], ciclo: ciclo.toUpperCase(), forma, ...(ehCustomer ? { funcoes: funcoesEscolhidas } : {}), ...(cupom ? { cupom: cupom.codigo } : {}),
       empresa: f.get('empresa'), documento: doc, nome: `${String(f.get('nome') ?? '').trim()} ${String(f.get('sobrenome') ?? '').trim()}`.trim(), email: email.current, telefone: tel,
     }
     // CEP e número em toda forma de pagamento: a nota fiscal (NFS-e) exige o endereço de quem compra.
@@ -223,6 +256,7 @@ export function Checkout() {
             <div className="flex justify-between"><dt className="font-semibold">Subtotal</dt><dd>{reais(ciclo === 'anual' ? mensal * 12 : recorrente)}</dd></div>
             {ciclo === 'anual' && <div className="flex justify-between text-[#f2c94c]"><dt>2 meses grátis</dt><dd>− {reais(economia)}</dd></div>}
             {temPromo && <div className="flex justify-between text-[#f2c94c]"><dt>Promoção do 1º mês</dt><dd>− {reais(mensal - promo!)}</dd></div>}
+            {cupom && <div className="flex justify-between text-[#7fe0a6]"><dt>Cupom {cupom.codigo}</dt><dd>− {reais(desconto)}</dd></div>}
             <div className="flex justify-between text-white/65"><dt>Impostos</dt><dd>{reais(0)}</dd></div>
             <div className="flex justify-between border-t border-white/10 pt-4 text-base font-bold"><dt>Total devido hoje</dt><dd>{reais(hoje)}</dd></div>
           </dl>
@@ -386,10 +420,36 @@ export function Checkout() {
                 </span>
               </button>
 
+              <div className="mt-5">
+                {!cupomAberto && !cupom ? (
+                  <button type="button" onClick={() => setCupomAberto(true)} className="inline-flex items-center gap-2 rounded-xl bg-[#f1f3f7] px-4 py-2.5 text-sm font-bold text-ink-900 hover:bg-[#e8ebf1]">
+                    <Ticket className="size-4 text-[#ec6a12]" /> Adicionar código promocional
+                  </button>
+                ) : cupom ? (
+                  <div className="flex items-center justify-between gap-3 rounded-xl border border-[#bfe8cf] bg-[#effaf3] px-4 py-3 text-sm">
+                    <span className="flex min-w-0 items-center gap-2 font-bold text-[#1d7a45]"><Ticket className="size-4 shrink-0" /><span className="truncate">{cupom.codigo}</span><span className="font-semibold">· − {reais(desconto)}</span></span>
+                    <button type="button" onClick={() => { setCupom(null); setCupomTexto(''); setCupomMsg('') }} className="shrink-0 text-xs font-bold text-ink-500 underline hover:text-ink-900">Remover</button>
+                  </div>
+                ) : (
+                  <div>
+                    <div className="flex gap-2">
+                      <input value={cupomTexto} onChange={(e) => setCupomTexto(e.target.value.toUpperCase().replace(/[^A-Z0-9_-]/g, '').slice(0, 30))}
+                        onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void aplicarCupom() } }}
+                        placeholder="CÓDIGO PROMOCIONAL" aria-label="Código promocional" autoFocus
+                        className={`${campoSolto} min-w-0 flex-1 uppercase tracking-wide`} />
+                      <button type="button" onClick={() => void aplicarCupom()} disabled={validandoCupom || !cupomTexto}
+                        className="shrink-0 rounded-xl bg-ink-900 px-4 text-sm font-bold text-white disabled:opacity-50">{validandoCupom ? <LoaderCircle className="size-4 animate-spin" /> : 'Aplicar'}</button>
+                    </div>
+                    {cupomMsg && <p className="mt-2 text-xs font-semibold text-red-600" role="alert">{cupomMsg}</p>}
+                  </div>
+                )}
+              </div>
+
               <dl className="mt-5 grid gap-1.5 border-t border-[#eceff3] pt-4 text-sm lg:hidden">
                 {!ehCustomer && ciclo === 'anual' && <div className="flex justify-between text-ink-500"><dt>2 meses grátis</dt><dd>− {reais(economia)}</dd></div>}
                 {!ehCustomer && temPromo && <div className="flex justify-between text-ink-500"><dt>Promoção do 1º mês</dt><dd>− {reais(mensal - promo!)}</dd></div>}
                 {ehCustomer && unicoCustomer > 0 && <div className="flex justify-between text-ink-500"><dt>Implantação (uma vez)</dt><dd>+ {reais(unicoCustomer)}</dd></div>}
+                {cupom && <div className="flex justify-between font-semibold text-[#1d7a45]"><dt>Cupom {cupom.codigo}</dt><dd>− {reais(desconto)}</dd></div>}
                 <div className="flex justify-between text-base font-extrabold text-ink-900"><dt>Total hoje</dt><dd>{reais(hoje)}</dd></div>
               </dl>
               {estado.t === 'erro' && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{estado.msg}</p>}

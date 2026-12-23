@@ -95,6 +95,9 @@ body {
 /* ---------- Sem animações (a pedido): nada desliza, flutua ou aparece atrasado ---------- */
 *, *::before, *::after { animation: none !important; transition: none !important; }
 .reveal { opacity: 1 !important; transform: none !important; }
+/* Exceção: círculo de carregamento ("Esperando a confirmação…") precisa girar, senão parece travado. */
+@keyframes dm-gira { to { transform: rotate(360deg); } }
+.animate-spin { animation: dm-gira 1s linear infinite !important; }
 
 /* Landing 2 */
 .lp { font-family: var(--font-body); }
