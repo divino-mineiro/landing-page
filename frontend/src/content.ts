@@ -31,9 +31,9 @@ export const menu: { id: string; rotulo: string; card: { img: string; titulo: st
     id: 'para-quem', rotulo: 'Para quem é',
     card: { img: '/personagens-divino.webp', contain: true, titulo: 'Para qualquer empresa com equipe', texto: 'Nasceu dentro de um restaurante em operação e serve para todo negócio que tem gente trabalhando junto.', cta: 'Ver sem sistema x com o ERP Divino', href: '#para-quem' },
     colunas: [
-      { titulo: 'Alimentação', links: [{ rotulo: 'Restaurantes e bares', href: '#para-quem' }, { rotulo: 'Lanchonetes e padarias', href: '#para-quem' }, { rotulo: 'Delivery', href: '#para-quem' }] },
-      { titulo: 'Comércio', links: [{ rotulo: 'Comércio e varejo', href: '#para-quem' }, { rotulo: 'Mercados e atacados', href: '#para-quem' }, { rotulo: 'Oficinas', href: '#para-quem' }] },
-      { titulo: 'Serviços', links: [{ rotulo: 'Clínicas e salões', href: '#para-quem' }, { rotulo: 'Academias', href: '#para-quem' }, { rotulo: 'Serviços e escritórios', href: '#para-quem' }] },
+      { titulo: 'Alimentação', links: [{ rotulo: 'Restaurantes e bares', href: '/para-quem/restaurantes-e-bares' }, { rotulo: 'Lanchonetes e padarias', href: '/para-quem/lanchonetes-e-padarias' }, { rotulo: 'Delivery', href: '/para-quem/delivery' }] },
+      { titulo: 'Comércio', links: [{ rotulo: 'Comércio e varejo', href: '/para-quem/comercio-e-varejo' }, { rotulo: 'Mercados e atacados', href: '/para-quem/mercados-e-atacados' }, { rotulo: 'Oficinas', href: '/para-quem/oficinas' }] },
+      { titulo: 'Serviços', links: [{ rotulo: 'Clínicas e salões', href: '/para-quem/clinicas-e-saloes' }, { rotulo: 'Academias', href: '/para-quem/academias' }, { rotulo: 'Serviços e escritórios', href: '/para-quem/servicos-e-escritorios' }] },
     ],
   },
   {

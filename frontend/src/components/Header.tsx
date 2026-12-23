@@ -21,6 +21,9 @@ export function Logo({ light = false, href = '/#topo' }: { light?: boolean; href
   )
 }
 
+/** Fora da página inicial, os links #secao do menu levam para a seção na página inicial (/#secao). */
+const doSite = (href?: string) => (href && href.startsWith('#') && href !== '#chat' && typeof window !== 'undefined' && window.location.pathname !== '/' ? `/${href}` : href)
+
 export function Header() {
   const [open, setOpen] = useState(false)
   const [aberto, setAberto] = useState<string | null>(null)
@@ -72,7 +75,7 @@ export function Header() {
         <div id="mm-painel" className={`mm-painel hidden xl:block ${grupo ? 'is-open' : ''}`} onPointerEnter={() => window.clearTimeout(fechar.current)}>
           {menu.map((g) => (
             <div key={g.id} className={g.id === aberto ? 'mm-in' : 'hidden'}>
-              <a href={g.card.href} className="mm-card" onClick={(e) => { setAberto(null); if (g.card.href === '#chat') { e.preventDefault(); abrirChat() } }}>
+              <a href={doSite(g.card.href)} className="mm-card" onClick={(e) => { setAberto(null); if (g.card.href === '#chat') { e.preventDefault(); abrirChat() } }}>
                 <div className="mm-card-img"><img src={g.card.img} alt="" loading="lazy" style={g.card.contain ? { objectFit: 'contain', objectPosition: 'center bottom', padding: '12px 12px 0' } : undefined} /></div>
                 <p className="mm-card-t">{g.card.titulo}</p>
                 <p className="mm-card-d">{g.card.texto}</p>
@@ -87,7 +90,7 @@ export function Header() {
                         <li key={l.rotulo}>
                           {l.chat
                             ? <button type="button" onClick={() => { setAberto(null); abrirChat() }}>{l.rotulo}</button>
-                            : <a href={l.href} onClick={() => setAberto(null)}>{l.rotulo}{l.tag && <span className="mm-tag">{l.tag}</span>}{l.preco && <span className="mm-preco">{l.preco}</span>}</a>}
+                            : <a href={doSite(l.href)} onClick={() => setAberto(null)}>{l.rotulo}{l.tag && <span className="mm-tag">{l.tag}</span>}{l.preco && <span className="mm-preco">{l.preco}</span>}</a>}
                         </li>
                       ))}
                     </ul>
@@ -110,7 +113,7 @@ export function Header() {
                     {g.colunas.flatMap((c) => c.links).map((l) =>
                       l.chat
                         ? <button key={l.rotulo} type="button" className="py-2 text-left text-[15px] text-ink-700" onClick={() => { setOpen(false); abrirChat() }}>{l.rotulo}</button>
-                        : <a key={l.rotulo} href={l.href} onClick={() => setOpen(false)} className="py-2 text-[15px] text-ink-700">{l.rotulo}</a>)}
+                        : <a key={l.rotulo} href={doSite(l.href)} onClick={() => setOpen(false)} className="py-2 text-[15px] text-ink-700">{l.rotulo}</a>)}
                   </div>
                 )}
               </div>
