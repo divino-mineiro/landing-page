@@ -7,6 +7,7 @@ import { Fragment, useState, type ReactNode } from 'react'
 import { brand, comparaGrupos, faq, planos } from '../content'
 import { ProvaSocial } from './ProvaSocial'
 import { Dores, Historia } from './DoresHistoria'
+import { ComoComecar } from './ComoComecar'
 import { HeroCarrossel } from './HeroCarrossel'
 import { ContatoForm } from './ContatoForm'
 import { setIntent, type Intent } from '../lib/intent'
@@ -475,6 +476,7 @@ export function Landing() {
       <ParaQuem />
       <Historia />
       <ProvaSocial />
+      <ComoComecar />
       <Planos />
       <Duvidas />
       <Contato />
