@@ -125,7 +125,7 @@ export function Checkout() {
     email.current = String(f.get('email') ?? '')
     const dados: Record<string, unknown> = {
       plano: CODIGO[conteudo.id], ciclo: ciclo.toUpperCase(), forma, ...(ehCustomer ? { funcoes: funcoesEscolhidas } : {}),
-      empresa: f.get('empresa'), documento: doc, nome: f.get('nome'), email: email.current, telefone: tel,
+      empresa: f.get('empresa'), documento: doc, nome: `${String(f.get('nome') ?? '').trim()} ${String(f.get('sobrenome') ?? '').trim()}`.trim(), email: email.current, telefone: tel,
     }
     if (forma === 'CARTAO') Object.assign(dados, {
       cep, numeroEndereco: f.get('numeroEndereco'), cartaoTitular: f.get('titular'), cartaoNumero: cartao, cartaoMes: mes, cartaoAno: ano, cartaoCvv: f.get('cvv'),
@@ -324,10 +324,12 @@ export function Checkout() {
                   <Campo rot="CPF ou CNPJ"><input value={doc} onChange={(e) => setDoc(mascaraDoc(e.target.value))} required inputMode="numeric" className={campoSolto} placeholder="Só números" /></Campo>
                   <Campo rot="WhatsApp"><input value={tel} onChange={(e) => setTel(mascaraTel(e.target.value))} required type="tel" inputMode="tel" autoComplete="tel" className={campoSolto} placeholder="(11) 90000-0000" /></Campo>
                 </div>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <Campo rot="Seu nome"><input name="nome" required maxLength={120} autoComplete="name" className={campoSolto} placeholder="Nome e sobrenome" /></Campo>
-                  <Campo rot="E-mail (seu acesso)"><input name="email" type="email" required maxLength={160} autoComplete="email" className={campoSolto} placeholder="voce@empresa.com.br" /></Campo>
+                <div className="grid grid-cols-2 gap-3">
+                  <Campo rot="Nome"><input name="nome" required maxLength={60} autoComplete="given-name" className={campoSolto} placeholder="Seu nome" /></Campo>
+                  <Campo rot="Sobrenome"><input name="sobrenome" required maxLength={60} autoComplete="family-name" className={campoSolto} placeholder="Seu sobrenome" /></Campo>
                 </div>
+                <Campo rot="E-mail para avisos e recibos"><input name="email" type="email" required maxLength={160} autoComplete="email" className={campoSolto} placeholder="voce@empresa.com.br" /></Campo>
+                <p className="-mt-1 text-[12px] leading-snug text-ink-500">Aqui chegam a confirmação da compra, os recibos e o link para você criar o seu acesso. O login do sistema você escolhe no cadastro: outro e-mail ou a sua conta Google.</p>
               </div>
 
               <h2 className="mt-7 text-[15px] font-bold text-ink-900">Forma de pagamento</h2>
