@@ -5,7 +5,7 @@
 // O cartão vai direto para a API do ERP, que repassa ao Asaas na hora: nada é guardado, nem aqui, nem na API.
 import { abrirJuridico } from './PoliticasJuridicas'
 import { empresa } from '../lib/empresa'
-import { ArrowLeft, Check, CheckCircle2, Copy, CreditCard, Crown, FileText, LoaderCircle, Lock, QrCode, ShieldCheck, Users } from 'lucide-react'
+import { ArrowLeft, Check, CheckCircle2, ChevronDown, Copy, CreditCard, Crown, FileText, LoaderCircle, Lock, QrCode, ShieldCheck, Users } from 'lucide-react'
 import { useEffect, useMemo, useRef, useState, type FormEvent, type ReactNode } from 'react'
 import { planos } from '../content'
 import { apiPublica } from '../lib/checkout'
@@ -48,7 +48,7 @@ function bandeira(numero: string): string | null {
 }
 
 const caixa = 'rounded-xl border border-[#d9dee7] bg-white'
-const campo = 'w-full bg-transparent px-3.5 py-3 text-[15px] text-ink-900 placeholder:text-[#9aa4b4] outline-none'
+const campo = 'w-full bg-transparent px-3.5 py-2.5 text-[15px] lg:py-3 text-ink-900 placeholder:text-[#9aa4b4] outline-none'
 const campoSolto = `${caixa} ${campo} transition-[border-color,box-shadow] hover:border-[#b9c2d0] focus:border-[#ec6a12] focus:ring-2 focus:ring-[#ec6a12]/20`
 const rotulo = 'mb-1.5 block text-[13px] font-bold text-ink-800'
 
@@ -151,7 +151,8 @@ export function Checkout() {
   return (
     <div className="min-h-svh bg-white lg:grid lg:grid-cols-2">
       {/* Resumo (esquerda) */}
-      <aside className="bg-[#0e1f3a] px-6 py-8 text-white sm:px-10 lg:min-h-svh lg:py-14">
+      {/* No celular o resumo escuro sai: fica só a parte branca, com o plano numa linha (como nas lojas de app). */}
+      <aside className="hidden bg-[#0e1f3a] px-6 py-8 text-white sm:px-10 lg:block lg:min-h-svh lg:py-14">
         <div className="mx-auto max-w-md lg:ml-auto lg:mr-14">
           <a href={ehCustomer ? '/montar-plano' : '/contratar'} className="inline-flex items-center gap-2 text-white/90 hover:text-white" aria-label="Voltar para os planos">
             <ArrowLeft className="size-4" />
@@ -232,8 +233,49 @@ export function Checkout() {
       </aside>
 
       {/* Pagamento (direita) */}
-      <main className="px-6 py-8 sm:px-10 lg:py-14">
+      <main className="px-5 pt-3 pb-8 sm:px-10 lg:py-14">
         <div className="mx-auto max-w-md lg:ml-14 lg:mr-auto">
+          {/* Cabeçalho e resumo curto, só no celular */}
+          <div className="lg:hidden">
+            <div className="flex items-center justify-between border-b border-[#eceff3] pb-3">
+              <a href={ehCustomer ? '/montar-plano' : '/contratar'} className="-ml-1 grid size-10 place-items-center rounded-full text-ink-700 hover:bg-[#f3f5f8]" aria-label="Voltar para os planos"><ArrowLeft className="size-5" /></a>
+              <p className="text-[15px] font-extrabold text-ink-900">Finalizar compra</p>
+              <img src="/divino-d-laranja.webp" alt="ERP Divino" width="28" height="28" className="size-7" />
+            </div>
+            <div className="mt-3 flex items-center gap-3 rounded-2xl bg-[#f6f8fb] p-3">
+              <img src="/divino-assistente-laranja.png" alt="" width="44" height="44" className="size-11 shrink-0 rounded-xl bg-white object-contain p-1" />
+              <div className="min-w-0 flex-1">
+                <p className="text-[15px] leading-tight font-extrabold text-ink-900">ERP Divino {ehCustomer ? 'Customer' : conteudo.nome}</p>
+                <p className="truncate text-xs text-ink-500">
+                  {ehCustomer ? `${itensCustomer.length} ${itensCustomer.length === 1 ? 'item' : 'itens'} · ${reais(mensalCustomer)}/mês`
+                    : ciclo === 'anual' ? `Anual · ${reais(anual / 12)}/mês` : temPromo ? `1º mês · depois ${reais(mensal)}/mês` : 'Mensal · sem fidelidade'}
+                </p>
+              </div>
+              <p className="shrink-0 text-[17px] font-extrabold text-ink-900">{reais(hoje)}</p>
+            </div>
+            {!travado && !ehCustomer && (
+              <div className="mt-2.5 grid grid-cols-2 rounded-xl bg-[#f1f3f7] p-1 text-[13px] font-bold" role="radiogroup" aria-label="Período">
+                {(['mensal', 'anual'] as const).map((c) => (
+                  <button key={c} type="button" role="radio" aria-checked={ciclo === c} onClick={() => setCiclo(c)}
+                    className={`rounded-lg py-2 transition-colors ${ciclo === c ? 'bg-white text-ink-900 shadow-sm' : 'text-ink-500'}`}>
+                    {c === 'mensal' ? 'Mensal' : <>Anual <span className="ml-0.5 text-[11px] text-[#dc5a0c]">2 meses grátis</span></>}
+                  </button>
+                ))}
+              </div>
+            )}
+            {ehCustomer && (
+              <details className="group mt-2.5 rounded-xl border border-[#eceff3] px-3 py-2 text-[13px]">
+                <summary className="flex cursor-pointer list-none items-center justify-between font-bold text-ink-700">Ver o que está no plano <ChevronDown className="size-4 transition-transform group-open:rotate-180" /></summary>
+                {customerVazio && <p className="mt-2 rounded-lg bg-red-50 p-2 text-red-700">Nenhuma função escolhida. <a href="/montar-plano" className="underline">Monte o seu plano</a>.</p>}
+                <ul className="mt-2 grid gap-1.5 text-ink-700">
+                  {itensCustomer.map((p) => (
+                    <li key={p.codigo} className="flex justify-between gap-3"><span>{p.nome}</span><span className="whitespace-nowrap">{p.tipo === 'CONSULTA' ? 'orçamento' : p.tipo === 'UNICO' ? `${reais(p.preco)} uma vez` : reais(p.preco)}</span></li>
+                  ))}
+                </ul>
+              </details>
+            )}
+            <div className="mb-6" />
+          </div>
           {estado.t === 'pago' ? (
             <div className="pt-10 text-center" role="status">
               <CheckCircle2 className="mx-auto size-16 text-leaf-500" />
@@ -278,8 +320,8 @@ export function Checkout() {
               <h1 className="text-[15px] font-bold text-ink-900">Seus dados</h1>
               <div className="mt-3 grid gap-3">
                 <Campo rot="Nome da empresa"><input name="empresa" required maxLength={160} autoComplete="organization" className={campoSolto} placeholder="Ex.: Restaurante Sabor da Vila" /></Campo>
-                <div className="grid gap-3 sm:grid-cols-2">
-                  <Campo rot="CPF ou CNPJ"><input value={doc} onChange={(e) => setDoc(mascaraDoc(e.target.value))} required inputMode="numeric" className={campoSolto} placeholder="00.000.000/0000-00" /></Campo>
+                <div className="grid grid-cols-2 gap-3">
+                  <Campo rot="CPF ou CNPJ"><input value={doc} onChange={(e) => setDoc(mascaraDoc(e.target.value))} required inputMode="numeric" className={campoSolto} placeholder="Só números" /></Campo>
                   <Campo rot="WhatsApp"><input value={tel} onChange={(e) => setTel(mascaraTel(e.target.value))} required type="tel" inputMode="tel" autoComplete="tel" className={campoSolto} placeholder="(11) 90000-0000" /></Campo>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2">
@@ -305,7 +347,7 @@ export function Checkout() {
                         </div>
                         <div className="grid grid-cols-2 divide-x divide-[#d9dee7]">
                           <input value={validade} onChange={(e) => setValidade(mascaraValidade(e.target.value))} required inputMode="numeric" autoComplete="cc-exp" aria-label="Validade" className={campo} placeholder="MM / AA" />
-                          <input name="cvv" required inputMode="numeric" maxLength={4} autoComplete="cc-csc" aria-label="Código de segurança" className={campo} placeholder="Código de segurança" />
+                          <input name="cvv" required inputMode="numeric" maxLength={4} autoComplete="cc-csc" aria-label="Código de segurança" className={campo} placeholder="CVV" />
                         </div>
                       </div>
                     </div>
@@ -339,6 +381,12 @@ export function Checkout() {
                 </span>
               </button>
 
+              <dl className="mt-5 grid gap-1.5 border-t border-[#eceff3] pt-4 text-sm lg:hidden">
+                {!ehCustomer && ciclo === 'anual' && <div className="flex justify-between text-ink-500"><dt>2 meses grátis</dt><dd>− {reais(economia)}</dd></div>}
+                {!ehCustomer && temPromo && <div className="flex justify-between text-ink-500"><dt>Promoção do 1º mês</dt><dd>− {reais(mensal - promo!)}</dd></div>}
+                {ehCustomer && unicoCustomer > 0 && <div className="flex justify-between text-ink-500"><dt>Implantação (uma vez)</dt><dd>+ {reais(unicoCustomer)}</dd></div>}
+                <div className="flex justify-between text-base font-extrabold text-ink-900"><dt>Total hoje</dt><dd>{reais(hoje)}</dd></div>
+              </dl>
               {estado.t === 'erro' && <p className="mt-4 rounded-xl bg-red-50 p-3 text-sm text-red-700" role="alert">{estado.msg}</p>}
               <button disabled={estado.t === 'enviando' || customerVazio || (ehCustomer && !precosCustomer)} className="mt-5 inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-xl bg-[#ec6a12] px-6 text-base font-extrabold text-white shadow-[0_14px_28px_-12px_rgba(236,106,18,.8)] transition-colors hover:bg-[#d65c0c] disabled:opacity-70">
                 {estado.t === 'enviando' ? <><LoaderCircle className="size-5 animate-spin" /> {forma === 'PIX' ? 'Gerando o PIX…' : forma === 'BOLETO' ? 'Gerando o boleto…' : 'Processando o pagamento…'}</> : forma === 'PIX' ? `Gerar PIX de ${reais(hoje)}` : forma === 'BOLETO' ? `Gerar boleto de ${reais(hoje)}` : `Assinar e pagar ${reais(hoje)}`}
