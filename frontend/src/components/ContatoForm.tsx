@@ -4,6 +4,7 @@ import { brand } from '../content'
 import { assuntoDe, assuntos, onIntent, type Assunto } from '../lib/intent'
 import { Escolha } from './Escolha'
 import { marcarPopupVisto } from './PopupParado'
+import { evento } from '../lib/consentimento'
 
 const ramos = ['Restaurante', 'Pizzaria', 'Hamburgueria', 'Lanchonete ou padaria', 'Mercado', 'Salão de beleza', 'Outro comércio']
 
@@ -42,7 +43,7 @@ export function ContatoForm({ titulo = 'Ficou com alguma dúvida?', subtitulo = 
     try {
       const r = await fetch('/api/contato', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; erro?: string }
-      if (r.ok && j.ok) { setEstado({ t: 'ok' }); marcarPopupVisto() }
+      if (r.ok && j.ok) { setEstado({ t: 'ok' }); marcarPopupVisto(); evento('generate_lead', { method: 'formulario_contato' }) }
       else setEstado({ t: 'erro', msg: j.erro || 'Não conseguimos enviar agora.' })
     } catch {
       setEstado({ t: 'erro', msg: 'Sem conexão. Confira a internet e tente de novo.' })

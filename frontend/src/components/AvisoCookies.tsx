@@ -20,7 +20,7 @@ function Chave({ ligado, onChange, travado = false, rotulo }: { ligado: boolean;
 const tipos = [
   { id: 'necessarios', titulo: 'Necessários', texto: 'Guardam a sua escolha sobre cookies e fazem o site funcionar. Sempre ligados.' },
   { id: 'analise', titulo: 'Análise', texto: 'Mostram, sem identificar você, quantas pessoas visitam o site e quais páginas usam (Google Analytics).' },
-  { id: 'marketing', titulo: 'Marketing', texto: 'Medem os resultados dos nossos anúncios e mostram ofertas do ERP Divino em outros sites (Google Ads).' },
+  { id: 'marketing', titulo: 'Marketing', texto: 'Medem os resultados dos nossos anúncios e mostram ofertas do ERP Divino em outros sites e redes (Google Ads, Instagram e Facebook).' },
 ] as const
 
 export function AvisoCookies() {

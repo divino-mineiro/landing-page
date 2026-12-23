@@ -1,6 +1,7 @@
 import { CheckCircle2, Loader2, Mail, MessageCircle, Send, User, Users, X } from 'lucide-react'
 import { useEffect, useState, type FormEvent } from 'react'
 import { Escolha } from './Escolha'
+import { evento } from '../lib/consentimento'
 
 /**
  * Pop-up de quem está parado no site: depois de 4 minutos sem mexer (mouse, teclado, rolagem ou toque),
@@ -49,6 +50,7 @@ export function PopupParado() {
     try {
       const r = await fetch('/api/contato', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(dados) })
       const j = (await r.json().catch(() => ({}))) as { ok?: boolean; erro?: string }
+      if (r.ok && j.ok) evento('generate_lead', { method: 'popup_contato' })
       setEstado(r.ok && j.ok ? 'ok' : j.erro || 'Não conseguimos enviar agora.')
     } catch { setEstado('Sem conexão. Confira a internet e tente de novo.') }
   }
