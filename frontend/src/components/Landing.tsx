@@ -1,7 +1,7 @@
 // Landing 2.2 — estilo da referência "Forcha": gradiente forte, ondas, formas redondas
 // e a dupla Divino Mineiro ERP como personagens. Telas do sistema em miniatura nos cards.
 import {
-  Bell, ChartColumn, Check, ClipboardCheck, LayoutGrid, ShoppingCart, Users, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
+  Bell, ChartColumn, Check, Gift, Layers, ClipboardCheck, LayoutGrid, ShoppingCart, Users, Plus, ScanFace, TrendingUp, Wallet, X, type LucideIcon,
 } from 'lucide-react'
 import { Fragment, useState, type ReactNode } from 'react'
 import { brand, comparaGrupos, faq, planos } from '../content'
@@ -333,12 +333,22 @@ function Planos() {
               {/* Preço do 1º mês em destaque; o valor cheio fica riscado, menor, mas sempre visível. */}
               {p.promo
                 ? <p className={`mt-2 h-6 text-sm ${p.destaque ? 'text-white/85' : 'text-ink-500'}`}><s className="font-semibold">R$ {p.preco}</s> · depois R$ {p.preco}/mês</p>
-                : <p className="mt-2 hidden h-6 xl:block" aria-hidden />}
+                : p.id === 'max'
+                  ? <p className="mt-2 h-6 text-sm font-semibold text-ink-500">1ª cobrança só no 8º dia</p>
+                  : <p className="mt-2 hidden h-6 xl:block" aria-hidden />}
+              {/* Max: o teste grátis em destaque (cadastra o cartão e só cobra no 8º dia). */}
+              {p.id === 'max' && (
+                <p className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#ff7a18] to-[#ff9b2f] px-3 py-2.5 text-[15px] font-extrabold text-white shadow-[0_10px_22px_-12px_rgba(255,122,24,.9)]">
+                  <Gift className="size-5" /> 7 dias grátis para testar
+                </p>
+              )}
             </div>
             <p className={`mt-4 text-sm font-bold ${p.destaque ? 'text-white' : 'text-ink-900'}`}>{p.usuarios}</p>
             <p className={`text-xs ${p.destaque ? 'text-white/80' : 'text-ink-500'}`}>{p.extra ?? 'Preço montado para a sua empresa'}</p>
             {/* Básico, Profissional e Max vão direto ao pagamento do Asaas; o Customer abre a página de montar o plano. */}
-            {linkCheckout(p.id)
+            {p.id === 'max'
+              ? <Pill href="/max/teste" variant="solid" className="mt-6 w-full">Testar 7 dias grátis</Pill>
+              : linkCheckout(p.id)
               ? <Pill href={linkCheckout(p.id)!} variant={p.destaque ? 'white' : 'solid'} className="mt-6 w-full">{p.cta}</Pill>
               : <Pill href="/montar-plano" variant={p.destaque ? 'white' : 'solid'} className="mt-6 w-full">{p.cta}</Pill>}
             <div className={`mt-7 border-t pt-6 ${p.destaque ? 'border-white/25' : 'border-[#f1e6db]'}`}>
@@ -348,7 +358,13 @@ function Planos() {
                   <p className="mt-2">{p.personalizado}</p>
                 </div>
               )}
-              {p.base && <p className={`mb-3 text-sm font-bold ${p.destaque ? 'text-white' : 'text-ink-900'}`}>{p.base}</p>}
+              {/* "Tudo do Básico/Profissional" em destaque: o plano leva o anterior inteiro e mais os itens abaixo. */}
+              {p.base && (
+                <p className={`mb-4 flex items-center gap-2.5 rounded-xl px-3.5 py-3 text-[15px] font-extrabold ${p.destaque ? 'bg-white/15 text-white ring-1 ring-white/30' : 'bg-orange-50 text-ink-900 ring-1 ring-orange-200'}`}>
+                  <span className={`grid size-7 shrink-0 place-items-center rounded-full ${p.destaque ? 'bg-white text-gold-600' : 'bg-gold-500 text-white'}`}><Layers className="size-4" /></span>
+                  <span>{p.base.replace(/,? mais:$/, '')} <span className={p.destaque ? 'text-white/85' : 'text-gold-600'}>+ estes:</span></span>
+                </p>
+              )}
               <ul className="space-y-2.5">
                 {p.inclui.map((item) => (
                   <li key={item} className="flex gap-2.5 text-sm leading-snug">
