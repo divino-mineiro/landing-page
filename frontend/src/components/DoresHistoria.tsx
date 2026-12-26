@@ -1,43 +1,148 @@
-import {
-  ArrowRight, Camera, ClipboardList, FileSpreadsheet, FileWarning, MessageSquareWarning, Repeat, ShoppingCart, Smartphone, TrendingUp, type LucideIcon,
-} from 'lucide-react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
+import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 
 /**
  * Dores reais de quem toca uma operação, cada uma com o que o sistema faz hoje (conferido no código do ERP).
  * E a história de como o ERP Divino nasceu no Divino Mineiro, contada pelo que o Tiago passou.
  */
-const dores: { icone: LucideIcon; dor: string; resposta: string }[] = [
-  { icone: MessageSquareWarning, dor: 'O recado importante se perde no grupo do WhatsApp', resposta: 'No Mural, o aviso vai para toda a equipe ou só para quem precisa, e fica guardado no sistema.' },
-  { icone: FileSpreadsheet, dor: 'O controle mora numa planilha que só uma pessoa entende', resposta: 'Tudo num lugar só, no celular, no tablet e no computador, e cada pessoa vê só o que pode.' },
-  { icone: ClipboardList, dor: 'Ponto no caderno e discussão no fim do mês', resposta: 'Ponto pelo rosto no tablet da entrada, com apuração, escala e banco de horas.' },
-  { icone: Camera, dor: 'A limpeza "foi feita", mas ninguém viu', resposta: 'A tarefa só conclui com foto, e o gestor aprova ou devolve para refazer.' },
-  { icone: Repeat, dor: 'A mesma rotina esquecida toda semana', resposta: 'A agenda cria as tarefas que se repetem sozinha, nos dias que você escolher.' },
-  { icone: TrendingUp, dor: 'O fornecedor aumenta o preço e ninguém percebe', resposta: 'A foto da nota mostra na hora o que subiu e o que baixou desde a última compra.' },
-  { icone: ShoppingCart, dor: 'Compra feita sem ninguém autorizar', resposta: 'A solicitação de compra começa aguardando a aprovação do gestor.' },
-  { icone: FileWarning, dor: 'O boleto vence esquecido na gaveta', resposta: 'O boleto é lido por foto, e o sino do sistema avisa quando um deles vence.' },
-  { icone: Smartphone, dor: 'Nada anda se o dono não estiver na loja', resposta: 'A visão geral mostra pagamentos, compras e tarefas no celular, de onde você estiver.' },
+const dores: { imagem: string; dor: string; resposta: string }[] = [
+  { imagem: '/dores/01-mural.webp', dor: 'O recado importante se perde no grupo do WhatsApp', resposta: 'No Mural, o aviso vai para toda a equipe ou só para quem precisa, e fica guardado no sistema.' },
+  { imagem: '/dores/02-visao-geral.webp', dor: 'O controle mora numa planilha que só uma pessoa entende', resposta: 'Tudo num lugar só, no celular, no tablet e no computador, e cada pessoa vê só o que pode.' },
+  { imagem: '/dores/03-ponto.webp', dor: 'Ponto no caderno e discussão no fim do mês', resposta: 'Ponto pelo rosto no tablet da entrada, com apuração, escala e banco de horas.' },
+  { imagem: '/dores/04-tarefas.webp', dor: 'A limpeza "foi feita", mas ninguém viu', resposta: 'A tarefa só conclui com foto, e o gestor aprova ou devolve para refazer.' },
+  { imagem: '/dores/05-agenda.webp', dor: 'A mesma rotina esquecida toda semana', resposta: 'A agenda cria as tarefas que se repetem sozinha, nos dias que você escolher.' },
+  { imagem: '/dores/06-cmv.webp', dor: 'O fornecedor aumenta o preço e ninguém percebe', resposta: 'A foto da nota mostra na hora o que subiu e o que baixou desde a última compra.' },
+  { imagem: '/dores/07-compras.webp', dor: 'Compra feita sem ninguém autorizar', resposta: 'A solicitação de compra começa aguardando a aprovação do gestor.' },
+  { imagem: '/dores/08-boletos.webp', dor: 'O boleto vence esquecido na gaveta', resposta: 'O boleto é lido por foto, e o sino do sistema avisa quando um deles vence.' },
+  { imagem: '/dores/09-gestao.webp', dor: 'Nada anda se o dono não estiver na loja', resposta: 'A visão geral mostra pagamentos, compras e tarefas no celular, de onde você estiver.' },
 ]
 
+const N = dores.length
+const GAP = 20
+const INTERVALO = 3500
+
+/**
+ * Carrossel das dores: anda sozinho da direita para a esquerda (o da direita vem para o centro), com setas nas laterais
+ * e arrasto no celular. No celular o do centro é maior e os vizinhos aparecem só na beirada, menores.
+ * Em telas largas onde cabem as 9, fica parado mostrando todas.
+ */
 export function Dores() {
+  const caixa = useRef<HTMLDivElement>(null)
+  const [largura, setLargura] = useState(0)
+  const [pos, setPos] = useState(N) // posição na lista triplicada (começa na cópia do meio)
+  const [animar, setAnimar] = useState(true)
+  const [pausado, setPausado] = useState(false)
+  const toque = useRef<number | null>(null)
+  const reduzido = useMemo(() => typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches, [])
+
+  useEffect(() => {
+    const el = caixa.current
+    if (!el) return
+    const medir = () => setLargura(el.clientWidth)
+    medir()
+    const ro = new ResizeObserver(medir)
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [])
+
+  const celular = largura > 0 && largura < 640
+  const cartao = celular ? Math.round(largura * 0.74) : largura < 1024 ? 280 : 300
+  const fixo = largura > 0 && N * cartao + (N - 1) * GAP + 48 <= largura
+  const passo = cartao + GAP
+
+  const ir = useCallback((d: number) => { setAnimar(true); setPos((p) => p + d) }, [])
+
+  useEffect(() => {
+    if (fixo || pausado || reduzido || !largura) return
+    const t = window.setInterval(() => { if (document.visibilityState === 'visible') ir(1) }, INTERVALO)
+    return () => window.clearInterval(t)
+  }, [fixo, pausado, reduzido, largura, ir])
+
+  // Volta para a cópia do meio sem animação: o giro parece infinito.
+  function fimTransicao() {
+    if (pos >= 2 * N || pos < N) { setAnimar(false); setPos((p) => ((p - N) % N + N) % N + N) }
+  }
+  useEffect(() => {
+    if (animar) return
+    const r = requestAnimationFrame(() => requestAnimationFrame(() => setAnimar(true)))
+    return () => cancelAnimationFrame(r)
+  }, [animar])
+
+  const itens = fixo ? dores : [...dores, ...dores, ...dores]
+  const desloc = largura / 2 - (pos * passo + cartao / 2)
+  const atual = ((pos % N) + N) % N
+
   return (
-    <section id="dores" className="bg-white py-20 sm:py-24">
+    <section id="dores" className="overflow-hidden bg-white py-16 sm:py-20">
       <div className="mx-auto max-w-2xl px-5 text-center">
         <p className="text-sm font-bold text-gold-500">Isso acontece na sua empresa?</p>
         <h2 className="lp-h mt-2 text-3xl leading-tight text-balance sm:text-[2.6rem] grad-text">O dia a dia que cansa, e o que muda com o ERP Divino</h2>
         <p className="mt-4 text-lg leading-relaxed text-ink-700">Problemas que a gente viveu no balcão e na cozinha. Cada um tem uma tela no sistema para resolver.</p>
       </div>
-      <ul className="mx-auto mt-12 grid max-w-6xl gap-4 px-5 sm:grid-cols-2 lg:grid-cols-3">
-        {dores.map(({ icone: Icone, dor, resposta }) => (
-          <li key={dor} className="group flex flex-col rounded-3xl border border-[#f1e6db] bg-[#fffaf6] p-6 transition-shadow hover:shadow-[0_22px_45px_-25px_rgba(184,80,15,.55)]">
-            <span className="grid size-11 place-items-center rounded-2xl bg-white text-[#e8701c] shadow-[0_10px_22px_-14px_rgba(184,80,15,.7)]"><Icone className="size-5" /></span>
-            <p className="mt-4 text-[17px] font-extrabold leading-snug text-ink-900">{dor}</p>
-            <p className="mt-3 flex gap-2 text-[15px] leading-relaxed text-ink-700">
-              <ArrowRight className="mt-1 size-4 shrink-0 text-gold-500" />{resposta}
-            </p>
-          </li>
-        ))}
-      </ul>
+
+      <div
+        ref={caixa}
+        className="relative mt-10"
+        role="region" aria-roledescription="carrossel" aria-label="Dores do dia a dia e como o ERP Divino resolve"
+        onMouseEnter={() => setPausado(true)} onMouseLeave={() => setPausado(false)}
+        onFocus={() => setPausado(true)} onBlur={() => setPausado(false)}
+        onTouchStart={(e) => { toque.current = e.touches[0].clientX; setPausado(true) }}
+        onTouchEnd={(e) => {
+          const ini = toque.current; toque.current = null
+          const dx = ini === null ? 0 : e.changedTouches[0].clientX - ini
+          if (!fixo && Math.abs(dx) > 40) ir(dx < 0 ? 1 : -1)
+          window.setTimeout(() => setPausado(false), 4000)
+        }}
+      >
+        {fixo ? (
+          <ul className="flex justify-center" style={{ gap: GAP }}>
+            {itens.map((d) => (
+              <li key={d.imagem} style={{ width: cartao }} className="shrink-0"><Cartao d={d} /></li>
+            ))}
+          </ul>
+        ) : (
+          <>
+            <ul
+              className="flex"
+              style={{ gap: GAP, transform: `translate3d(${desloc}px,0,0)`, transition: animar && largura ? 'transform .65s cubic-bezier(.22,.8,.25,1)' : 'none' }}
+              onTransitionEnd={(e) => { if (e.target === e.currentTarget) fimTransicao() }}
+            >
+              {itens.map((d, i) => {
+                const centro = i === pos
+                return (
+                  <li key={i} style={{ width: cartao }} aria-hidden={!centro && celular ? true : undefined}
+                    className={`shrink-0 transition-[transform,opacity] duration-500 ${celular && !centro ? `scale-[.86] opacity-70 ${i < pos ? 'origin-right' : 'origin-left'}` : ''}`}>
+                    <Cartao d={d} />
+                  </li>
+                )
+              })}
+            </ul>
+            <button type="button" onClick={() => ir(-1)} aria-label="Anterior"
+              className="absolute left-2 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white text-ink-900 shadow-[0_10px_25px_-10px_rgba(14,31,58,.55)] ring-1 ring-[#f1e6db] transition hover:bg-gold-500 hover:text-white sm:left-4 sm:size-12">
+              <ChevronLeft className="size-6" />
+            </button>
+            <button type="button" onClick={() => ir(1)} aria-label="Próximo"
+              className="absolute right-2 top-1/2 z-10 grid size-11 -translate-y-1/2 place-items-center rounded-full bg-white text-ink-900 shadow-[0_10px_25px_-10px_rgba(14,31,58,.55)] ring-1 ring-[#f1e6db] transition hover:bg-gold-500 hover:text-white sm:right-4 sm:size-12">
+              <ChevronRight className="size-6" />
+            </button>
+            <div className="mt-6 flex justify-center gap-2" aria-hidden>
+              {dores.map((d, i) => (
+                <span key={d.imagem} className={`h-2 rounded-full transition-all ${i === atual ? 'w-6 bg-gold-500' : 'w-2 bg-[#f1d9c4]'}`} />
+              ))}
+            </div>
+            <p className="sr-only" aria-live="polite">{`${atual + 1} de ${N}: ${dores[atual].dor}`}</p>
+          </>
+        )}
+      </div>
     </section>
+  )
+}
+
+function Cartao({ d }: { d: (typeof dores)[number] }) {
+  return (
+    <a href="/demonstracao" className="block overflow-hidden rounded-3xl shadow-[0_22px_45px_-25px_rgba(184,80,15,.55)] ring-1 ring-[#f1e6db] transition-transform hover:-translate-y-1">
+      <img src={d.imagem} alt={`${d.dor}. ${d.resposta}`} width={720} height={900} loading="lazy" decoding="async" draggable={false} className="block aspect-[4/5] w-full select-none bg-[#fff3e8] object-cover" />
+    </a>
   )
 }
 
