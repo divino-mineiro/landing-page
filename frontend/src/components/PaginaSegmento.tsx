@@ -25,8 +25,8 @@ export function PaginaSegmento({ negocio: n }: { negocio: Negocio }) {
       <Header />
       <main className="bg-paper pt-16 xl:pt-20">
         {/* Topo */}
-        <section className="border-b border-ink-900/10 bg-white">
-          <div className="mx-auto max-w-6xl px-5 py-12 lg:py-20">
+        <section className="overflow-hidden border-b border-ink-900/10 bg-white">
+          <div className="mx-auto grid max-w-6xl items-center gap-10 px-5 py-12 lg:grid-cols-[1.05fr_1fr] lg:py-20">
             <div className="max-w-3xl">
               <p className="text-sm font-bold uppercase tracking-[0.12em] text-gold-600">{n.grupo} · {n.nome}</p>
               <h1 className="lp-h mt-3 text-4xl leading-[1.08] text-ink-900 sm:text-5xl">{n.titulo}</h1>
@@ -36,6 +36,12 @@ export function PaginaSegmento({ negocio: n }: { negocio: Negocio }) {
                 <a href="/demonstracao" className="inline-flex items-center gap-2 rounded-full border border-ink-900/15 px-6 py-3 font-semibold text-ink-900 hover:border-ink-900/40">Ver o sistema por dentro</a>
               </div>
             </div>
+            {/* O sistema em uso nesse tipo de negócio. */}
+            <figure className="relative">
+              <div className="absolute -inset-4 rounded-[2.5rem] bg-[radial-gradient(circle_at_70%_30%,#ffd9b0,transparent_65%)]" aria-hidden />
+              <img src={`/segmentos/${n.slug}.webp`} alt={n.imagemAlt} width={1200} height={800} fetchPriority="high"
+                className="relative aspect-[3/2] w-full rounded-[2rem] bg-orange-50 object-cover shadow-[0_30px_60px_-30px_rgba(14,31,58,.55)] ring-1 ring-[#f1e6db]" />
+            </figure>
           </div>
         </section>
 
