@@ -29,7 +29,7 @@ const INTERVALO = 3500
 export function Dores() {
   const caixa = useRef<HTMLDivElement>(null)
   const [largura, setLargura] = useState(0)
-  const [pos, setPos] = useState(N) // posição na lista triplicada (começa na cópia do meio)
+  const [pos, setPos] = useState(2 * N) // posição na lista com 5 cópias (começa na do meio)
   const [animar, setAnimar] = useState(true)
   const [pausado, setPausado] = useState(false)
   const toque = useRef<number | null>(null)
@@ -49,6 +49,8 @@ export function Dores() {
   const cartao = celular ? Math.round(largura * 0.74) : largura < 1024 ? 280 : 300
   const fixo = largura > 0 && N * cartao + (N - 1) * GAP + 48 <= largura
   const passo = cartao + GAP
+  /** Quantos cartões inteiros cabem de cada lado do central; o último de cada lado já fica menor (mínimo 1). */
+  const laterais = Math.max(1, Math.floor((largura / 2 - cartao / 2) / passo))
 
   const ir = useCallback((d: number) => { setAnimar(true); setPos((p) => p + d) }, [])
 
@@ -58,17 +60,21 @@ export function Dores() {
     return () => window.clearInterval(t)
   }, [fixo, pausado, reduzido, largura, ir])
 
-  // Volta para a cópia do meio sem animação: o giro parece infinito.
-  function fimTransicao() {
-    if (pos >= 2 * N || pos < N) { setAnimar(false); setPos((p) => ((p - N) % N + N) % N + N) }
-  }
+  // Volta para a cópia do meio sem animação, depois que o movimento termina: o giro parece infinito.
+  // Por tempo (e não pelo fim da transição, que o navegador pode não avisar com a aba em segundo plano),
+  // assim os cartões nunca saem da tela.
+  useEffect(() => {
+    if (pos >= 2 * N && pos < 3 * N) return
+    const t = window.setTimeout(() => { setAnimar(false); setPos((p) => (((p - 2 * N) % N) + N) % N + 2 * N) }, 700)
+    return () => window.clearTimeout(t)
+  }, [pos])
   useEffect(() => {
     if (animar) return
     const r = requestAnimationFrame(() => requestAnimationFrame(() => setAnimar(true)))
     return () => cancelAnimationFrame(r)
   }, [animar])
 
-  const itens = fixo ? dores : [...dores, ...dores, ...dores]
+  const itens = fixo ? dores : [...dores, ...dores, ...dores, ...dores, ...dores]
   const desloc = largura / 2 - (pos * passo + cartao / 2)
   const atual = ((pos % N) + N) % N
 
@@ -105,13 +111,13 @@ export function Dores() {
             <ul
               className="flex"
               style={{ gap: GAP, transform: `translate3d(${desloc}px,0,0)`, transition: animar && largura ? 'transform .65s cubic-bezier(.22,.8,.25,1)' : 'none' }}
-              onTransitionEnd={(e) => { if (e.target === e.currentTarget) fimTransicao() }}
             >
               {itens.map((d, i) => {
-                const centro = i === pos
+                // Os das pontas (o último de cada lado e os cortados pela borda): menores e mais atrás, puxados para o centro.
+                const cortado = Math.abs(i - pos) >= laterais
                 return (
-                  <li key={i} style={{ width: cartao }} aria-hidden={!centro && celular ? true : undefined}
-                    className={`shrink-0 transition-[transform,opacity] duration-500 ${celular && !centro ? `scale-[.86] opacity-70 ${i < pos ? 'origin-right' : 'origin-left'}` : ''}`}>
+                  <li key={i} style={{ width: cartao }} aria-hidden={cortado ? true : undefined}
+                    className={`shrink-0 transition-[transform,opacity] duration-500 ${cortado ? `scale-[.86] opacity-70 ${i < pos ? 'origin-right' : 'origin-left'}` : ''}`}>
                     <Cartao d={d} />
                   </li>
                 )
