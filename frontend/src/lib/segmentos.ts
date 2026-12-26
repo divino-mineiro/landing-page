@@ -12,6 +12,8 @@ export type Negocio = {
   noSeu: string
   titulo: string
   intro: string
+  /** Foto do sistema em uso nesse tipo de negócio (topo da página): /segmentos/<slug>.webp. */
+  imagemAlt: string
   /** Aviso honesto sobre o que fica fora do ERP (ex.: agenda de clientes). */
   observacao?: string
   dores: Dor[]
@@ -22,7 +24,7 @@ export type Negocio = {
 
 export const negocios: Negocio[] = [
   {
-    slug: 'restaurantes-e-bares', grupo: 'Alimentação', nome: 'Restaurantes e bares', noSeu: 'no seu restaurante',
+    slug: 'restaurantes-e-bares', imagemAlt: 'Atendente confere as tarefas de abertura no tablet enquanto o cozinheiro finaliza um prato', grupo: 'Alimentação', nome: 'Restaurantes e bares', noSeu: 'no seu restaurante',
     titulo: 'Seu restaurante funcionando bem mesmo quando você não está',
     intro: 'Cozinha, salão e bar com gente em turnos, fornecedor mudando preço toda semana e um fechamento que não pode falhar. O ERP Divino nasceu dentro de um restaurante em operação para resolver exatamente isso.',
     dores: [
@@ -43,7 +45,7 @@ export const negocios: Negocio[] = [
     plano: { nome: 'Profissional', motivo: 'Tem ponto para até 15 funcionários, estoque, ficha técnica e DRE. Com mais gente no ponto, o Max não tem limite.' },
   },
   {
-    slug: 'lanchonetes-e-padarias', grupo: 'Alimentação', nome: 'Lanchonetes e padarias', noSeu: 'na sua padaria ou lanchonete',
+    slug: 'lanchonetes-e-padarias', imagemAlt: 'Padeiro trabalha enquanto o tablet mostra a farinha de trigo com estoque baixo', grupo: 'Alimentação', nome: 'Lanchonetes e padarias', noSeu: 'na sua padaria ou lanchonete',
     titulo: 'Produção no horário, receita sempre igual e compra sem desperdício',
     intro: 'A padaria começa de madrugada e a lanchonete não para no almoço. Com o ERP Divino a produção segue a receita, o estoque avisa antes de faltar e você enxerga o custo de cada insumo.',
     dores: [
@@ -64,7 +66,7 @@ export const negocios: Negocio[] = [
     plano: { nome: 'Profissional', motivo: 'Junta ficha técnica, estoque, inventário, ponto e as tarefas da produção.' },
   },
   {
-    slug: 'delivery', grupo: 'Alimentação', nome: 'Delivery', noSeu: 'no seu delivery',
+    slug: 'delivery', imagemAlt: 'Gerente da pizzaria confere os boletos no notebook enquanto o motoboy sai com o pedido', grupo: 'Alimentação', nome: 'Delivery', noSeu: 'no seu delivery',
     titulo: 'Entregadores, cozinha e custos sob controle no delivery',
     intro: 'No delivery a margem é apertada e os entregadores estão sempre na rua. O ERP Divino registra a jornada de cada motoboy, fecha a semana de pagamento e mostra quanto custa cada insumo.',
     dores: [
@@ -85,7 +87,7 @@ export const negocios: Negocio[] = [
     plano: { nome: 'Profissional', motivo: 'Tem Motoboys, Diaristas, CMV, ponto e tarefas. Se precisar de menos, monte o seu no Customer.' },
   },
   {
-    slug: 'comercio-e-varejo', grupo: 'Comércio', nome: 'Comércio e varejo', noSeu: 'na sua loja',
+    slug: 'comercio-e-varejo', imagemAlt: 'Dupla da loja confere a escala da equipe no computador do caixa', grupo: 'Comércio', nome: 'Comércio e varejo', noSeu: 'na sua loja',
     titulo: 'Loja arrumada, estoque certo e contas em dia',
     intro: 'Loja aberta o dia todo, equipe revezando e fornecedor cobrando. O ERP Divino organiza a rotina por trás do balcão para você não precisar estar lá o tempo todo.',
     dores: [
@@ -106,7 +108,7 @@ export const negocios: Negocio[] = [
     plano: { nome: 'Profissional', motivo: 'Tem ponto, escala, estoque, inventário e as tarefas da loja.' },
   },
   {
-    slug: 'mercados-e-atacados', grupo: 'Comércio', nome: 'Mercados e atacados', noSeu: 'no seu mercado',
+    slug: 'mercados-e-atacados', imagemAlt: 'Comprador vê no celular a variação de preço do tomate e da cebola no CMV', grupo: 'Comércio', nome: 'Mercados e atacados', noSeu: 'no seu mercado',
     titulo: 'Muitos fornecedores, muitas notas e o preço sob controle',
     intro: 'No mercado, o lucro está em comprar bem e não perder mercadoria. O ERP Divino compara o preço de cada fornecedor nota a nota, organiza o inventário e mostra quem mexeu em quê.',
     dores: [
@@ -127,7 +129,7 @@ export const negocios: Negocio[] = [
     plano: { nome: 'Max', motivo: 'Traz a Auditoria, ponto sem limite de funcionários e até 5 tablets para uma equipe grande.' },
   },
   {
-    slug: 'oficinas', grupo: 'Comércio', nome: 'Oficinas', noSeu: 'na sua oficina',
+    slug: 'oficinas', imagemAlt: 'Mecânica abre a solicitação de compra de pastilhas de freio no notebook', grupo: 'Comércio', nome: 'Oficinas', noSeu: 'na sua oficina',
     titulo: 'Peças, serviços e equipe da oficina organizados',
     intro: 'Peça que some, serviço terceirizado sem registro e mecânico sem saber o que fazer primeiro. O ERP Divino organiza o estoque, os prestadores e o trabalho de cada um.',
     dores: [
@@ -148,7 +150,7 @@ export const negocios: Negocio[] = [
     plano: { nome: 'Profissional', motivo: 'Tem estoque, inventário, ponto e tarefas. Para algo mais enxuto, monte o seu no Customer.' },
   },
   {
-    slug: 'clinicas-e-saloes', grupo: 'Serviços', nome: 'Clínicas e salões', noSeu: 'na sua clínica ou salão',
+    slug: 'clinicas-e-saloes', imagemAlt: 'Barbeiro organiza as máquinas enquanto o tablet mostra o inventário', grupo: 'Serviços', nome: 'Clínicas e salões', noSeu: 'na sua clínica ou salão',
     titulo: 'Profissionais na escala certa e materiais sempre à mão',
     intro: 'Profissionais em horários diferentes, produto que acaba no meio do atendimento e contas fixas altas. O ERP Divino cuida da equipe e da gestão por trás do atendimento.',
     observacao: 'A agenda de horários dos clientes continua no sistema que você já usa. O ERP Divino cuida da equipe, das compras e das contas.',
@@ -166,11 +168,11 @@ export const negocios: Negocio[] = [
       { quando: 'No fechamento', texto: 'Equipamentos e salas conferidos com foto.' },
       { quando: 'No fim do mês', texto: 'Contas pagas, horas de cada profissional e o resultado do mês.' },
     ],
-    abas: ['Ponto', 'Calendário de escala', 'Estoque', 'Solicitações e compras', 'Agenda', 'Despesas fixas', 'Boletos', 'Financeiro e DRE', 'Mural'],
+    abas: ['Ponto', 'Calendário de escala', 'Estoque', 'Inventário', 'Solicitações e compras', 'Agenda', 'Despesas fixas', 'Boletos', 'Financeiro e DRE', 'Mural'],
     plano: { nome: 'Profissional', motivo: 'Tem ponto, escala, estoque, tarefas e o DRE.' },
   },
   {
-    slug: 'academias', grupo: 'Serviços', nome: 'Academias', noSeu: 'na sua academia',
+    slug: 'academias', imagemAlt: 'Funcionário da academia registra a entrada pelo rosto no tablet da parede', grupo: 'Serviços', nome: 'Academias', noSeu: 'na sua academia',
     titulo: 'Professores na escala, aparelhos cuidados e contas em dia',
     intro: 'A academia abre cedo, fecha tarde e depende de professores, recepção e aparelhos funcionando. O ERP Divino cuida da equipe, da manutenção e das contas para você focar nos alunos.',
     observacao: 'Matrículas e mensalidades dos alunos continuam no sistema da academia. O ERP Divino cuida da equipe e da gestão por trás.',
@@ -192,7 +194,7 @@ export const negocios: Negocio[] = [
     plano: { nome: 'Profissional', motivo: 'Tem ponto para até 15 pessoas, escala, tarefas e DRE. Com equipe maior, o Max não tem limite no ponto.' },
   },
   {
-    slug: 'servicos-e-escritorios', grupo: 'Serviços', nome: 'Serviços e escritórios', noSeu: 'no seu escritório',
+    slug: 'servicos-e-escritorios', imagemAlt: 'Equipe de escritório com o aviso de reunião fixado no Mural', grupo: 'Serviços', nome: 'Serviços e escritórios', noSeu: 'no seu escritório',
     titulo: 'Prazos, equipe e contas do escritório num lugar só',
     intro: 'Em escritórios e empresas de serviço, o que pesa são os prazos e as obrigações que se repetem. O ERP Divino distribui o trabalho, lembra do que é todo mês e organiza as contas.',
     dores: [
